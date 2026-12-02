@@ -8,30 +8,29 @@ With a built-in shortest-path solver, customizable hyperlane filtering, and an a
 
 ## 🚀 Live Features
 
-### 1. Interactive Galactic Map (SVG)
+### 1. Interactive 3D Galactic Map (Three.js)
 
-- **Fluid Navigation:** Full panning and zooming controls using mouse drag and scroll wheel (with smart focal-point zoom calculations).
-- **Rich Visual States:** System icons, names, and faction colors light up on hover, showing connections and detailed layouts on selection.
-- **Dynamic Grid Backdrop:** Deep space coordinates render on an active galactic grid.
+- **Fluid 3D Navigation:** Full orbital rotation, panning (mouse drag, touch gestures, and `WASD` / Arrow keys), and zooming controls, plus **TOP** and **RE-CENTER** quick views.
+- **Depth Cues & Visual States:** Galactic reference grid plane (`Z = 0`) with vertical drop-lines and flat plane anchor rings, glowing star sprites, black hole accretion rings, and distance-faded crisp HTML labels.
+- **Smooth Camera Fly-To:** Selecting any system smoothly tweens the camera to focus on it.
 
-### 2. Hyperlane Filtering & Custom Routing
+### 2. Hyperlane Filtering & 3D Routing
 
 - **Class-Based Hyperlanes:** Interstellar connections are categorized from Class 1 to Class 4 hyperlanes. Use the control panel toggles to filter active trade routes, military lines, or deep-space corridors.
-- **Dijkstra Shortest Pathway Solver:** Select any system as an **Origin** and another as a **Destination** to compute and render the optimal transit route in real-time. Weighting is determined by Euclidean distance coordinates.
+- **3D Dijkstra Shortest Pathway Solver:** Select any system as an **Origin** and another as a **Destination** to compute and render the optimal 3D transit route in real-time with animated energy pulses and total light-year distance (`10 units = 1 ly`).
 - **Jump Core Level Constraint:** Filter routing options dynamically by matching your ship's Jump Core Rating (Class 1–4) against the hyperlane requirements.
 
 ### 3. Star System Inspector
 
-- **Comprehensive Metadata:** View the classification, coordinates, description, and faction alignment of any selected star system.
-- **Orbital Bodies:** Displays orbiting planets, detailing their gravity, population, and local descriptions.
+- **Comprehensive Metadata:** View the classification, 3D coordinates (`X, Y, Z`), description, faction alignment, and light-year jump corridor distances of any selected star system.
+- **Orbital Bodies:** Displays orbiting planets, detailing their gravity, population, moons, points of interest, and local descriptions.
 - **Bases & Outposts:** Lists orbital space stations, research outposts, and military bases.
 
 ### 4. Admin Edit Mode (Map Editor)
 
-- **Interactive Drag & Drop:** Toggle edit mode to physically drag star systems around the grid, updating their Cartesian coordinate coordinates in real-time.
-- **System Builder:** Add new systems with default values, customize planets or bases, and delete obsolete systems from the grid.
-- **Connection Planner:** Create or remove hyperlane connections between star systems with dedicated selector inputs.
-- **Dataset Downloader:** Download the modified datasets as raw formatted JSON files (`systems.json`, `connections.json`, `factions.json`) to persist your changes.
+- **Interactive 3D Drag & Drop:** Toggle edit mode to drag star systems along the horizontal X/Y plane or hold `Shift + Drag` to adjust vertical Z elevation in real-time.
+- **Lane Class Validator:** Automatically flags misclassified corridors (distance thresholds `< 7 ly` / `> 10 ly` and black hole Class 3/4 rules) with one-click fix buttons.
+- **Draft Auto-Save & Export:** Unsaved edits auto-save to `localStorage` with an unsaved-changes guard, and can be exported as formatted JSON files (`systems.json`, `connections.json`, `factions.json`).
 - **Accessing Edit Mode:** Use the keybinding `Alt + Shift + E` or click on the version badge in the application header (`Vx.x.x`) to unlock editing.
 
 ### 5. Sci-Fi Aesthetics & Theme Controls
@@ -46,6 +45,7 @@ With a built-in shortest-path solver, customizable hyperlane filtering, and an a
 Starnav is built using modern web development practices:
 
 - **Framework:** [Vue 3](https://vuejs.org/) (Composition API with `<script setup>`)
+- **3D Engine:** [Three.js](https://threejs.org/) (`WebGLRenderer`, `CSS2DRenderer`, `OrbitControls`)
 - **Build System:** [Vite 6](https://vite.dev/)
 - **Utility Styling:** [Tailwind CSS v3](https://tailwindcss.com/)
 - **Iconography:** [Lucide Vue Next](https://lucide.dev/)
