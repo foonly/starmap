@@ -1,5 +1,11 @@
 # Changelog
 
+### 1.13.2 (2026-12-02)
+
+#### Documentation
+
+- update README for 3D Three.js starmap and lane validation (cf2b11d)
+
 ### 1.13.1 (2026-12-02)
 
 #### Continuous Integration
