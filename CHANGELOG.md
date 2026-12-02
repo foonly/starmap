@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.0 (2026-12-02)
+
+#### Features
+
+- data: re-center galaxy on The Cradle (0,0,0) and expand system planets (e2d16a4)
+
 ### 1.13.2 (2026-12-02)
 
 #### Documentation
