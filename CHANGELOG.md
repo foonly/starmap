@@ -1,5 +1,11 @@
 # Changelog
 
+### 1.13.1 (2026-12-02)
+
+#### Continuous Integration
+
+- specify pnpm version 11 and Node 22 in release workflow (990665e)
+
 ## 1.13.0 (2026-12-02)
 
 #### Features
