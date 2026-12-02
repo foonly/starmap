@@ -27,12 +27,6 @@ export default {
           950: '#030712',
         },
       },
-      boxShadow: {
-        'glow-green': '0 0 15px rgba(40, 167, 69, 0.4)',
-        'glow-red': '0 0 15px rgba(220, 53, 69, 0.4)',
-        'glow-blue': '0 0 15px rgba(0, 0, 255, 0.4)',
-        'glow-purple': '0 0 15px rgba(111, 66, 193, 0.4)',
-      }
     },
   },
   plugins: [],

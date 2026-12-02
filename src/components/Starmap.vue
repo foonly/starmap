@@ -1,6 +1,7 @@
 <script setup>
-import { ref, computed, onMounted, watch } from "vue";
+import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { Minimize2, ZoomIn, ZoomOut } from "lucide-vue-next";
+import { getLaneColor } from "../constants/lanes.js";
 
 const props = defineProps({
 	systems: {
@@ -104,14 +105,19 @@ const onMouseMove = (e) => {
 	}
 
 	if (props.isEditMode && draggedSystemId.value) {
+		if (!svgContainer.value) return;
 		const rect = svgContainer.value.getBoundingClientRect();
 		const mouseX = e.clientX - rect.left;
 		const mouseY = e.clientY - rect.top;
 
-		const newX = Math.round((mouseX - panX.value) / zoom.value);
-		const newY = Math.round((mouseY - panY.value) / zoom.value);
+		const newX = Math.round(
+			(mouseX - panX.value) / zoom.value + systemDragOffset.value.x,
+		);
+		const newY = Math.round(
+			(mouseY - panY.value) / zoom.value + systemDragOffset.value.y,
+		);
 
-		const star = props.systems.find((s) => s.id === draggedSystemId.value);
+		const star = systemsById.value.get(draggedSystemId.value);
 		if (star) {
 			emit("update-system", {
 				...star,
@@ -137,11 +143,93 @@ const onSystemMouseDown = (e, sysId) => {
 	e.stopPropagation();
 	startPointerTracking(e);
 	draggedSystemId.value = sysId;
+
+	const star = systemsById.value.get(sysId);
+	if (star && svgContainer.value) {
+		const rect = svgContainer.value.getBoundingClientRect();
+		const worldX = (e.clientX - rect.left - panX.value) / zoom.value;
+		const worldY = (e.clientY - rect.top - panY.value) / zoom.value;
+		systemDragOffset.value = { x: star.x - worldX, y: star.y - worldY };
+	} else {
+		systemDragOffset.value = { x: 0, y: 0 };
+	}
 };
 
 const onSystemClick = (sysId) => {
 	if (didDrag) return;
 	emit("select-system", sysId);
+};
+
+// Touch Pan & Pinch-Zoom State
+let lastTouchDist = null;
+
+const getTouchDistance = (t1, t2) =>
+	Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+
+const onTouchStart = (e) => {
+	if (e.touches.length === 1) {
+		const touch = e.touches[0];
+		startPointerTracking(touch);
+		isDragging.value = true;
+		lastTouchDist = null;
+		dragStart.value = {
+			x: touch.clientX - panX.value,
+			y: touch.clientY - panY.value,
+		};
+	} else if (e.touches.length === 2) {
+		isDragging.value = false;
+		didDrag = true;
+		lastTouchDist = getTouchDistance(e.touches[0], e.touches[1]);
+	}
+};
+
+const onTouchMove = (e) => {
+	if (e.touches.length === 1 && isDragging.value) {
+		const touch = e.touches[0];
+		if (
+			Math.hypot(
+				touch.clientX - pointerDownPos.x,
+				touch.clientY - pointerDownPos.y,
+			) > DRAG_THRESHOLD
+		) {
+			didDrag = true;
+		}
+		panX.value = touch.clientX - dragStart.value.x;
+		panY.value = touch.clientY - dragStart.value.y;
+	} else if (e.touches.length === 2 && svgContainer.value) {
+		const dist = getTouchDistance(e.touches[0], e.touches[1]);
+		if (lastTouchDist && dist > 0) {
+			const rect = svgContainer.value.getBoundingClientRect();
+			const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+			const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+
+			const oldZoom = zoom.value;
+			const newZoom = Math.min(Math.max(oldZoom * (dist / lastTouchDist), 0.25), 6.0);
+			if (newZoom !== oldZoom) {
+				const scaleRatio = newZoom / oldZoom;
+				zoom.value = newZoom;
+				panX.value = midX - (midX - panX.value) * scaleRatio;
+				panY.value = midY - (midY - panY.value) * scaleRatio;
+			}
+		}
+		lastTouchDist = dist;
+	}
+};
+
+const onTouchEnd = (e) => {
+	if (e.touches.length < 2) {
+		lastTouchDist = null;
+	}
+	if (e.touches.length === 0) {
+		isDragging.value = false;
+	} else if (e.touches.length === 1) {
+		const touch = e.touches[0];
+		isDragging.value = true;
+		dragStart.value = {
+			x: touch.clientX - panX.value,
+			y: touch.clientY - panY.value,
+		};
+	}
 };
 
 const onWheel = (e) => {
@@ -223,8 +311,15 @@ const resetView = () => {
 };
 
 // Trigger initial centering
+let resetViewTimer = null;
 onMounted(() => {
-	setTimeout(resetView, 100);
+	resetViewTimer = setTimeout(resetView, 100);
+});
+
+onUnmounted(() => {
+	if (resetViewTimer !== null) {
+		clearTimeout(resetViewTimer);
+	}
 });
 
 // Auto center on selected system if requested
@@ -245,7 +340,7 @@ watch(
 	() => props.selectedSystemId,
 	(newId) => {
 		if (newId) {
-			const star = props.systems.find((s) => s.id === newId);
+			const star = systemsById.value.get(newId);
 			if (star) {
 				centerOnSystem(star);
 			}
@@ -253,26 +348,61 @@ watch(
 	},
 );
 
-// Helper to check if a specific connection is part of the pathfinder route
-const isConnectionInRoute = (conn) => {
-	if (!props.shortestPath || props.shortestPath.length < 2) return false;
+// Precomputed O(1) lookup structures for SVG rendering
+const systemsById = computed(() => {
+	return new Map(props.systems.map((s) => [s.id, s]));
+});
 
-	for (let i = 0; i < props.shortestPath.length - 1; i++) {
-		const u = props.shortestPath[i];
-		const v = props.shortestPath[i + 1];
-		if (
-			(conn.from === u && conn.to === v) ||
-			(conn.from === v && conn.to === u)
-		) {
-			return true;
-		}
+const filteredSystemIds = computed(() => {
+	return new Set(props.filteredSystems.map((s) => s.id));
+});
+
+const routeEdgeKeys = computed(() => {
+	const keys = new Set();
+	const path = props.shortestPath;
+	if (!path || path.length < 2) return keys;
+	for (let i = 0; i < path.length - 1; i++) {
+		const u = path[i];
+		const v = path[i + 1];
+		keys.add(u < v ? `${u}--${v}` : `${v}--${u}`);
 	}
-	return false;
-};
+	return keys;
+});
+
+// Pre-resolved connections so template never runs linear .find() scans per frame
+const renderedConnections = computed(() => {
+	const byId = systemsById.value;
+	const routeKeys = routeEdgeKeys.value;
+	const result = [];
+
+	for (const conn of props.connections) {
+		const fromSys = byId.get(conn.from);
+		const toSys = byId.get(conn.to);
+		if (!fromSys || !toSys) continue;
+
+		const edgeKey =
+			conn.from < conn.to
+				? `${conn.from}--${conn.to}`
+				: `${conn.to}--${conn.from}`;
+
+		result.push({
+			key: `${conn.from}-${conn.to}`,
+			conn,
+			x1: fromSys.x,
+			y1: fromSys.y,
+			x2: toSys.x,
+			y2: toSys.y,
+			inRoute: routeKeys.has(edgeKey),
+			color: conn.type === "class 3" ? undefined : getLaneColor(conn.type),
+		});
+	}
+
+	return result;
+});
 
 // Helper to check if a system matches active search filters
 const isSystemFiltered = (sysId) => {
-	return props.filteredSystems.some((s) => s.id === sysId);
+	return filteredSystemIds.value.has(sysId);
 };
 
 // Helper to check if a lane is connected to the hovered system
@@ -281,22 +411,6 @@ const isLaneConnectedToHover = (conn) => {
 	return (
 		conn.from === props.hoveredSystemId || conn.to === props.hoveredSystemId
 	);
-};
-
-// Helper to map connection class to color
-const getLaneColor = (type) => {
-	switch (type) {
-		case "class 1":
-			return "#28a745"; // Green
-		case "class 2":
-			return "#dc3545"; // Red
-		case "class 3":
-			return "#000000"; // Handled via CSS class, fallback black
-		case "class 4":
-			return "#8b5cf6"; // Purple
-		default:
-			return "#cbd5e1";
-	}
 };
 </script>
 
@@ -315,14 +429,18 @@ const getLaneColor = (type) => {
 			class="absolute bottom-6 left-6 z-10 flex items-center gap-2 bg-white/85 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur p-2 rounded-xl shadow-lg transition-all"
 		>
 			<button
+				type="button"
 				@click="zoomIn"
+				aria-label="Zoom in"
 				class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
 				title="Zoom In"
 			>
 				<ZoomIn class="w-4 h-4" />
 			</button>
 			<button
+				type="button"
 				@click="zoomOut"
+				aria-label="Zoom out"
 				class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
 				title="Zoom Out"
 			>
@@ -330,7 +448,9 @@ const getLaneColor = (type) => {
 			</button>
 			<div class="h-4 w-px bg-slate-200 dark:bg-slate-800"></div>
 			<button
+				type="button"
 				@click="resetView"
+				aria-label="Reset map view"
 				class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors flex items-center gap-1.5 text-xs font-mono font-bold"
 				title="Reset Map View"
 			>
@@ -341,14 +461,18 @@ const getLaneColor = (type) => {
 
 		<!-- MAIN SVG RENDERER -->
 		<svg
-			class="w-full h-full select-none outline-none"
+			class="w-full h-full select-none outline-none touch-none"
 			@mousedown="onMouseDown"
 			@mousemove="onMouseMove"
 			@mouseup="onMouseUp"
 			@mouseleave="onMouseUp"
 			@wheel="onWheel"
+			@touchstart.passive="onTouchStart"
+			@touchmove.prevent="onTouchMove"
+			@touchend="onTouchEnd"
+			@touchcancel="onTouchEnd"
 		>
-			<!-- Defs for glowing filters, gradients or markers -->
+			<!-- Defs for glowing filters -->
 			<defs>
 				<!-- Blue pathfinder glow filter -->
 				<filter id="glow-route" x="-50%" y="-50%" width="200%" height="200%">
@@ -358,18 +482,6 @@ const getLaneColor = (type) => {
 						<feMergeNode in="SourceGraphic" />
 					</feMerge>
 				</filter>
-
-				<!-- Faction Text Linear Gradient for modern sci-fi backgrounds -->
-				<linearGradient
-					id="factionTextGrad"
-					x1="0%"
-					y1="0%"
-					x2="100%"
-					y2="100%"
-				>
-					<stop offset="0%" stop-color="#3b82f6" stop-opacity="0.08" />
-					<stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.08" />
-				</linearGradient>
 			</defs>
 
 			<!-- Pan & Zoom Active Group -->
@@ -392,36 +504,22 @@ const getLaneColor = (type) => {
 
 				<!-- 2. Jump Lanes (Lines) Layer -->
 				<g class="jump-lanes">
-					<!-- Outer Highlight / Dimming Lines first -->
-					<g v-for="(conn, idx) in connections" :key="`lane-${idx}`">
-						<!-- Underlay path to capture hover cleanly, or to serve as dim backdrop -->
-						<line
-							:x1="systems.find((s) => s.id === conn.from)?.x"
-							:y1="systems.find((s) => s.id === conn.from)?.y"
-							:x2="systems.find((s) => s.id === conn.to)?.x"
-							:y2="systems.find((s) => s.id === conn.to)?.y"
-							stroke="transparent"
-							stroke-width="12"
-							class="cursor-pointer"
-						/>
-
+					<g v-for="lane in renderedConnections" :key="lane.key">
 						<!-- Standard Visual Hyperlanes -->
 						<line
-							:x1="systems.find((s) => s.id === conn.from)?.x"
-							:y1="systems.find((s) => s.id === conn.from)?.y"
-							:x2="systems.find((s) => s.id === conn.to)?.x"
-							:y2="systems.find((s) => s.id === conn.to)?.y"
-							:stroke="
-								conn.type === 'class 3' ? undefined : getLaneColor(conn.type)
-							"
-							:stroke-width="isConnectionInRoute(conn) ? 3 : 1"
+							:x1="lane.x1"
+							:y1="lane.y1"
+							:x2="lane.x2"
+							:y2="lane.y2"
+							:stroke="lane.color"
+							:stroke-width="lane.inRoute ? 3 : 1"
 							:class="[
 								'transition-all duration-200 pointer-events-none',
-								conn.type === 'class 3' ? 'stroke-slate-200' : '',
+								lane.conn.type === 'class 3' ? 'stroke-slate-200' : '',
 								// Dim lanes if search is active or hover focus is isolated
-								hoveredSystemId && !isLaneConnectedToHover(conn)
+								hoveredSystemId && !isLaneConnectedToHover(lane.conn)
 									? 'opacity-10 dark:opacity-[0.05]'
-									: hoveredSystemId && isLaneConnectedToHover(conn)
+									: hoveredSystemId && isLaneConnectedToHover(lane.conn)
 										? 'opacity-100 stroke-2'
 										: 'opacity-70 dark:opacity-40',
 							]"
@@ -429,11 +527,11 @@ const getLaneColor = (type) => {
 
 						<!-- Super-imposed Animated Pulse on Pathfinder Routes -->
 						<line
-							v-if="isConnectionInRoute(conn)"
-							:x1="systems.find((s) => s.id === conn.from)?.x"
-							:y1="systems.find((s) => s.id === conn.from)?.y"
-							:x2="systems.find((s) => s.id === conn.to)?.x"
-							:y2="systems.find((s) => s.id === conn.to)?.y"
+							v-if="lane.inRoute"
+							:x1="lane.x1"
+							:y1="lane.y1"
+							:x2="lane.x2"
+							:y2="lane.y2"
 							stroke="#38bdf8"
 							stroke-width="3.5"
 							stroke-linecap="round"
@@ -449,8 +547,11 @@ const getLaneColor = (type) => {
 					<g
 						v-for="star in systems"
 						:key="star.id"
+						tabindex="0"
+						role="button"
+						:aria-label="star.name"
 						:class="[
-							'group cursor-pointer',
+							'group cursor-pointer focus:outline-none',
 							isEditMode && draggedSystemId === star.id
 								? 'cursor-grabbing'
 								: isEditMode
@@ -459,7 +560,11 @@ const getLaneColor = (type) => {
 						]"
 						@mouseenter="emit('hover-system', star.id)"
 						@mouseleave="emit('hover-system', null)"
+						@focus="emit('hover-system', star.id)"
+						@blur="emit('hover-system', null)"
 						@click="onSystemClick(star.id)"
+						@keydown.enter.prevent="emit('select-system', star.id)"
+						@keydown.space.prevent="emit('select-system', star.id)"
 						@mousedown="onSystemMouseDown($event, star.id)"
 					>
 						<!-- A. Dynamic Map Indicators (Origin / Dest / Selection Rings) -->
@@ -552,30 +657,34 @@ const getLaneColor = (type) => {
 									: 'opacity-15 dark:opacity-10',
 							]"
 						/>
-						<!-- Star Core Visual (Normal colored star) -->
-						<circle
-							v-else
-							:cx="star.x"
-							:cy="star.y"
-							:r="selectedSystemId === star.id ? 8 : 5.5"
-							:fill="star.color"
-							:stroke="selectedSystemId === star.id ? '#ffffff' : 'transparent'"
-							:stroke-width="selectedSystemId === star.id ? 1.5 : 0"
-							:class="[
-								'transition-all duration-200',
-								isSystemFiltered(star.id)
-									? star.color === '#28a745'
-										? 'glow-green'
-										: star.color === '#dc3545'
-											? 'glow-red'
-											: star.color === '#0000ff'
-												? 'glow-blue'
-												: star.color === '#17a2b8'
-													? 'glow-cyan'
-													: 'glow-yellow'
-									: 'opacity-15 dark:opacity-10',
-							]"
-						/>
+						<!-- Star Core Visual (Normal colored star with lightweight color-matched halo) -->
+						<template v-else>
+							<circle
+								v-if="isSystemFiltered(star.id)"
+								:cx="star.x"
+								:cy="star.y"
+								:r="selectedSystemId === star.id ? 13 : 10"
+								:fill="star.color"
+								opacity="0.25"
+								class="pointer-events-none transition-all duration-200"
+							/>
+							<circle
+								:cx="star.x"
+								:cy="star.y"
+								:r="selectedSystemId === star.id ? 8 : 5.5"
+								:fill="star.color"
+								:stroke="
+									selectedSystemId === star.id ? '#ffffff' : 'transparent'
+								"
+								:stroke-width="selectedSystemId === star.id ? 1.5 : 0"
+								:class="[
+									'transition-all duration-200',
+									isSystemFiltered(star.id)
+										? 'opacity-100'
+										: 'opacity-15 dark:opacity-10',
+								]"
+							/>
+						</template>
 
 						<!-- C. Node Labels -->
 						<text

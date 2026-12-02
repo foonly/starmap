@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import {
 	Search,
 	Compass,
@@ -9,7 +9,11 @@ import {
 	X,
 	RefreshCw,
 	Layers,
+	SlidersHorizontal,
 } from "lucide-vue-next";
+import { getLaneColor } from "../constants/lanes.js";
+
+const isMobileOpen = ref(false);
 
 const props = defineProps({
 	systems: {
@@ -88,7 +92,8 @@ const destinationSystem = computed(() =>
 // Generate path steps list with transit details
 const routeSteps = computed(() => {
 	if (!props.shortestPath || props.shortestPath.length === 0) return [];
-	return props.shortestPath.map((id) => props.systems.find((s) => s.id === id));
+	const byId = new Map(props.systems.map((s) => [s.id, s]));
+	return props.shortestPath.map((id) => byId.get(id)).filter(Boolean);
 });
 
 // Calculate simple statistics for the solved path
@@ -102,12 +107,28 @@ const routeStats = computed(() => {
 </script>
 
 <template>
-	<div
-		class="fixed top-20 left-4 bottom-4 w-80 z-30 bg-white/90 dark:bg-space-900/90 border border-slate-200 dark:border-slate-800/80 backdrop-blur rounded-xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100 font-sans"
+	<!-- Mobile Console Toggle Button -->
+	<button
+		v-if="!isMobileOpen"
+		type="button"
+		@click="isMobileOpen = true"
+		aria-label="Open navigation console"
+		class="md:hidden fixed top-16 left-3 z-30 p-2.5 rounded-xl bg-white/90 dark:bg-space-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur shadow-lg text-slate-700 dark:text-slate-200 flex items-center gap-2 text-xs font-mono font-bold"
+	>
+		<SlidersHorizontal class="w-4 h-4 text-blue-500" />
+		CONSOLE
+	</button>
+
+	<aside
+		aria-label="Navigation Console"
+		:class="[
+			'fixed top-16 md:top-20 left-2 md:left-4 bottom-2 md:bottom-4 w-[calc(100vw-1rem)] max-w-80 z-30 bg-white/90 dark:bg-space-900/90 border border-slate-200 dark:border-slate-800/80 backdrop-blur rounded-xl shadow-2xl flex-col overflow-hidden text-slate-800 dark:text-slate-100 font-sans',
+			isMobileOpen ? 'flex' : 'hidden md:flex',
+		]"
 	>
 		<!-- Title Header -->
 		<div
-			class="p-4 border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-950/40"
+			class="p-4 border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-950/40 flex items-center justify-between"
 		>
 			<div class="flex items-center gap-2">
 				<Compass class="w-5 h-5 text-blue-500 animate-pulse" />
@@ -117,6 +138,14 @@ const routeStats = computed(() => {
 					Navigation Console
 				</h2>
 			</div>
+			<button
+				type="button"
+				@click="isMobileOpen = false"
+				aria-label="Close navigation console"
+				class="md:hidden p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400"
+			>
+				<X class="w-4 h-4" />
+			</button>
 		</div>
 
 		<!-- Scrollable Control Content -->
@@ -221,8 +250,10 @@ const routeStats = computed(() => {
 						class="w-4 h-4 text-slate-400 dark:text-slate-600 absolute left-3 top-2.5"
 					/>
 					<button
+						type="button"
 						v-if="searchQuery"
 						@click="emit('update:searchQuery', '')"
+						aria-label="Clear search query"
 						class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 absolute right-2 top-2 text-slate-400 dark:text-slate-600"
 					>
 						<X class="w-3 h-3" />
@@ -249,7 +280,7 @@ const routeStats = computed(() => {
 						:key="faction.id"
 						:value="faction.id"
 					>
-						{{ faction.name.replace("THE ", "") }}
+						{{ faction.name.replace(/^the\s+/i, "") }}
 					</option>
 				</select>
 			</div>
@@ -278,16 +309,7 @@ const routeStats = computed(() => {
 						<span class="capitalize flex items-center gap-1.5">
 							<span
 								class="w-2 h-2 rounded-full inline-block"
-								:style="{
-									backgroundColor:
-										type === 'class 1'
-											? '#28a745'
-											: type === 'class 2'
-												? '#dc3545'
-												: type === 'class 3'
-													? '#475569'
-													: '#8b5cf6',
-								}"
+								:style="{ backgroundColor: getLaneColor(type) }"
 							></span>
 							{{ type }} Lanes
 						</span>
@@ -364,8 +386,10 @@ const routeStats = computed(() => {
 							</div>
 						</div>
 						<button
+							type="button"
 							v-if="originId"
 							@click="emit('swap-route')"
+							aria-label="Swap origin and destination"
 							class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
 							title="Swap Origin & Destination"
 						>
@@ -405,8 +429,10 @@ const routeStats = computed(() => {
 							</div>
 						</div>
 						<button
-							v-if="destinationId"
+							type="button"
+							v-if="originId || destinationId"
 							@click="emit('clear-route')"
+							aria-label="Clear pathfinder selection"
 							class="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-rose-400"
 							title="Clear Pathfinder Selection"
 						>
@@ -484,7 +510,7 @@ const routeStats = computed(() => {
 
 					<button
 						@click="emit('clear-route')"
-						class="w-full text-xs font-mono font-bold tracking-wider py-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-850 dark:hover:bg-slate-800 rounded-lg text-slate-700 dark:text-slate-300 transition-colors"
+						class="w-full text-xs font-mono font-bold tracking-wider py-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800/80 dark:hover:bg-slate-700 rounded-lg text-slate-700 dark:text-slate-300 transition-colors"
 					>
 						CLEAR ACTIVE ROUTE
 					</button>
@@ -527,27 +553,5 @@ const routeStats = computed(() => {
 				STARMAP V{{ version }}
 			</div>
 		</div>
-	</div>
+	</aside>
 </template>
-
-<style scoped>
-.custom-scrollbar::-webkit-scrollbar {
-	width: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-	background: transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-	background: #cbd5e1;
-	border-radius: 4px;
-}
-.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-	background: #1e293b;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-	background: #94a3b8;
-}
-.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-	background: #334155;
-}
-</style>

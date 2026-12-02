@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import {
 	X,
 	MapPin,
@@ -12,6 +12,8 @@ import {
 	ChevronDown,
 	ChevronUp,
 } from "lucide-vue-next";
+import { getLaneColor } from "../constants/lanes.js";
+import SystemInspectorEditor from "./SystemInspectorEditor.vue";
 
 const props = defineProps({
 	system: {
@@ -59,30 +61,19 @@ const emit = defineEmits([
 	"remove-connection",
 ]);
 
-// Helper to map connection class to color
-const getLaneColor = (type) => {
-	switch (type) {
-		case "class 1":
-			return "#28a745"; // Green
-		case "class 2":
-			return "#dc3545"; // Red
-		case "class 3":
-			return "#475569"; // Grey
-		case "class 4":
-			return "#8b5cf6"; // Purple
-		default:
-			return "#cbd5e1";
-	}
-};
+const systemsById = computed(() => {
+	return new Map(props.systems.map((s) => [s.id, s]));
+});
 
 // Find all systems directly connected to the active system
 const adjacentLanes = computed(() => {
 	if (!props.system) return [];
+	const byId = systemsById.value;
 	return props.connections
 		.filter((c) => c.from === props.system.id || c.to === props.system.id)
 		.map((c) => {
 			const neighborId = c.from === props.system.id ? c.to : c.from;
-			const neighbor = props.systems.find((s) => s.id === neighborId);
+			const neighbor = byId.get(neighborId);
 			return {
 				system: neighbor,
 				type: c.type,
@@ -103,114 +94,21 @@ const isDestination = computed(
 const expandedMoons = ref({});
 const expandedPOIs = ref({});
 
-const toggleMoons = (planetName) => {
-	expandedMoons.value[planetName] = !expandedMoons.value[planetName];
+watch(
+	() => props.system?.id,
+	() => {
+		expandedMoons.value = {};
+		expandedPOIs.value = {};
+	},
+);
+
+const toggleMoons = (planetIdx) => {
+	expandedMoons.value[planetIdx] = !expandedMoons.value[planetIdx];
 };
 
-const togglePOIs = (planetName) => {
-	expandedPOIs.value[planetName] = !expandedPOIs.value[planetName];
+const togglePOIs = (planetIdx) => {
+	expandedPOIs.value[planetIdx] = !expandedPOIs.value[planetIdx];
 };
-
-const handleInputChange = (field, value) => {
-	emit("update-system", {
-		...props.system,
-		[field]: value,
-	});
-};
-
-// Ignore transient non-numeric input (e.g. a cleared field) instead of storing NaN
-const handleNumberChange = (field, raw) => {
-	const value = parseInt(raw);
-	if (Number.isNaN(value)) return;
-	handleInputChange(field, value);
-};
-
-const handleNestedInputChange = (index, field, value, listName) => {
-	const newList = [...props.system[listName]];
-	newList[index] = { ...newList[index], [field]: value };
-	emit("update-system", {
-		...props.system,
-		[listName]: newList,
-	});
-};
-
-const handleSubNestedInputChange = (
-	planetIdx,
-	subIdx,
-	subListName,
-	field,
-	value,
-) => {
-	const newPlanets = [...props.system.planets];
-	const planet = { ...newPlanets[planetIdx] };
-	const subList = [...(planet[subListName] || [])];
-	subList[subIdx] = { ...subList[subIdx], [field]: value };
-	planet[subListName] = subList;
-	newPlanets[planetIdx] = planet;
-	emit("update-system", {
-		...props.system,
-		planets: newPlanets,
-	});
-};
-
-const addSubNestedItem = (planetIdx, subListName) => {
-	const newPlanets = [...props.system.planets];
-	const planet = { ...newPlanets[planetIdx] };
-	const newItem =
-		subListName === "moons"
-			? { name: "New Moon", type: "Natural Satellite", description: "" }
-			: { name: "New POI", description: "" };
-	planet[subListName] = [...(planet[subListName] || []), newItem];
-	newPlanets[planetIdx] = planet;
-	emit("update-system", {
-		...props.system,
-		planets: newPlanets,
-	});
-};
-
-const removeSubNestedItem = (planetIdx, subIdx, subListName) => {
-	const newPlanets = [...props.system.planets];
-	const planet = { ...newPlanets[planetIdx] };
-	const subList = [...(planet[subListName] || [])];
-	subList.splice(subIdx, 1);
-	planet[subListName] = subList;
-	newPlanets[planetIdx] = planet;
-	emit("update-system", {
-		...props.system,
-		planets: newPlanets,
-	});
-};
-
-const addItem = (listName) => {
-	const newItem =
-		listName === "planets"
-			? { name: "New Planet", type: "Terrestrial", description: "" }
-			: { name: "New Base", type: "Orbital Port" };
-	emit("update-system", {
-		...props.system,
-		[listName]: [...(props.system[listName] || []), newItem],
-	});
-};
-
-const removeItem = (index, listName) => {
-	const newList = [...props.system[listName]];
-	newList.splice(index, 1);
-	emit("update-system", {
-		...props.system,
-		[listName]: newList,
-	});
-};
-
-const availableSystemsToConnect = computed(() => {
-	if (!props.system) return [];
-	return props.systems
-		.filter(
-			(s) =>
-				s.id !== props.system.id &&
-				!adjacentLanes.value.some((l) => l.system.id === s.id),
-		)
-		.sort((a, b) => a.name.localeCompare(b.name));
-});
 </script>
 
 <template>
@@ -222,9 +120,10 @@ const availableSystemsToConnect = computed(() => {
 		leave-from-class="translate-x-0 opacity-100"
 		leave-to-class="translate-x-full opacity-0"
 	>
-		<div
+		<aside
 			v-if="system"
-			class="fixed right-4 top-20 bottom-4 w-96 z-40 bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100 font-sans"
+			aria-label="System Inspector"
+			class="fixed right-2 sm:right-4 left-2 sm:left-auto top-16 sm:top-20 bottom-2 sm:bottom-4 sm:w-96 z-40 bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100 font-sans select-text"
 		>
 			<!-- Technical Grid Header Background -->
 			<div
@@ -261,7 +160,9 @@ const availableSystemsToConnect = computed(() => {
 					</p>
 				</div>
 				<button
+					type="button"
 					@click="emit('close')"
+					aria-label="Close system inspector"
 					class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700/50 transition-colors"
 				>
 					<X class="w-4 h-4" />
@@ -273,530 +174,17 @@ const availableSystemsToConnect = computed(() => {
 				class="flex-1 overflow-y-auto p-5 space-y-6 relative z-10 custom-scrollbar"
 			>
 				<!-- EDIT MODE FORM -->
-				<div v-if="isEditMode" class="space-y-6">
-					<div class="space-y-4">
-						<h3
-							class="text-[10px] tracking-widest font-mono text-amber-600 dark:text-amber-500 uppercase font-black border-b border-amber-500/20 pb-2"
-						>
-							CORE SYSTEM DATA
-						</h3>
-
-						<div class="space-y-3">
-							<div>
-								<label
-									class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-									>System Name</label
-								>
-								<input
-									type="text"
-									:value="system.name"
-									@input="handleInputChange('name', $event.target.value)"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
-								/>
-							</div>
-
-							<div class="grid grid-cols-2 gap-3">
-								<div>
-									<label
-										class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-										>Type</label
-									>
-									<select
-										:value="system.type"
-										@change="handleInputChange('type', $event.target.value)"
-										class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
-									>
-										<option value="star">Star</option>
-										<option value="black_hole">Black Hole</option>
-									</select>
-								</div>
-								<div>
-									<label
-										class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-										>Color</label
-									>
-									<div class="flex gap-2">
-										<input
-											type="color"
-											:value="system.color"
-											@input="handleInputChange('color', $event.target.value)"
-											class="w-10 h-9 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded cursor-pointer"
-										/>
-										<input
-											type="text"
-											:value="system.color"
-											@input="handleInputChange('color', $event.target.value)"
-											class="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-[10px] font-mono focus:border-blue-500 outline-none transition-colors uppercase"
-										/>
-									</div>
-								</div>
-							</div>
-
-							<div>
-								<label
-									class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-									>Controlling Faction</label
-								>
-								<select
-									:value="system.faction"
-									@change="handleInputChange('faction', $event.target.value)"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
-								>
-									<option value="">None / Independent</option>
-									<option v-for="fac in factions" :key="fac.id" :value="fac.id">
-										{{ fac.name }}
-									</option>
-								</select>
-							</div>
-
-							<div class="grid grid-cols-2 gap-3">
-								<div>
-									<label
-										class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-										>Coord X</label
-									>
-									<input
-										type="number"
-										:value="system.x"
-										@input="handleNumberChange('x', $event.target.value)"
-										class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
-									/>
-								</div>
-								<div>
-									<label
-										class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-										>Coord Y</label
-									>
-									<input
-										type="number"
-										:value="system.y"
-										@input="handleNumberChange('y', $event.target.value)"
-										class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
-									/>
-								</div>
-							</div>
-
-							<div>
-								<label
-									class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-									>Description / Lore</label
-								>
-								<textarea
-									:value="system.description"
-									@input="handleInputChange('description', $event.target.value)"
-									rows="4"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors resize-none"
-								></textarea>
-							</div>
-
-							<div class="pt-2">
-								<button
-									@click="emit('delete-system', system.id)"
-									class="w-full py-2 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 rounded text-[10px] font-mono font-bold transition-colors"
-								>
-									DELETE SYSTEM FROM DATABASE
-								</button>
-							</div>
-						</div>
-					</div>
-
-					<div class="space-y-4">
-						<div class="flex items-center justify-between">
-							<h3
-								class="text-[10px] tracking-widest font-mono text-amber-600 dark:text-amber-500 uppercase font-black"
-							>
-								HYPERLANE CONNECTIONS
-							</h3>
-						</div>
-
-						<div class="space-y-2">
-							<div
-								v-for="lane in adjacentLanes"
-								:key="lane.system.id"
-								class="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded"
-							>
-								<div class="flex items-center gap-2">
-									<span
-										class="w-1.5 h-1.5 rounded-full ring-1 ring-slate-900/15 dark:ring-0"
-										:style="{ backgroundColor: lane.system.color }"
-									></span>
-									<span class="text-xs font-mono">{{ lane.system.name }}</span>
-								</div>
-								<div class="flex items-center gap-2">
-									<select
-										:value="lane.type"
-										@change="
-											emit('add-connection', {
-												from: system.id,
-												to: lane.system.id,
-												type: $event.target.value,
-											})
-										"
-										class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[9px] font-mono rounded px-1 py-0.5"
-									>
-										<option value="class 1">Class 1</option>
-										<option value="class 2">Class 2</option>
-										<option value="class 3">Class 3</option>
-										<option value="class 4">Class 4</option>
-									</select>
-									<button
-										@click="
-											emit('remove-connection', {
-												from: system.id,
-												to: lane.system.id,
-											})
-										"
-										class="text-slate-500 hover:text-red-500 dark:hover:text-red-400"
-									>
-										<X class="w-3.5 h-3.5" />
-									</button>
-								</div>
-							</div>
-
-							<div class="pt-2">
-								<select
-									@change="
-										if ($event.target.value) {
-											emit('add-connection', {
-												from: system.id,
-												to: $event.target.value,
-												type: 'class 1',
-											});
-											$event.target.value = '';
-										}
-									"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-xs focus:border-blue-500 outline-none transition-colors"
-								>
-									<option value="">+ CONNECT TO SYSTEM...</option>
-									<option
-										v-for="s in availableSystemsToConnect"
-										:key="s.id"
-										:value="s.id"
-									>
-										{{ s.name }}
-									</option>
-								</select>
-							</div>
-						</div>
-					</div>
-
-					<div class="space-y-4">
-						<div class="flex items-center justify-between">
-							<h3
-								class="text-[10px] tracking-widest font-mono text-amber-600 dark:text-amber-500 uppercase font-black"
-							>
-								PLANETARY SURVEY
-							</h3>
-							<button
-								@click="addItem('planets')"
-								class="text-[10px] font-mono bg-blue-500/20 text-blue-600 dark:text-blue-400 px-2 py-1 rounded border border-blue-500/30 hover:bg-blue-500/30 transition-colors"
-							>
-								+ ADD PLANET
-							</button>
-						</div>
-
-						<div class="space-y-3">
-							<div
-								v-for="(planet, idx) in system.planets"
-								:key="idx"
-								class="p-3 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 relative"
-							>
-								<button
-									@click="removeItem(idx, 'planets')"
-									class="absolute top-2 right-2 text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"
-								>
-									<X class="w-3.5 h-3.5" />
-								</button>
-								<input
-									type="text"
-									:value="planet.name"
-									@input="
-										handleNestedInputChange(
-											idx,
-											'name',
-											$event.target.value,
-											'planets',
-										)
-									"
-									placeholder="Planet Name"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none"
-								/>
-								<input
-									type="text"
-									:value="planet.type"
-									@input="
-										handleNestedInputChange(
-											idx,
-											'type',
-											$event.target.value,
-											'planets',
-										)
-									"
-									placeholder="Planet Type"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none"
-								/>
-								<textarea
-									:value="planet.description"
-									@input="
-										handleNestedInputChange(
-											idx,
-											'description',
-											$event.target.value,
-											'planets',
-										)
-									"
-									placeholder="Description"
-									rows="2"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none resize-none"
-								></textarea>
-
-								<div class="grid grid-cols-2 gap-2">
-									<input
-										type="text"
-										:value="planet.gravity"
-										@input="
-											handleNestedInputChange(
-												idx,
-												'gravity',
-												$event.target.value,
-												'planets',
-											)
-										"
-										placeholder="Gravity (e.g. 1.0g)"
-										class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-[10px] focus:border-blue-500 outline-none"
-									/>
-									<input
-										type="text"
-										:value="planet.population"
-										@input="
-											handleNestedInputChange(
-												idx,
-												'population',
-												$event.target.value,
-												'planets',
-											)
-										"
-										placeholder="Population"
-										class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-[10px] focus:border-blue-500 outline-none"
-									/>
-								</div>
-
-								<!-- Moons Edit Section -->
-								<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 space-y-2">
-									<div class="flex items-center justify-between">
-										<span
-											class="text-[9px] font-mono text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider"
-											>Moons ({{ (planet.moons || []).length }})</span
-										>
-										<button
-											type="button"
-											@click="addSubNestedItem(idx, 'moons')"
-											class="text-[9px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5 rounded border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors"
-										>
-											+ ADD MOON
-										</button>
-									</div>
-									<div
-										v-if="planet.moons && planet.moons.length > 0"
-										class="space-y-2 pl-2 border-l border-indigo-500/20"
-									>
-										<div
-											v-for="(moon, mIdx) in planet.moons"
-											:key="mIdx"
-											class="space-y-1.5 relative bg-white dark:bg-slate-900/30 p-2 rounded border border-slate-200 dark:border-slate-800/60"
-										>
-											<button
-												type="button"
-												@click="removeSubNestedItem(idx, mIdx, 'moons')"
-												class="absolute top-1.5 right-1.5 text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"
-											>
-												<X class="w-3 h-3" />
-											</button>
-											<input
-												type="text"
-												:value="moon.name"
-												@input="
-													handleSubNestedInputChange(
-														idx,
-														mIdx,
-														'moons',
-														'name',
-														$event.target.value,
-													)
-												"
-												placeholder="Moon Name"
-												class="w-[calc(100%-16px)] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-1 text-[10px] focus:border-indigo-500 outline-none"
-											/>
-											<div class="grid grid-cols-2 gap-1.5">
-												<input
-													type="text"
-													:value="moon.type"
-													@input="
-														handleSubNestedInputChange(
-															idx,
-															mIdx,
-															'moons',
-															'type',
-															$event.target.value,
-														)
-													"
-													placeholder="Moon Type"
-													class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-1 text-[10px] focus:border-indigo-500 outline-none"
-												/>
-												<input
-													type="text"
-													:value="moon.description"
-													@input="
-														handleSubNestedInputChange(
-															idx,
-															mIdx,
-															'moons',
-															'description',
-															$event.target.value,
-														)
-													"
-													placeholder="Moon Description"
-													class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-1 text-[10px] focus:border-indigo-500 outline-none"
-												/>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<!-- POIs Edit Section -->
-								<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 space-y-2">
-									<div class="flex items-center justify-between">
-										<span
-											class="text-[9px] font-mono text-amber-600 dark:text-amber-500 font-bold uppercase tracking-wider"
-											>Points of Interest ({{
-												(planet.points_of_interest || []).length
-											}})</span
-										>
-										<button
-											type="button"
-											@click="addSubNestedItem(idx, 'points_of_interest')"
-											class="text-[9px] font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
-										>
-											+ ADD POI
-										</button>
-									</div>
-									<div
-										v-if="
-											planet.points_of_interest &&
-											planet.points_of_interest.length > 0
-										"
-										class="space-y-2 pl-2 border-l border-amber-500/20"
-									>
-										<div
-											v-for="(poi, pIdx) in planet.points_of_interest"
-											:key="pIdx"
-											class="space-y-1.5 relative bg-white dark:bg-slate-900/30 p-2 rounded border border-slate-200 dark:border-slate-800/60"
-										>
-											<button
-												type="button"
-												@click="
-													removeSubNestedItem(idx, pIdx, 'points_of_interest')
-												"
-												class="absolute top-1.5 right-1.5 text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"
-											>
-												<X class="w-3 h-3" />
-											</button>
-											<input
-												type="text"
-												:value="poi.name"
-												@input="
-													handleSubNestedInputChange(
-														idx,
-														pIdx,
-														'points_of_interest',
-														'name',
-														$event.target.value,
-													)
-												"
-												placeholder="POI Name"
-												class="w-[calc(100%-16px)] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-1 text-[10px] focus:border-amber-500 outline-none"
-											/>
-											<input
-												type="text"
-												:value="poi.description"
-												@input="
-													handleSubNestedInputChange(
-														idx,
-														pIdx,
-														'points_of_interest',
-														'description',
-														$event.target.value,
-													)
-												"
-												placeholder="POI Description"
-												class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-1 text-[10px] focus:border-amber-500 outline-none"
-											/>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<div class="space-y-4">
-						<div class="flex items-center justify-between">
-							<h3
-								class="text-[10px] tracking-widest font-mono text-amber-600 dark:text-amber-500 uppercase font-black"
-							>
-								ORBITAL INFRASTRUCTURE
-							</h3>
-							<button
-								@click="addItem('bases')"
-								class="text-[10px] font-mono bg-blue-500/20 text-blue-600 dark:text-blue-400 px-2 py-1 rounded border border-blue-500/30 hover:bg-blue-500/30 transition-colors"
-							>
-								+ ADD BASE
-							</button>
-						</div>
-
-						<div class="space-y-3">
-							<div
-								v-for="(base, idx) in system.bases"
-								:key="idx"
-								class="p-3 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 relative"
-							>
-								<button
-									@click="removeItem(idx, 'bases')"
-									class="absolute top-2 right-2 text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"
-								>
-									<X class="w-3.5 h-3.5" />
-								</button>
-								<input
-									type="text"
-									:value="base.name"
-									@input="
-										handleNestedInputChange(
-											idx,
-											'name',
-											$event.target.value,
-											'bases',
-										)
-									"
-									placeholder="Base Name"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none"
-								/>
-								<input
-									type="text"
-									:value="base.type"
-									@input="
-										handleNestedInputChange(
-											idx,
-											'type',
-											$event.target.value,
-											'bases',
-										)
-									"
-									placeholder="Base Type"
-									class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none"
-								/>
-							</div>
-						</div>
-					</div>
-				</div>
+				<SystemInspectorEditor
+					v-if="isEditMode"
+					:system="system"
+					:systems="systems"
+					:factions="factions"
+					:adjacent-lanes="adjacentLanes"
+					@update-system="emit('update-system', $event)"
+					@delete-system="emit('delete-system', $event)"
+					@add-connection="emit('add-connection', $event)"
+					@remove-connection="emit('remove-connection', $event)"
+				/>
 
 				<!-- VIEW MODE DISPLAY -->
 				<div v-else class="space-y-6">
@@ -806,7 +194,7 @@ const availableSystemsToConnect = computed(() => {
 						class="p-3 rounded-lg border flex items-center gap-3 bg-slate-50/60 dark:bg-slate-950/20 border-slate-200 dark:border-[color:var(--sys-color-faint)]"
 						:style="{
 							'--sys-color': system.color,
-							'--sys-color-faint': `${system.color}30`,
+							'--sys-color-faint': `color-mix(in srgb, ${system.color} 20%, transparent)`,
 						}"
 					>
 						<Shield
@@ -830,14 +218,18 @@ const availableSystemsToConnect = computed(() => {
 						v-else
 						class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center gap-3 bg-slate-50/60 dark:bg-slate-950/20"
 					>
-						<Shield class="w-5 h-5 shrink-0 text-slate-400 dark:text-slate-600" />
+						<Shield
+							class="w-5 h-5 shrink-0 text-slate-400 dark:text-slate-600"
+						/>
 						<div>
 							<div
 								class="text-[9px] font-mono tracking-widest text-slate-500 uppercase"
 							>
 								POLITICAL STATUS
 							</div>
-							<div class="text-sm font-bold tracking-wide text-slate-500 dark:text-slate-400">
+							<div
+								class="text-sm font-bold tracking-wide text-slate-500 dark:text-slate-400"
+							>
 								INDEPENDENT / NEUTRAL
 							</div>
 						</div>
@@ -846,6 +238,7 @@ const availableSystemsToConnect = computed(() => {
 					<!-- Navigation Pathfinder Controls -->
 					<div class="grid grid-cols-2 gap-2">
 						<button
+							type="button"
 							@click="emit('set-origin', system.id)"
 							:class="[
 								'py-2 px-3 rounded-lg border text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all',
@@ -856,12 +249,17 @@ const availableSystemsToConnect = computed(() => {
 						>
 							<MapPin
 								class="w-3.5 h-3.5"
-								:class="isOrigin ? 'text-green-600 dark:text-green-400' : 'text-slate-500 dark:text-slate-400'"
+								:class="
+									isOrigin
+										? 'text-green-600 dark:text-green-400'
+										: 'text-slate-500 dark:text-slate-400'
+								"
 							/>
 							{{ isOrigin ? "ORIGIN" : "SET ORIGIN" }}
 						</button>
 
 						<button
+							type="button"
 							@click="emit('set-destination', system.id)"
 							:class="[
 								'py-2 px-3 rounded-lg border text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all',
@@ -872,7 +270,11 @@ const availableSystemsToConnect = computed(() => {
 						>
 							<MapPin
 								class="w-3.5 h-3.5"
-								:class="isDestination ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'"
+								:class="
+									isDestination
+										? 'text-rose-600 dark:text-rose-400'
+										: 'text-slate-500 dark:text-slate-400'
+								"
 							/>
 							{{ isDestination ? "DESTINATION" : "SET DEST" }}
 						</button>
@@ -904,14 +306,16 @@ const availableSystemsToConnect = computed(() => {
 						<h3
 							class="text-xs font-mono tracking-widest text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1.5"
 						>
-							<Orbit class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+							<Orbit
+								class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"
+							/>
 							Planetary Survey ({{ system.planets.length }})
 						</h3>
 
 						<div class="space-y-2.5">
 							<div
-								v-for="planet in system.planets"
-								:key="planet.name"
+								v-for="(planet, pIdx) in system.planets"
+								:key="`${planet.name}-${pIdx}`"
 								class="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border border-slate-200 dark:border-slate-800/50 hover:border-slate-300 dark:hover:border-slate-700/50 transition-colors"
 							>
 								<div class="flex items-center justify-between mb-1">
@@ -927,7 +331,9 @@ const availableSystemsToConnect = computed(() => {
 										{{ planet.type }}
 									</span>
 								</div>
-								<p class="text-xs text-slate-500 dark:text-slate-400 leading-normal mb-2">
+								<p
+									class="text-xs text-slate-500 dark:text-slate-400 leading-normal mb-2"
+								>
 									{{ planet.description }}
 								</p>
 								<div
@@ -938,17 +344,19 @@ const availableSystemsToConnect = computed(() => {
 										<span class="text-[9px] font-mono text-slate-500 block"
 											>GRAVITY</span
 										>
-										<span class="text-[10px] font-bold text-slate-600 dark:text-slate-300">{{
-											planet.gravity
-										}}</span>
+										<span
+											class="text-[10px] font-bold text-slate-600 dark:text-slate-300"
+											>{{ planet.gravity }}</span
+										>
 									</div>
 									<div v-if="planet.population">
 										<span class="text-[9px] font-mono text-slate-500 block"
 											>POPULATION</span
 										>
-										<span class="text-[10px] font-bold text-slate-600 dark:text-slate-300">{{
-											planet.population
-										}}</span>
+										<span
+											class="text-[10px] font-bold text-slate-600 dark:text-slate-300"
+											>{{ planet.population }}</span
+										>
 									</div>
 								</div>
 
@@ -962,30 +370,38 @@ const availableSystemsToConnect = computed(() => {
 									class="flex flex-wrap gap-2 mt-2 pt-2 border-t border-slate-200 dark:border-slate-800/30 text-[10px] font-mono"
 								>
 									<button
+										type="button"
 										v-if="planet.moons && planet.moons.length > 0"
-										@click="toggleMoons(planet.name)"
+										@click="toggleMoons(pIdx)"
+										:aria-expanded="Boolean(expandedMoons[pIdx])"
 										class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/40 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
 									>
-										<Orbit class="w-3 h-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
+										<Orbit
+											class="w-3 h-3 text-indigo-600 dark:text-indigo-400 shrink-0"
+										/>
 										Moons ({{ planet.moons.length }})
 										<ChevronDown
-											v-if="!expandedMoons[planet.name]"
+											v-if="!expandedMoons[pIdx]"
 											class="w-3 h-3 text-slate-500"
 										/>
 										<ChevronUp v-else class="w-3 h-3 text-slate-500" />
 									</button>
 									<button
+										type="button"
 										v-if="
 											planet.points_of_interest &&
 											planet.points_of_interest.length > 0
 										"
-										@click="togglePOIs(planet.name)"
+										@click="togglePOIs(pIdx)"
+										:aria-expanded="Boolean(expandedPOIs[pIdx])"
 										class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/40 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
 									>
-										<MapPin class="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
+										<MapPin
+											class="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0"
+										/>
 										Points of Interest ({{ planet.points_of_interest.length }})
 										<ChevronDown
-											v-if="!expandedPOIs[planet.name]"
+											v-if="!expandedPOIs[pIdx]"
 											class="w-3 h-3 text-slate-500"
 										/>
 										<ChevronUp v-else class="w-3 h-3 text-slate-500" />
@@ -997,19 +413,20 @@ const availableSystemsToConnect = computed(() => {
 									v-if="
 										planet.moons &&
 										planet.moons.length > 0 &&
-										expandedMoons[planet.name]
+										expandedMoons[pIdx]
 									"
 									class="mt-2 pl-3 border-l-2 border-indigo-500/30 space-y-2 bg-slate-50/60 dark:bg-slate-950/20 p-2 rounded-r-lg"
 								>
 									<div
-										v-for="moon in planet.moons"
-										:key="moon.name"
+										v-for="(moon, mIdx) in planet.moons"
+										:key="`${moon.name}-${mIdx}`"
 										class="text-xs"
 									>
 										<div class="flex items-center justify-between">
-											<span class="font-semibold text-slate-700 dark:text-slate-200">{{
-												moon.name
-											}}</span>
+											<span
+												class="font-semibold text-slate-700 dark:text-slate-200"
+												>{{ moon.name }}</span
+											>
 											<span
 												v-if="moon.type"
 												class="text-[9px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-1.5 py-0.5 rounded"
@@ -1031,19 +448,22 @@ const availableSystemsToConnect = computed(() => {
 									v-if="
 										planet.points_of_interest &&
 										planet.points_of_interest.length > 0 &&
-										expandedPOIs[planet.name]
+										expandedPOIs[pIdx]
 									"
 									class="mt-2 pl-3 border-l-2 border-amber-500/30 space-y-2 bg-slate-50/60 dark:bg-slate-950/20 p-2 rounded-r-lg"
 								>
 									<div
-										v-for="poi in planet.points_of_interest"
-										:key="poi.name"
+										v-for="(poi, poiIdx) in planet.points_of_interest"
+										:key="`${poi.name}-${poiIdx}`"
 										class="text-xs"
 									>
-										<span class="font-semibold text-slate-700 dark:text-slate-200 block">{{
-											poi.name
-										}}</span>
-										<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-normal">
+										<span
+											class="font-semibold text-slate-700 dark:text-slate-200 block"
+											>{{ poi.name }}</span
+										>
+										<p
+											class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-normal"
+										>
 											{{ poi.description }}
 										</p>
 									</div>
@@ -1057,18 +477,22 @@ const availableSystemsToConnect = computed(() => {
 						<h3
 							class="text-xs font-mono tracking-widest text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1.5"
 						>
-							<Shield class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+							<Shield
+								class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
+							/>
 							Orbital Infrastructure ({{ system.bases.length }})
 						</h3>
 
 						<div class="space-y-2.5">
 							<div
-								v-for="base in system.bases"
-								:key="base.name"
+								v-for="(base, bIdx) in system.bases"
+								:key="`${base.name}-${bIdx}`"
 								class="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border border-slate-200 dark:border-slate-800/50 flex items-center justify-between"
 							>
 								<div>
-									<div class="font-semibold text-sm text-slate-800 dark:text-slate-100">
+									<div
+										class="font-semibold text-sm text-slate-800 dark:text-slate-100"
+									>
 										{{ base.name }}
 									</div>
 									<div
@@ -1089,12 +513,15 @@ const availableSystemsToConnect = computed(() => {
 						<h3
 							class="text-xs font-mono tracking-widest text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1.5"
 						>
-							<ArrowRight class="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+							<ArrowRight
+								class="w-3.5 h-3.5 text-purple-600 dark:text-purple-400"
+							/>
 							Active Jump Corridors ({{ adjacentLanes.length }})
 						</h3>
 
 						<div class="space-y-1.5">
 							<button
+								type="button"
 								v-for="lane in adjacentLanes"
 								:key="lane.system.id + '-' + lane.type"
 								@click="emit('select-system', lane.system.id)"
@@ -1127,28 +554,6 @@ const availableSystemsToConnect = computed(() => {
 					</div>
 				</div>
 			</div>
-		</div>
+		</aside>
 	</Transition>
 </template>
-
-<style scoped>
-.custom-scrollbar::-webkit-scrollbar {
-	width: 5px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-	background: transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-	background: #cbd5e1;
-	border-radius: 4px;
-}
-.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-	background: #334155;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-	background: #94a3b8;
-}
-.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-	background: #475569;
-}
-</style>

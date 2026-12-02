@@ -1,10 +1,11 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 import { Sun, Moon, Database } from "lucide-vue-next";
 
 import Starmap from "./components/Starmap.vue";
 import ControlPanel from "./components/ControlPanel.vue";
 import SystemInspector from "./components/SystemInspector.vue";
+import { findShortestPath, filterSystems } from "./utils/pathfinding.js";
 
 import systemsDataRaw from "./data/systems.json";
 import connectionsDataRaw from "./data/connections.json";
@@ -12,11 +13,80 @@ import factionsDataRaw from "./data/factions.json";
 
 import pkg from "../package.json";
 
+// Draft persistence & unsaved-changes tracking
+const DRAFT_STORAGE_KEY = "starmap_draft_v1";
+
+const loadInitialData = () => {
+	try {
+		const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+		if (raw) {
+			const parsed = JSON.parse(raw);
+			if (
+				Array.isArray(parsed?.systems) &&
+				Array.isArray(parsed?.connections) &&
+				Array.isArray(parsed?.factions)
+			) {
+				return { ...parsed, hasDraft: true };
+			}
+		}
+	} catch {
+		// Ignore malformed draft in localStorage
+	}
+	return {
+		systems: structuredClone(systemsDataRaw),
+		connections: structuredClone(connectionsDataRaw),
+		factions: structuredClone(factionsDataRaw),
+		hasDraft: false,
+	};
+};
+
+const initialData = loadInitialData();
+
 // Reactive State
 const version = pkg.version;
-const systemsData = ref(JSON.parse(JSON.stringify(systemsDataRaw)));
-const connectionsData = ref(JSON.parse(JSON.stringify(connectionsDataRaw)));
-const factionsData = ref(JSON.parse(JSON.stringify(factionsDataRaw)));
+const systemsData = ref(initialData.systems);
+const connectionsData = ref(initialData.connections);
+const factionsData = ref(initialData.factions);
+const hasUnsavedChanges = ref(initialData.hasDraft);
+
+let draftSaveTimer = null;
+const markDirty = () => {
+	hasUnsavedChanges.value = true;
+	if (draftSaveTimer !== null) clearTimeout(draftSaveTimer);
+	draftSaveTimer = setTimeout(() => {
+		try {
+			localStorage.setItem(
+				DRAFT_STORAGE_KEY,
+				JSON.stringify({
+					systems: systemsData.value,
+					connections: connectionsData.value,
+					factions: factionsData.value,
+				}),
+			);
+		} catch {
+			// Ignore quota errors
+		}
+	}, 300);
+};
+
+const discardDraft = () => {
+	if (
+		!confirm(
+			"Discard all unsaved edits and restore the original map datasets?",
+		)
+	) {
+		return;
+	}
+	if (draftSaveTimer !== null) clearTimeout(draftSaveTimer);
+	localStorage.removeItem(DRAFT_STORAGE_KEY);
+	systemsData.value = structuredClone(systemsDataRaw);
+	connectionsData.value = structuredClone(connectionsDataRaw);
+	factionsData.value = structuredClone(factionsDataRaw);
+	hasUnsavedChanges.value = false;
+	selectedSystemId.value = null;
+	originId.value = null;
+	destinationId.value = null;
+};
 
 const searchQuery = ref("");
 const selectedFactionId = ref("");
@@ -43,41 +113,19 @@ const activeConnections = computed(() => {
 
 // Search & Filter systems
 const filteredSystems = computed(() => {
-	return systemsData.value.filter((sys) => {
-		// 1. Faction filter
-		if (selectedFactionId.value === "independent") {
-			if (sys.faction && sys.faction !== "") return false;
-		} else if (
-			selectedFactionId.value &&
-			sys.faction !== selectedFactionId.value
-		) {
-			return false;
-		}
-
-		// 2. Search query filter
-		if (searchQuery.value) {
-			const q = searchQuery.value.toLowerCase();
-			const matchName = sys.name.toLowerCase().includes(q);
-			const matchDesc = sys.description?.toLowerCase().includes(q);
-			const matchPlanets = sys.planets?.some(
-				(p) =>
-					p.name.toLowerCase().includes(q) ||
-					p.description.toLowerCase().includes(q),
-			);
-			const matchBases = sys.bases?.some(
-				(b) =>
-					b.name.toLowerCase().includes(q) || b.type.toLowerCase().includes(q),
-			);
-			return matchName || matchDesc || matchPlanets || matchBases;
-		}
-
-		return true;
+	return filterSystems(systemsData.value, {
+		factionId: selectedFactionId.value,
+		searchQuery: searchQuery.value,
 	});
+});
+
+const systemsById = computed(() => {
+	return new Map(systemsData.value.map((s) => [s.id, s]));
 });
 
 // Get system & faction record for the active inspector selection
 const selectedSystem = computed(() => {
-	return systemsData.value.find((s) => s.id === selectedSystemId.value) || null;
+	return systemsById.value.get(selectedSystemId.value) || null;
 });
 
 const selectedSystemFaction = computed(() => {
@@ -88,82 +136,14 @@ const selectedSystemFaction = computed(() => {
 	);
 });
 
-// Shortest Path Dijkstra Solver (custom graph algorithm)
-const findShortestPath = (startId, endId) => {
-	if (!startId || !endId) return null;
-	if (startId === endId) return [startId];
-
-	// Build adjacency list utilizing only ACTIVE hyperlanes
-	const adj = {};
-	systemsData.value.forEach((sys) => {
-		adj[sys.id] = [];
-	});
-
-	activeConnections.value.forEach((conn) => {
-		// Filter by jump core level
-		const laneLevel = parseInt(conn.type.split(" ")[1]);
-		if (laneLevel > jumpCoreLevel.value) return;
-
-		const fromSys = systemsData.value.find((s) => s.id === conn.from);
-		const toSys = systemsData.value.find((s) => s.id === conn.to);
-
-		if (fromSys && toSys) {
-			// Euclidean distance coordinates calculation
-			const dx = fromSys.x - toSys.x;
-			const dy = fromSys.y - toSys.y;
-			const weight = Math.sqrt(dx * dx + dy * dy);
-
-			adj[conn.from].push({ node: conn.to, weight });
-			adj[conn.to].push({ node: conn.from, weight });
-		}
-	});
-
-	// Dijkstra's solver
-	const distances = {};
-	const previous = {};
-	const queue = [];
-
-	systemsData.value.forEach((sys) => {
-		distances[sys.id] = Infinity;
-		previous[sys.id] = null;
-	});
-
-	distances[startId] = 0;
-	queue.push({ id: startId, dist: 0 });
-
-	while (queue.length > 0) {
-		// Sort queue by closest distance
-		queue.sort((a, b) => a.dist - b.dist);
-		const { id: u } = queue.shift();
-
-		if (u === endId) break;
-
-		const neighbors = adj[u] || [];
-		for (const edge of neighbors) {
-			const v = edge.node;
-			const alt = distances[u] + edge.weight;
-			if (alt < distances[v]) {
-				distances[v] = alt;
-				previous[v] = u;
-				queue.push({ id: v, dist: alt });
-			}
-		}
-	}
-
-	// Reconstruct shortest pathway array
-	if (distances[endId] === Infinity) return null;
-
-	const path = [];
-	let curr = endId;
-	while (curr !== null) {
-		path.unshift(curr);
-		curr = previous[curr];
-	}
-	return path;
-};
-
 const shortestPath = computed(() => {
-	return findShortestPath(originId.value, destinationId.value);
+	return findShortestPath(
+		systemsById.value,
+		activeConnections.value,
+		originId.value,
+		destinationId.value,
+		jumpCoreLevel.value,
+	);
 });
 
 // Event Handlers
@@ -202,6 +182,7 @@ const handleUpdateSystem = (updatedSystem) => {
 	const index = systemsData.value.findIndex((s) => s.id === updatedSystem.id);
 	if (index !== -1) {
 		systemsData.value[index] = updatedSystem;
+		markDirty();
 	}
 };
 
@@ -221,6 +202,7 @@ const handleDeleteSystem = (sysId) => {
 	}
 	if (originId.value === sysId) originId.value = null;
 	if (destinationId.value === sysId) destinationId.value = null;
+	markDirty();
 };
 
 const handleAddSystem = () => {
@@ -239,6 +221,7 @@ const handleAddSystem = () => {
 	};
 	systemsData.value.push(newSystem);
 	selectedSystemId.value = newId;
+	markDirty();
 };
 
 const handleAddConnection = ({ from, to, type }) => {
@@ -251,12 +234,14 @@ const handleAddConnection = ({ from, to, type }) => {
 	} else {
 		connectionsData.value.push({ from, to, type });
 	}
+	markDirty();
 };
 
 const handleUpdateFaction = (updatedFaction) => {
 	const index = factionsData.value.findIndex((f) => f.id === updatedFaction.id);
 	if (index !== -1) {
 		factionsData.value[index] = updatedFaction;
+		markDirty();
 	}
 };
 
@@ -265,6 +250,7 @@ const handleRemoveConnection = ({ from, to }) => {
 		(c) =>
 			!((c.from === from && c.to === to) || (c.from === to && c.to === from)),
 	);
+	markDirty();
 };
 
 const downloadData = () => {
@@ -274,17 +260,24 @@ const downloadData = () => {
 		factions: factionsData.value,
 	};
 
-	Object.entries(data).forEach(([key, value]) => {
-		const blob = new Blob([JSON.stringify(value, null, "\t")], {
-			type: "application/json",
-		});
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = `${key}.json`;
-		a.click();
-		URL.revokeObjectURL(url);
+	Object.entries(data).forEach(([key, value], idx) => {
+		setTimeout(() => {
+			const blob = new Blob([JSON.stringify(value, null, "\t")], {
+				type: "application/json",
+			});
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement("a");
+			a.href = url;
+			a.download = `${key}.json`;
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+			setTimeout(() => URL.revokeObjectURL(url), 1000);
+		}, idx * 150);
 	});
+
+	hasUnsavedChanges.value = false;
+	localStorage.removeItem(DRAFT_STORAGE_KEY);
 };
 
 const toggleEditMode = () => {
@@ -307,6 +300,18 @@ const applyTheme = () => {
 	}
 };
 
+const handleKeyDown = (e) => {
+	if (e.altKey && e.shiftKey && e.code === "KeyE") {
+		toggleEditMode();
+	}
+};
+
+const handleBeforeUnload = (e) => {
+	if (!hasUnsavedChanges.value) return;
+	e.preventDefault();
+	e.returnValue = "";
+};
+
 // Run on init
 onMounted(() => {
 	const savedTheme = localStorage.getItem("theme");
@@ -314,11 +319,14 @@ onMounted(() => {
 	applyTheme();
 
 	// Hidden shortcut to toggle edit mode: Alt + Shift + E
-	window.addEventListener("keydown", (e) => {
-		if (e.altKey && e.shiftKey && e.key === "E") {
-			toggleEditMode();
-		}
-	});
+	window.addEventListener("keydown", handleKeyDown);
+	window.addEventListener("beforeunload", handleBeforeUnload);
+});
+
+onUnmounted(() => {
+	window.removeEventListener("keydown", handleKeyDown);
+	window.removeEventListener("beforeunload", handleBeforeUnload);
+	if (draftSaveTimer !== null) clearTimeout(draftSaveTimer);
 });
 </script>
 
@@ -335,19 +343,23 @@ onMounted(() => {
 				<div
 					class="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center"
 				>
-					<Database class="w-4.5 h-4.5 text-blue-500" />
+					<Database class="w-[18px] h-[18px] text-blue-500" />
 				</div>
 				<div>
 					<h1
 						class="text-sm font-display font-black tracking-widest text-slate-900 dark:text-white uppercase flex items-center gap-2"
 					>
 						🌌 STARNAV
-						<span
+						<button
+							type="button"
 							@click="toggleEditMode"
-							class="cursor-default select-none text-blue-500 text-xs font-bold font-mono px-1.5 py-0.5 bg-blue-500/10 rounded-md border border-blue-500/20 hover:bg-blue-500/20 transition-colors"
-							title="System Version"
-							>V{{ version }}</span
+							:aria-pressed="isEditMode"
+							aria-label="Toggle edit mode"
+							class="cursor-pointer select-none text-blue-500 text-xs font-bold font-mono px-1.5 py-0.5 bg-blue-500/10 rounded-md border border-blue-500/20 hover:bg-blue-500/20 transition-colors"
+							title="System Version (Click to toggle Edit Mode)"
 						>
+							V{{ version }}
+						</button>
 					</h1>
 				</div>
 			</div>
@@ -364,6 +376,15 @@ onMounted(() => {
 
 			<!-- Quick Actions (Theme Switch) -->
 			<div class="flex items-center gap-2">
+				<button
+					v-if="isEditMode && hasUnsavedChanges"
+					@click="discardDraft"
+					class="px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/40 text-red-600 dark:text-red-400 text-xs font-bold font-mono hover:bg-red-500/20 transition-colors"
+					title="Discard Unsaved Draft"
+				>
+					DISCARD DRAFT
+				</button>
+
 				<button
 					v-if="isEditMode"
 					@click="downloadData"
@@ -385,12 +406,14 @@ onMounted(() => {
 				<div class="w-px h-6 bg-slate-200 dark:bg-slate-800 mx-1"></div>
 
 				<button
+					type="button"
 					@click="toggleTheme"
+					aria-label="Toggle color theme"
 					class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/50 transition-colors flex items-center justify-center"
 					title="Toggle Color Theme"
 				>
-					<Sun v-if="theme === 'dark'" class="w-4.5 h-4.5" />
-					<Moon v-else class="w-4.5 h-4.5" />
+					<Sun v-if="theme === 'dark'" class="w-[18px] h-[18px]" />
+					<Moon v-else class="w-[18px] h-[18px]" />
 				</button>
 			</div>
 		</header>
