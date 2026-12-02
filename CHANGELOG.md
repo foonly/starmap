@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0 (2026-12-02)
+
+#### Features
+
+- audit fixes, SVG performance, draft persistence, tests and touch support (550fee2)
+
 ## 1.11.0 (2026-10-13)
 
 #### Features
@@ -106,4 +112,3 @@
 
 - data: remove invalid capella_minor connection (83a6d19)
 - starmap: improve animation centering and remove dash pattern (7c5e65f)
-
