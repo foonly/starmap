@@ -13,6 +13,10 @@ import {
 	ChevronUp,
 } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
+import {
+	calculateDistanceLY,
+	validateLaneClass,
+} from "../utils/pathfinding.js";
 import SystemInspectorEditor from "./SystemInspectorEditor.vue";
 
 const props = defineProps({
@@ -78,6 +82,10 @@ const adjacentLanes = computed(() => {
 				system: neighbor,
 				type: c.type,
 				color: getLaneColor(c.type),
+				distanceLy: neighbor ? calculateDistanceLY(props.system, neighbor) : 0,
+				validation: neighbor
+					? validateLaneClass(props.system, neighbor, c.type)
+					: null,
 			};
 		})
 		.filter((item) => item.system !== undefined)
@@ -539,7 +547,12 @@ const togglePOIs = (planetIdx) => {
 										{{ lane.system.name }}
 									</span>
 								</div>
-								<div class="flex items-center gap-1.5">
+								<div class="flex items-center gap-2 shrink-0">
+									<span
+										class="text-[10px] font-mono text-slate-500 dark:text-slate-400"
+									>
+										{{ lane.distanceLy.toFixed(1) }} ly
+									</span>
 									<span
 										class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded tracking-wider text-white"
 										:style="{ backgroundColor: `${lane.color}cc` }"

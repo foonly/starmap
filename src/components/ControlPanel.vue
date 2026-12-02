@@ -10,8 +10,13 @@ import {
 	RefreshCw,
 	Layers,
 	SlidersHorizontal,
+	AlertTriangle,
 } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
+import {
+	calculateDistanceLY,
+	validateLaneClass,
+} from "../utils/pathfinding.js";
 
 const isMobileOpen = ref(false);
 
@@ -19,6 +24,10 @@ const props = defineProps({
 	systems: {
 		type: Array,
 		required: true,
+	},
+	connections: {
+		type: Array,
+		default: () => [],
 	},
 	factions: {
 		type: Array,
@@ -71,6 +80,7 @@ const emit = defineEmits([
 	"clear-route",
 	"select-system",
 	"add-system",
+	"add-connection",
 	"update-faction",
 ]);
 
@@ -81,29 +91,71 @@ const updateFactionNumber = (fac, field, raw) => {
 	emit("update-faction", { ...fac, [field]: value });
 };
 
-// Find actual system records for origin/destination
-const originSystem = computed(() =>
-	props.systems.find((s) => s.id === props.originId),
+const systemsById = computed(
+	() => new Map(props.systems.map((s) => [s.id, s])),
 );
+
+// Find actual system records for origin/destination
+const originSystem = computed(() => systemsById.value.get(props.originId));
 const destinationSystem = computed(() =>
-	props.systems.find((s) => s.id === props.destinationId),
+	systemsById.value.get(props.destinationId),
 );
 
 // Generate path steps list with transit details
 const routeSteps = computed(() => {
 	if (!props.shortestPath || props.shortestPath.length === 0) return [];
-	const byId = new Map(props.systems.map((s) => [s.id, s]));
+	const byId = systemsById.value;
 	return props.shortestPath.map((id) => byId.get(id)).filter(Boolean);
 });
 
-// Calculate simple statistics for the solved path
+// Calculate statistics for the solved path
 const routeStats = computed(() => {
-	if (!props.shortestPath || props.shortestPath.length < 2) return null;
+	if (routeSteps.value.length < 2) return null;
+	let distanceLy = 0;
+	for (let i = 0; i < routeSteps.value.length - 1; i++) {
+		distanceLy += calculateDistanceLY(
+			routeSteps.value[i],
+			routeSteps.value[i + 1],
+		);
+	}
 	return {
-		jumps: props.shortestPath.length - 1,
+		jumps: routeSteps.value.length - 1,
+		distanceLy,
 		hazards: routeSteps.value.filter((s) => s.type === "black_hole").length,
 	};
 });
+
+// Audit all connections against distance & black-hole class rules (Edit Mode)
+const laneWarnings = computed(() => {
+	if (!props.isEditMode) return [];
+	const byId = systemsById.value;
+	const warnings = [];
+	for (const conn of props.connections) {
+		const fromSys = byId.get(conn.from);
+		const toSys = byId.get(conn.to);
+		const validation = validateLaneClass(fromSys, toSys, conn.type);
+		if (validation) {
+			warnings.push({
+				key: `${conn.from}-${conn.to}`,
+				from: fromSys,
+				to: toSys,
+				currentType: conn.type,
+				...validation,
+			});
+		}
+	}
+	return warnings;
+});
+
+const fixAllLaneWarnings = () => {
+	for (const w of laneWarnings.value) {
+		emit("add-connection", {
+			from: w.from.id,
+			to: w.to.id,
+			type: w.expected,
+		});
+	}
+};
 </script>
 
 <template>
@@ -158,6 +210,67 @@ const routeStats = computed(() => {
 				>
 					+ REGISTER NEW SYSTEM
 				</button>
+			</div>
+
+			<!-- Lane Class Warnings (Edit Mode Only) -->
+			<div
+				v-if="isEditMode && laneWarnings.length > 0"
+				class="space-y-2.5 bg-amber-500/10 dark:bg-amber-950/30 p-3 rounded-lg border border-amber-500/40"
+			>
+				<div class="flex items-center justify-between gap-2">
+					<span
+						class="text-[10px] font-mono tracking-widest text-amber-700 dark:text-amber-400 font-bold uppercase flex items-center gap-1.5"
+					>
+						<AlertTriangle class="w-3.5 h-3.5 shrink-0" />
+						Lane Warnings ({{ laneWarnings.length }})
+					</span>
+					<button
+						type="button"
+						@click="fixAllLaneWarnings"
+						class="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 transition-colors"
+					>
+						FIX ALL
+					</button>
+				</div>
+				<div class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-0.5">
+					<div
+						v-for="w in laneWarnings"
+						:key="w.key"
+						class="p-2 rounded bg-white/80 dark:bg-slate-950/60 border border-amber-500/30 space-y-1.5 text-[10px]"
+					>
+						<div class="flex items-center justify-between gap-1">
+							<button
+								type="button"
+								@click="emit('select-system', w.from.id)"
+								class="font-semibold text-slate-800 dark:text-slate-100 hover:text-blue-500 dark:hover:text-blue-400 truncate text-left"
+								:title="`Inspect ${w.from.name}`"
+							>
+								{{ w.from.name }} ↔ {{ w.to.name }}
+							</button>
+							<span class="font-mono text-slate-500 shrink-0">
+								{{ w.distanceLy.toFixed(1) }} ly
+							</span>
+						</div>
+						<div class="flex items-center justify-between gap-2">
+							<span class="font-mono text-[9px] text-amber-700 dark:text-amber-400">
+								{{ w.reason }} ({{ w.currentType }})
+							</span>
+							<button
+								type="button"
+								@click="
+									emit('add-connection', {
+										from: w.from.id,
+										to: w.to.id,
+										type: w.expected,
+									})
+								"
+								class="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-300 border border-amber-500/40 shrink-0 transition-colors"
+							>
+								→ {{ w.expected }}
+							</button>
+						</div>
+					</div>
+				</div>
 			</div>
 
 			<!-- Faction Editor (Edit Mode Only) -->
@@ -456,15 +569,13 @@ const routeStats = computed(() => {
 					class="space-y-3 border-t border-slate-200 dark:border-slate-800/80 pt-3"
 				>
 					<!-- Path Stats -->
-					<div v-if="routeStats" class="grid grid-cols-2 gap-2 text-center">
+					<div v-if="routeStats" class="grid grid-cols-3 gap-1.5 text-center">
 						<div
 							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
 						>
-							<div class="text-[9px] font-mono text-slate-400">
-								TOTAL TRANSITS
-							</div>
+							<div class="text-[8px] font-mono text-slate-400">TRANSITS</div>
 							<div
-								class="text-lg font-display font-bold text-blue-500 dark:text-blue-400"
+								class="text-sm font-display font-bold text-blue-500 dark:text-blue-400"
 							>
 								{{ routeStats.jumps }}
 								{{ routeStats.jumps === 1 ? "Jump" : "Jumps" }}
@@ -473,11 +584,19 @@ const routeStats = computed(() => {
 						<div
 							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
 						>
-							<div class="text-[9px] font-mono text-slate-400">
-								ANOMALY HAZARDS
-							</div>
+							<div class="text-[8px] font-mono text-slate-400">DISTANCE</div>
 							<div
-								class="text-lg font-display font-bold text-amber-500 dark:text-amber-400"
+								class="text-sm font-display font-bold text-cyan-600 dark:text-cyan-400"
+							>
+								{{ routeStats.distanceLy.toFixed(1) }} ly
+							</div>
+						</div>
+						<div
+							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
+						>
+							<div class="text-[8px] font-mono text-slate-400">HAZARDS</div>
+							<div
+								class="text-sm font-display font-bold text-amber-500 dark:text-amber-400"
 							>
 								{{ routeStats.hazards }}
 							</div>

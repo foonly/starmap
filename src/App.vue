@@ -447,6 +447,7 @@ onUnmounted(() => {
 			<!-- Left Console Control Panel -->
 			<ControlPanel
 				:systems="systemsData"
+				:connections="connectionsData"
 				:factions="factionsData"
 				v-model:searchQuery="searchQuery"
 				v-model:selectedFactionId="selectedFactionId"
@@ -462,6 +463,7 @@ onUnmounted(() => {
 				@clear-route="clearRouteSelection"
 				@select-system="handleSelectSystem"
 				@add-system="handleAddSystem"
+				@add-connection="handleAddConnection"
 				@update-faction="handleUpdateFaction"
 			/>
 

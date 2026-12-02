@@ -1,6 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { findShortestPath, filterSystems } from "../src/utils/pathfinding.js";
+import {
+	findShortestPath,
+	filterSystems,
+	calculateDistanceLY,
+	validateLaneClass,
+	LIGHT_YEARS_PER_UNIT,
+} from "../src/utils/pathfinding.js";
 
 const mockSystems = [
 	{
@@ -172,5 +178,48 @@ describe("filterSystems", () => {
 			res.map((s) => s.id),
 			["b"],
 		);
+	});
+});
+
+describe("calculateDistanceLY", () => {
+	it("converts 3D coordinate distance to light years using LIGHT_YEARS_PER_UNIT", () => {
+		const ly = calculateDistanceLY(
+			{ x: 0, y: 0, z: 0 },
+			{ x: 30, y: 40, z: 0 },
+		);
+		assert.equal(ly, 50 * LIGHT_YEARS_PER_UNIT);
+	});
+});
+
+describe("validateLaneClass", () => {
+	const starA = { id: "a", type: "star", x: 0, y: 0, z: 0 };
+	const starNear = { id: "near", type: "star", x: 50, y: 0, z: 0 }; // 5 ly
+	const starMid = { id: "mid", type: "star", x: 85, y: 0, z: 0 }; // 8.5 ly
+	const starFar = { id: "far", type: "star", x: 120, y: 0, z: 0 }; // 12 ly
+	const bh1 = { id: "bh1", type: "black_hole", x: 50, y: 0, z: 0 };
+	const bh2 = { id: "bh2", type: "black_hole", x: 150, y: 0, z: 0 };
+
+	it("flags star-to-star lanes under 7 ly that are not class 1", () => {
+		assert.equal(validateLaneClass(starA, starNear, "class 1"), null);
+		const warn = validateLaneClass(starA, starNear, "class 2");
+		assert.equal(warn?.expected, "class 1");
+	});
+
+	it("flags star-to-star lanes over 10 ly that are not class 2", () => {
+		assert.equal(validateLaneClass(starA, starFar, "class 2"), null);
+		const warn = validateLaneClass(starA, starFar, "class 1");
+		assert.equal(warn?.expected, "class 2");
+	});
+
+	it("allows both class 1 and class 2 between 7 and 10 ly", () => {
+		assert.equal(validateLaneClass(starA, starMid, "class 1"), null);
+		assert.equal(validateLaneClass(starA, starMid, "class 2"), null);
+	});
+
+	it("requires class 3 for lanes to a black hole and class 4 between black holes", () => {
+		assert.equal(validateLaneClass(starA, bh1, "class 3"), null);
+		assert.equal(validateLaneClass(starA, bh1, "class 1")?.expected, "class 3");
+		assert.equal(validateLaneClass(bh1, bh2, "class 4"), null);
+		assert.equal(validateLaneClass(bh1, bh2, "class 3")?.expected, "class 4");
 	});
 });

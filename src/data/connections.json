@@ -12,7 +12,7 @@
 	{
 		"from": "ghienna",
 		"to": "capella",
-		"type": "class 2"
+		"type": "class 1"
 	},
 	{
 		"from": "ghienna",
@@ -32,7 +32,7 @@
 	{
 		"from": "vega",
 		"to": "holborn",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "holborn",
@@ -92,7 +92,7 @@
 	{
 		"from": "nashira",
 		"to": "terebel",
-		"type": "class 2"
+		"type": "class 1"
 	},
 	{
 		"from": "nashira",
@@ -102,17 +102,17 @@
 	{
 		"from": "nashira",
 		"to": "adrianus",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "adrianus",
 		"to": "zaniah",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "adrianus",
 		"to": "tyl",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "the_edge_bh",
@@ -137,7 +137,7 @@
 	{
 		"from": "fornax",
 		"to": "kelsen",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "fornax",
@@ -287,7 +287,7 @@
 	{
 		"from": "maestia_prime",
 		"to": "titan_forge",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "io",
@@ -302,12 +302,12 @@
 	{
 		"from": "terminus",
 		"to": "betria",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "betria",
 		"to": "outer_haven",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "outer_haven",
@@ -322,7 +322,7 @@
 	{
 		"from": "lerna",
 		"to": "sinistra_minor",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "ethife",
@@ -407,7 +407,7 @@
 	{
 		"from": "aegis",
 		"to": "vanguard_beta",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "bosona",
@@ -462,7 +462,7 @@
 	{
 		"from": "tethys",
 		"to": "selene",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "tethys",
@@ -537,7 +537,7 @@
 	{
 		"from": "ocularis",
 		"to": "ombra_outpost_alpha",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "ombra_outpost_alpha",
@@ -592,7 +592,7 @@
 	{
 		"from": "clonus_hub",
 		"to": "primus_station",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "ethife",

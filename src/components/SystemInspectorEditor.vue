@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { X } from "lucide-vue-next";
+import { X, AlertTriangle } from "lucide-vue-next";
 
 const props = defineProps({
 	system: {
@@ -282,45 +282,82 @@ const availableSystemsToConnect = computed(() => {
 				<div
 					v-for="lane in adjacentLanes"
 					:key="lane.system.id"
-					class="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded"
+					:class="[
+						'p-2 rounded border space-y-1.5',
+						lane.validation
+							? 'bg-amber-500/10 dark:bg-amber-950/30 border-amber-500/50'
+							: 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800',
+					]"
 				>
-					<div class="flex items-center gap-2">
-						<span
-							class="w-1.5 h-1.5 rounded-full ring-1 ring-slate-900/15 dark:ring-0"
-							:style="{ backgroundColor: lane.system.color }"
-						></span>
-						<span class="text-xs font-mono">{{ lane.system.name }}</span>
+					<div class="flex items-center justify-between gap-2">
+						<div class="flex items-center gap-2 min-w-0">
+							<span
+								class="w-1.5 h-1.5 rounded-full shrink-0 ring-1 ring-slate-900/15 dark:ring-0"
+								:style="{ backgroundColor: lane.system.color }"
+							></span>
+							<span class="text-xs font-mono truncate">{{
+								lane.system.name
+							}}</span>
+							<span class="text-[10px] font-mono text-slate-500 shrink-0">
+								{{ lane.distanceLy.toFixed(1) }} ly
+							</span>
+						</div>
+						<div class="flex items-center gap-2 shrink-0">
+							<select
+								:value="lane.type"
+								:aria-label="`Hyperlane class to ${lane.system.name}`"
+								@change="
+									emit('add-connection', {
+										from: system.id,
+										to: lane.system.id,
+										type: $event.target.value,
+									})
+								"
+								class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[9px] font-mono rounded px-1 py-0.5"
+							>
+								<option value="class 1">Class 1</option>
+								<option value="class 2">Class 2</option>
+								<option value="class 3">Class 3</option>
+								<option value="class 4">Class 4</option>
+							</select>
+							<button
+								type="button"
+								:aria-label="`Remove connection to ${lane.system.name}`"
+								@click="
+									emit('remove-connection', {
+										from: system.id,
+										to: lane.system.id,
+									})
+								"
+								class="text-slate-500 hover:text-red-500 dark:hover:text-red-400"
+							>
+								<X class="w-3.5 h-3.5" />
+							</button>
+						</div>
 					</div>
-					<div class="flex items-center gap-2">
-						<select
-							:value="lane.type"
-							:aria-label="`Hyperlane class to ${lane.system.name}`"
-							@change="
+					<div
+						v-if="lane.validation"
+						class="flex items-center justify-between gap-2 pt-1 border-t border-amber-500/20"
+					>
+						<span
+							class="text-[9px] font-mono text-amber-700 dark:text-amber-400 flex items-center gap-1"
+						>
+							<AlertTriangle class="w-3 h-3 shrink-0" />
+							{{ lane.validation.reason }} — should be
+							{{ lane.validation.expected }}
+						</span>
+						<button
+							type="button"
+							@click="
 								emit('add-connection', {
 									from: system.id,
 									to: lane.system.id,
-									type: $event.target.value,
+									type: lane.validation.expected,
 								})
 							"
-							class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[9px] font-mono rounded px-1 py-0.5"
+							class="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 shrink-0 transition-colors"
 						>
-							<option value="class 1">Class 1</option>
-							<option value="class 2">Class 2</option>
-							<option value="class 3">Class 3</option>
-							<option value="class 4">Class 4</option>
-						</select>
-						<button
-							type="button"
-							:aria-label="`Remove connection to ${lane.system.name}`"
-							@click="
-								emit('remove-connection', {
-									from: system.id,
-									to: lane.system.id,
-								})
-							"
-							class="text-slate-500 hover:text-red-500 dark:hover:text-red-400"
-						>
-							<X class="w-3.5 h-3.5" />
+							SET {{ lane.validation.expected }}
 						</button>
 					</div>
 				</div>

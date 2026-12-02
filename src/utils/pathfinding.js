@@ -1,3 +1,60 @@
+// Calibration: 10 coordinate units = 1 light year (Ethife Prime <-> Tangra ≈ 4.8 ly)
+export const LIGHT_YEARS_PER_UNIT = 0.1;
+
+/**
+ * 3D Euclidean distance in raw map coordinate units.
+ */
+export function calculateDistanceUnits(a, b) {
+	return Math.hypot(a.x - b.x, a.y - b.y, (a.z ?? 0) - (b.z ?? 0));
+}
+
+/**
+ * 3D Euclidean distance in light years.
+ */
+export function calculateDistanceLY(a, b) {
+	return calculateDistanceUnits(a, b) * LIGHT_YEARS_PER_UNIT;
+}
+
+/**
+ * Validates a hyperlane's class against distance and black-hole rules:
+ * - Black hole <-> Black hole: class 4
+ * - Star <-> Black hole: class 3
+ * - Star <-> Star under 7 ly: class 1
+ * - Star <-> Star over 10 ly: class 2
+ * - Star <-> Star between 7 and 10 ly: class 1 or class 2 both valid
+ *
+ * Returns null if valid, or { expected, reason, distanceLy } if misclassified.
+ */
+export function validateLaneClass(fromSys, toSys, currentType) {
+	if (!fromSys || !toSys) return null;
+	const distanceLy = calculateDistanceLY(fromSys, toSys);
+	const bhCount =
+		(fromSys.type === "black_hole" ? 1 : 0) +
+		(toSys.type === "black_hole" ? 1 : 0);
+
+	if (bhCount === 2) {
+		return currentType === "class 4"
+			? null
+			: { expected: "class 4", reason: "Black hole corridor", distanceLy };
+	}
+
+	if (bhCount === 1) {
+		return currentType === "class 3"
+			? null
+			: { expected: "class 3", reason: "Black hole approach", distanceLy };
+	}
+
+	if (distanceLy < 7 && currentType !== "class 1") {
+		return { expected: "class 1", reason: "Under 7 ly", distanceLy };
+	}
+
+	if (distanceLy > 10 && currentType !== "class 2") {
+		return { expected: "class 2", reason: "Over 10 ly", distanceLy };
+	}
+
+	return null;
+}
+
 /**
  * Filters star systems by faction alignment and free-text search query.
  */
@@ -60,11 +117,7 @@ export function findShortestPath(
 		const toSys = systemsById.get(conn.to);
 
 		if (fromSys && toSys) {
-			const weight = Math.hypot(
-				fromSys.x - toSys.x,
-				fromSys.y - toSys.y,
-				(fromSys.z ?? 0) - (toSys.z ?? 0),
-			);
+			const weight = calculateDistanceUnits(fromSys, toSys);
 			adj.get(conn.from).push({ node: conn.to, weight });
 			adj.get(conn.to).push({ node: conn.from, weight });
 		}

@@ -1,12 +1,12 @@
 [
 	{
+		"z": 46,
 		"id": "sol",
 		"name": "Sol",
 		"type": "star",
 		"color": "#e0b034",
 		"x": 73,
 		"y": 520,
-		"z": 46,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -85,13 +85,13 @@
 		"description": "The cradle of human civilization."
 	},
 	{
+		"z": 66,
 		"id": "valhalla",
 		"name": "Valhalla Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 235,
-		"y": 510,
-		"z": -24,
+		"x": 307,
+		"y": 448,
 		"faction": "alliance",
 		"planets": [],
 		"bases": [
@@ -111,13 +111,13 @@
 		"description": "A massive supermassive black hole. The sheer gravity well requires ships to exit jumps far out, making it a critical choke-point and trade gateway."
 	},
 	{
+		"z": -37,
 		"id": "sinistra",
 		"name": "Sinistra Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 525,
-		"y": 116,
-		"z": -17,
+		"x": 524,
+		"y": 118,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -133,13 +133,13 @@
 		"description": "A quiet, dark singularity nestled on the edge of Federation Territory. Jump corridors from here link deep into Free Space."
 	},
 	{
+		"z": 112,
 		"id": "nair_al_saif",
 		"name": "Nair Al Saif Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 710,
-		"y": 270,
-		"z": 22,
+		"x": 709,
+		"y": 292,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -159,13 +159,13 @@
 		"description": ""
 	},
 	{
+		"z": -124,
 		"id": "the_edge_bh",
 		"name": "The Edge Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
 		"x": 825,
 		"y": 493,
-		"z": 25,
 		"faction": "",
 		"planets": [],
 		"bases": [
@@ -177,13 +177,13 @@
 		"description": "Marking the physical boundary of the Edge territory. It connects Ombra Space to the Core through highly unstable jump streams."
 	},
 	{
+		"z": 0,
 		"id": "the_cradle",
 		"name": "The Cradle",
 		"type": "star",
 		"color": "#0000ff",
-		"x": 485,
-		"y": 484,
-		"z": 0,
+		"x": 486,
+		"y": 477,
 		"faction": "federation",
 		"planets": [
 			{
@@ -205,13 +205,13 @@
 		"description": "Considered the geometric and political center of the known galaxy. One of the founding systems of the Federation."
 	},
 	{
+		"z": 39,
 		"id": "holborn",
 		"name": "Holborn",
 		"type": "star",
 		"color": "#ffbe6f",
-		"x": 435,
-		"y": 397,
-		"z": 39,
+		"x": 446,
+		"y": 413,
 		"faction": "federation",
 		"planets": [
 			{
@@ -224,13 +224,13 @@
 		"description": "A quiet, lush system heavily integrated into the Core's trading network."
 	},
 	{
+		"z": -60,
 		"id": "vega",
 		"name": "Vega",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 397,
-		"y": 442,
-		"z": -60,
+		"x": 441,
+		"y": 451,
 		"faction": "federation",
 		"planets": [
 			{
@@ -265,13 +265,13 @@
 		"description": "The Vega system is one of the rare systems with two earthlike planets. It's one of the founding systems of the federation."
 	},
 	{
+		"z": 53,
 		"id": "kelsen",
 		"name": "Kelsen",
 		"type": "star",
 		"color": "#e5a50a",
 		"x": 491,
 		"y": 422,
-		"z": 53,
 		"faction": "federation",
 		"planets": [
 			{
@@ -291,13 +291,13 @@
 		"description": "The primary fuel refining hub of the central Core. On of the founding systems of the Federation."
 	},
 	{
+		"z": -41,
 		"id": "fornax",
 		"name": "Fornax",
 		"type": "star",
 		"color": "#ffc107",
 		"x": 569,
 		"y": 439,
-		"z": -41,
 		"faction": "federation",
 		"planets": [
 			{
@@ -319,13 +319,13 @@
 		"description": "A military fallback outpost guarding the Core's eastern frontier from external incursions."
 	},
 	{
+		"z": -2,
 		"id": "krane_daes",
 		"name": "Krane Daes",
 		"type": "star",
 		"color": "#f6d32d",
 		"x": 555,
 		"y": 590,
-		"z": -2,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -337,13 +337,13 @@
 		"description": "A dim white dwarf star acting as a key navigation beacon on the southern hyper-lanes."
 	},
 	{
+		"z": -105,
 		"id": "io",
 		"name": "Io",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 941,
 		"y": 573,
-		"z": -29,
 		"faction": "",
 		"planets": [
 			{
@@ -361,13 +361,13 @@
 		"description": "A lawless system on the border of the Edge, where independent freelancers trade outside Union laws."
 	},
 	{
+		"z": 41,
 		"id": "betria",
 		"name": "Betria",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 1041,
-		"y": 484,
-		"z": 43,
+		"x": 1039,
+		"y": 500,
 		"faction": "",
 		"planets": [
 			{
@@ -380,13 +380,13 @@
 		"description": "A remote planetary system situated deep within the southern edge of galactic space."
 	},
 	{
+		"z": 18,
 		"id": "rana",
 		"name": "Rana",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 647,
 		"y": 461,
-		"z": 18,
 		"faction": "federation",
 		"planets": [
 			{
@@ -404,13 +404,13 @@
 		"description": "A major customs and security gate leading into core Federation territory."
 	},
 	{
+		"z": 7,
 		"id": "shaula",
 		"name": "Shaula",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 648,
 		"y": 620,
-		"z": 7,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -430,13 +430,13 @@
 		"description": "One of the first systems conquered by the Primus Vexillarius. The Ombra rule from their ancient colony ships, maintaining a strict military blockade."
 	},
 	{
+		"z": 33,
 		"id": "ghienna",
 		"name": "Ghienna",
 		"type": "star",
 		"color": "#3b82f6",
 		"x": 570,
 		"y": 301,
-		"z": 33,
 		"faction": "federation",
 		"planets": [
 			{
@@ -469,13 +469,13 @@
 		"description": "A vital Breadbasket star system, linking the Core with outer Federation borders."
 	},
 	{
+		"z": -26,
 		"id": "aldhafera",
 		"name": "Aldhafera",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 628,
 		"y": 280,
-		"z": -26,
 		"faction": "federation",
 		"planets": [
 			{
@@ -498,13 +498,13 @@
 		"description": "A bright cyan system heavily defended by standard Federation patrols."
 	},
 	{
+		"z": -15,
 		"id": "kastra",
 		"name": "Kastra",
 		"type": "star",
 		"color": "#62a0ea",
 		"x": 616,
 		"y": 327,
-		"z": -15,
 		"faction": "federation",
 		"planets": [
 			{
@@ -522,13 +522,13 @@
 		"description": "A transit point with an automated hyper-beacons guiding commercial shipping lanes."
 	},
 	{
+		"z": 21,
 		"id": "enif",
 		"name": "Enif",
 		"type": "star",
 		"color": "#62a0ea",
 		"x": 540,
 		"y": 343,
-		"z": 21,
 		"faction": "federation",
 		"planets": [
 			{
@@ -546,13 +546,13 @@
 		"description": "A small white star on the core periphery."
 	},
 	{
+		"z": 42,
 		"id": "pictor",
 		"name": "Pictor",
 		"type": "star",
 		"color": "#ffc107",
 		"x": 586,
 		"y": 356,
-		"z": 42,
 		"faction": "federation",
 		"planets": [
 			{
@@ -570,13 +570,13 @@
 		"description": "Mining operations are scattered around this hot yellow dwarf's asteroid belt."
 	},
 	{
+		"z": -26,
 		"id": "minkar",
 		"name": "Minkar",
 		"type": "star",
 		"color": "#a0c4ff",
 		"x": 642,
 		"y": 375,
-		"z": -26,
 		"faction": "federation",
 		"planets": [
 			{
@@ -594,13 +594,13 @@
 		"description": "A quiet peripheral system."
 	},
 	{
+		"z": -3,
 		"id": "meka",
 		"name": "Meka",
 		"type": "star",
 		"color": "#62a0ea",
 		"x": 611,
 		"y": 405,
-		"z": -3,
 		"faction": "federation",
 		"planets": [
 			{
@@ -618,13 +618,13 @@
 		"description": "Known for hosting minor scientific arrays researching quantum mechanics."
 	},
 	{
+		"z": 32,
 		"id": "capella",
 		"name": "Capella",
 		"type": "star",
 		"color": "#ffc107",
 		"x": 575,
 		"y": 260,
-		"z": 32,
 		"faction": "federation",
 		"planets": [
 			{
@@ -637,13 +637,13 @@
 		"description": "A peaceful yellow star tucked away in private Federation sectors."
 	},
 	{
+		"z": 68,
 		"id": "nashira",
 		"name": "Nashira",
 		"type": "star",
 		"color": "#0000ff",
-		"x": 740,
-		"y": 140,
-		"z": 25,
+		"x": 735,
+		"y": 182,
 		"faction": "federation",
 		"planets": [
 			{
@@ -674,13 +674,13 @@
 		"description": "The strategic command center of the upper Federation. Extremely high military presence."
 	},
 	{
+		"z": 102,
 		"id": "zaniah",
 		"name": "Zaniah",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 780,
-		"y": 95,
-		"z": -9,
+		"x": 783,
+		"y": 144,
 		"faction": "",
 		"planets": [
 			{
@@ -702,13 +702,13 @@
 		"description": "A white system supporting cargo networks and high-frequency beacons. The Ethife operate an automated relay here to assist with galactic freight management."
 	},
 	{
+		"z": 86,
 		"id": "terebel",
 		"name": "Terebel",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 730,
-		"y": 70,
-		"z": 13,
+		"x": 726,
+		"y": 128,
 		"faction": "",
 		"planets": [
 			{
@@ -723,13 +723,13 @@
 		"description": "An outpost system at the northernmost sector of known star routes."
 	},
 	{
+		"z": 166,
 		"id": "adrianus",
 		"name": "Adrianus",
 		"type": "star",
 		"color": "#28a745",
-		"x": 843,
-		"y": 144,
-		"z": -17,
+		"x": 810,
+		"y": 229,
 		"faction": "",
 		"planets": [
 			{
@@ -742,13 +742,13 @@
 		"description": "An industrial star system supplying shipyards in Nashira."
 	},
 	{
+		"z": 185,
 		"id": "tyl",
 		"name": "Tyl",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 860,
-		"y": 102,
-		"z": 15,
+		"x": 812,
+		"y": 107,
 		"faction": "",
 		"planets": [
 			{
@@ -766,13 +766,13 @@
 		"description": "The eastern frontier sentinel of Federation Space."
 	},
 	{
+		"z": 80,
 		"id": "valhalla_nexus",
 		"name": "Valhalla Nexus",
 		"type": "star",
 		"color": "#ffbe6f",
 		"x": 291,
 		"y": 388,
-		"z": 34,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -798,13 +798,13 @@
 		"description": "An automated radar relay safeguarding the northern access to Valhalla's gravity well."
 	},
 	{
+		"z": 31,
 		"id": "valhalla_south",
 		"name": "Valhalla South",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 236,
 		"y": 606,
-		"z": 31,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -822,13 +822,13 @@
 		"description": "A calm, uncolonized yellow dwarf system serving as a core refueling pitstop on the southern jump routes."
 	},
 	{
+		"z": 50,
 		"id": "vanguard_prime",
 		"name": "Vanguard Prime",
 		"type": "star",
 		"color": "#0000ff",
-		"x": 30,
-		"y": 585,
-		"z": 50,
+		"x": 45,
+		"y": 600,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -841,13 +841,13 @@
 		"description": "The spearhead base of the Alliance's outer defense fleet."
 	},
 	{
+		"z": 25,
 		"id": "vanguard_alpha",
 		"name": "Vanguard Alpha",
 		"type": "star",
 		"color": "#c061cb",
 		"x": 93,
 		"y": 607,
-		"z": 25,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -865,13 +865,13 @@
 		"description": "Unexplored system cataloged in the outer peripheral cloud of the Alliance sector."
 	},
 	{
+		"z": 57,
 		"id": "vanguard_beta",
 		"name": "Vanguard Beta",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 100,
-		"y": 675,
-		"z": 57,
+		"x": 97,
+		"y": 622,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -889,13 +889,13 @@
 		"description": "A dense asteroid belt system surrounding a small red dwarf."
 	},
 	{
+		"z": -50,
 		"id": "nair_gateway",
 		"name": "Nair Gateway",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 659,
 		"y": 166,
-		"z": -50,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -907,65 +907,65 @@
 		"description": ""
 	},
 	{
+		"z": -35,
 		"id": "sinistra_minor",
 		"name": "Sinistra Minor",
 		"type": "star",
 		"color": "#ffc107",
 		"x": 346,
 		"y": 111,
-		"z": -35,
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
 		"description": "Peripheral sector beacon marking the extreme western border of Federation control."
 	},
 	{
+		"z": 45,
 		"id": "capella_minor",
 		"name": "Capella Minor",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 606,
 		"y": 232,
-		"z": 45,
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
 		"description": "Lesser red dwarf system supporting regional communication relay dishes."
 	},
 	{
+		"z": 207,
 		"id": "adrianus_outpost",
 		"name": "Adrianus Outpost",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 880,
-		"y": 190,
-		"z": 22,
+		"x": 841,
+		"y": 273,
 		"faction": "",
 		"planets": [],
 		"bases": [],
 		"description": "Scientific outpost studying high-radiation emissions from the neighboring jump nexus."
 	},
 	{
+		"z": 55,
 		"id": "terebel_outpost",
 		"name": "Terebel Outpost",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 674,
-		"y": 96,
-		"z": -26,
+		"x": 684,
+		"y": 116,
 		"faction": "",
 		"planets": [],
 		"bases": [],
 		"description": "Cold, desolate sector containing only an automated navigation lighthouse."
 	},
 	{
+		"z": 7,
 		"id": "ombra_outpost_alpha",
 		"name": "Ombra Outpost Alpha",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 643,
 		"y": 693,
-		"z": 7,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -983,13 +983,13 @@
 		"description": "A tactical monitoring system. The Ombra maintain a permanent fleet presence here to scan for incoming threats."
 	},
 	{
+		"z": -22,
 		"id": "ombra_hub",
 		"name": "The Vexillarius Core",
 		"type": "star",
 		"color": "#f9f06b",
 		"x": 703,
 		"y": 725,
-		"z": -22,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1009,13 +1009,13 @@
 		"description": "The administrative heart of Ombra space. The massive ancient ships of the Primus Vexillarius fleet form a permanent artificial ring around Core-Prime."
 	},
 	{
+		"z": -31,
 		"id": "void_sentry",
 		"name": "Void Sentry",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 822,
-		"y": 688,
-		"z": -31,
+		"x": 769,
+		"y": 690,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1033,13 +1033,13 @@
 		"description": "A strategic refueling station for Ombra long-range patrols."
 	},
 	{
+		"z": -42,
 		"id": "ombra_deep_outpost",
 		"name": "Ombra Deep Outpost",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 704,
 		"y": 818,
-		"z": -42,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1057,13 +1057,13 @@
 		"description": "A remote orbital research lab positioned on the dangerous outer fringes, isolated from the rest of the fleet."
 	},
 	{
+		"z": 57,
 		"id": "maestia_gate",
 		"name": "Maestia Gate",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 253,
 		"y": 681,
-		"z": 57,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1085,13 +1085,13 @@
 		"description": "Heavy planetary defensive fort guarding the main hyperlane into the Empire."
 	},
 	{
+		"z": 34,
 		"id": "maestia_prime",
 		"name": "Maestia Prime",
 		"type": "star",
 		"color": "#ffc107",
 		"x": 265,
 		"y": 744,
-		"z": 34,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1106,13 +1106,13 @@
 		"description": "The dazzling, crown-jewel capital of the Empire of Maestia."
 	},
 	{
+		"z": -20,
 		"id": "aegis",
 		"name": "Aegis",
 		"type": "star",
 		"color": "#c061cb",
 		"x": 165,
 		"y": 725,
-		"z": -20,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1130,13 +1130,13 @@
 		"description": "A high-security industrial sector supporting royal weapon fabrication for the Empire."
 	},
 	{
+		"z": -57,
 		"id": "crown_jewel",
 		"name": "Corona",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 173,
 		"y": 775,
-		"z": -57,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1156,13 +1156,13 @@
 		"description": "Rich gemstone miner system, containing massive refinery platforms."
 	},
 	{
+		"z": -33,
 		"id": "titan_forge",
 		"name": "Titan Forge",
 		"type": "star",
 		"color": "#28a745",
 		"x": 350,
-		"y": 760,
-		"z": -33,
+		"y": 759,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1184,13 +1184,13 @@
 		"description": "Orbital macro-forges generating state-of-the-art warships for the imperial fleet."
 	},
 	{
+		"z": -44,
 		"id": "edge_sentinel",
 		"name": "Edge Sentinel",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 955,
-		"y": 446,
-		"z": 20,
+		"x": 1002,
+		"y": 473,
 		"faction": "",
 		"planets": [
 			{
@@ -1208,13 +1208,13 @@
 		"description": "A monitoring node charting unpredictable gravitational pulses in the local dark-matter stream."
 	},
 	{
+		"z": -45,
 		"id": "terminus",
 		"name": "Terminus",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 1050,
-		"y": 394,
-		"z": 20,
+		"y": 414,
 		"faction": "",
 		"planets": [
 			{
@@ -1232,13 +1232,13 @@
 		"description": "The absolute southern terminus of official navigation charts. Beacons beyond this point are silent."
 	},
 	{
+		"z": -69,
 		"id": "outer_haven",
 		"name": "Outer Haven",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 1119,
-		"y": 463,
-		"z": 27,
+		"x": 1088,
+		"y": 456,
 		"faction": "",
 		"planets": [
 			{
@@ -1251,13 +1251,13 @@
 		"description": "An independent smuggler port and commercial oasis at the edge of the galaxy."
 	},
 	{
+		"z": -83,
 		"id": "edge_outpost_9",
 		"name": "Edge Outpost 9",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 1174,
-		"y": 564,
-		"z": -21,
+		"x": 1167,
+		"y": 549,
 		"faction": "",
 		"planets": [
 			{
@@ -1275,13 +1275,13 @@
 		"description": "A remote peripheral system serving as a listening post on the rim."
 	},
 	{
+		"z": 58,
 		"id": "lerna",
 		"name": "Lerna",
 		"type": "star",
 		"color": "#f6d32d",
 		"x": 277,
 		"y": 115,
-		"z": 58,
 		"faction": "alliance",
 		"planets": [],
 		"bases": [
@@ -1293,13 +1293,13 @@
 		"description": "An Alliance frontier system. The Ethife maintain a presence here to scan for valuable asteroid deposits in the outer cloud."
 	},
 	{
+		"z": 39,
 		"id": "hyperion",
 		"name": "Hyperion",
 		"type": "star",
 		"color": "#f6d32d",
 		"x": 230,
 		"y": 250,
-		"z": 39,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1338,13 +1338,13 @@
 		"description": "A vital agricultural and trade hub connecting the northern frontier to the Alliance core."
 	},
 	{
+		"z": 58,
 		"id": "selene",
 		"name": "Selene",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 280,
 		"y": 220,
-		"z": 58,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1376,13 +1376,13 @@
 		"description": "A quiet mining system on the edge of the Valhalla influence zone."
 	},
 	{
+		"z": -37,
 		"id": "artemis",
 		"name": "Artemis",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 188,
 		"y": 390,
-		"z": -37,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1423,13 +1423,13 @@
 		"description": "A strategic junction system guarding the hyperlanes between Sol and the northern territories."
 	},
 	{
+		"z": 16,
 		"id": "ethife",
 		"name": "Ethife Prime",
 		"type": "star",
 		"color": "#fdfbd3",
 		"x": 355,
 		"y": 599,
-		"z": -9,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -1461,13 +1461,13 @@
 		"description": "The home system of the Ethife. After their world was bombed, the survivors adapted to life in the asteroid belt. They are masters of low-gravity engineering and production. Having no interest in planetary territory, they maintain peaceful pacts with most of the galaxy, with the notable exception of the Ombra."
 	},
 	{
+		"z": 19,
 		"id": "aerith",
 		"name": "Aerith",
 		"type": "star",
 		"color": "#f9f06b",
 		"x": 516,
 		"y": 294,
-		"z": 19,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1557,13 +1557,13 @@
 		"description": "A prosperous agricultural system conquered by the Federation 10 years ago. Although some underground freedom fighters persist, the Federation installed a puppet regime that officially integrated the system, and the native population largely supports the Union due to economic growth."
 	},
 	{
+		"z": 20,
 		"id": "hairi",
 		"name": "Hairi",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 501,
 		"y": 245,
-		"z": 20,
 		"faction": "",
 		"planets": [
 			{
@@ -1649,13 +1649,13 @@
 		"description": "A neutral, highly specialized trade system located slightly off-the-beaten-path. Operating under strictly enforced neutral laws, Hairi is a tax haven for massive multi-faction corporations conducting high-value, niche trades."
 	},
 	{
+		"z": 56,
 		"id": "noriah",
 		"name": "Noriah",
 		"type": "star",
 		"color": "#62a0ea",
 		"x": 449,
 		"y": 297,
-		"z": -35,
 		"faction": "",
 		"planets": [
 			{
@@ -1754,13 +1754,13 @@
 		"description": "A fiercely independent sovereign system with massive cultural prestige. Famous as a tourist destination, especially among Federation citizens, Noriah has preserved pre-Great War art, history, and languages. It boasts a strong independent fleet and a renowned naval academy that trains elite Alliance officers."
 	},
 	{
+		"z": 14,
 		"id": "shengong",
 		"name": "Shengong",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 393,
-		"y": 333,
-		"z": 14,
+		"y": 332,
 		"faction": "",
 		"planets": [
 			{
@@ -1783,13 +1783,13 @@
 		"description": "A quiet, spiritual system home to various independent philosophical orders."
 	},
 	{
+		"z": 58,
 		"id": "kalausi",
 		"name": "Kalausi",
 		"type": "star",
 		"color": "#ffbe6f",
-		"x": 402,
-		"y": 255,
-		"z": 58,
+		"x": 389,
+		"y": 267,
 		"faction": "",
 		"planets": [
 			{
@@ -1823,13 +1823,13 @@
 		"description": "A wealthy independent system thriving on maritime trade and high-tech industries."
 	},
 	{
+		"z": -2,
 		"id": "poerava",
 		"name": "Poerava",
 		"type": "star",
 		"color": "#e66100",
 		"x": 563,
 		"y": 495,
-		"z": -2,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1854,13 +1854,13 @@
 		"description": "A strategic Federation frontier system guarding the southern hyperlanes."
 	},
 	{
+		"z": 30,
 		"id": "shakh",
 		"name": "Shakh",
 		"type": "star",
 		"color": "#f9f06b",
 		"x": 472,
 		"y": 547,
-		"z": 30,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1885,13 +1885,13 @@
 		"description": "Famous for its military academy, Shakh is the cradle of Federation space superiority."
 	},
 	{
+		"z": 54,
 		"id": "bosona",
 		"name": "Bosona",
 		"type": "star",
 		"color": "#c061cb",
 		"x": 561,
 		"y": 538,
-		"z": 54,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1911,13 +1911,13 @@
 		"description": "A peripheral Federation system known for its unique biological exports."
 	},
 	{
+		"z": -10,
 		"id": "stribor",
 		"name": "Stribor",
 		"type": "star",
 		"color": "#62a0ea",
 		"x": 254,
 		"y": 799,
-		"z": -10,
 		"faction": "",
 		"planets": [
 			{
@@ -1946,13 +1946,13 @@
 		"description": "An independent system focusing on atmospheric mining and research."
 	},
 	{
+		"z": 87,
 		"id": "veritate",
 		"name": "Veritate",
 		"type": "star",
 		"color": "#62a0ea",
 		"x": 436,
 		"y": 202,
-		"z": 58,
 		"faction": "federation",
 		"planets": [
 			{
@@ -2045,13 +2045,13 @@
 		"description": "Conquered 10 years ago by the Federation after a 3-month siege, Veritate is under de-facto martial law. While Federation-backed private corporations run the space lanes and subsidized mining, the Roman-inspired native resistance coordinates strikes from hidden mountain bunkers and the deep jungle."
 	},
 	{
+		"z": 44,
 		"id": "krios",
 		"name": "Krios",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 157,
 		"y": 203,
-		"z": 44,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2076,13 +2076,13 @@
 		"description": "A heavily fortified Alliance system guarding the western approaches."
 	},
 	{
+		"z": 50,
 		"id": "oceanus",
 		"name": "Oceanus",
 		"type": "star",
 		"color": "#f6d32d",
 		"x": 351,
 		"y": 187,
-		"z": 50,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2107,13 +2107,13 @@
 		"description": "The Alliance's primary maritime research and ship-building hub."
 	},
 	{
+		"z": -37,
 		"id": "tethys",
 		"name": "Tethys",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 286,
 		"y": 270,
-		"z": -37,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2136,13 +2136,13 @@
 		"description": "A quiet peripheral system used for long-range early warning scans."
 	},
 	{
+		"z": -37,
 		"id": "iapetus",
 		"name": "Iapetus",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 338,
 		"y": 233,
-		"z": -37,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2167,13 +2167,13 @@
 		"description": "A key industrial center for the Alliance of Free Worlds."
 	},
 	{
+		"z": 46,
 		"id": "mnemosyne",
 		"name": "Mnemosyne",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 132,
 		"y": 108,
-		"z": 46,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2198,13 +2198,13 @@
 		"description": "The cultural and historical heart of the Alliance's northern reach."
 	},
 	{
+		"z": -32,
 		"id": "phoebe",
 		"name": "Phoebe",
 		"type": "star",
 		"color": "#c061cb",
-		"x": 346,
-		"y": 296,
-		"z": -32,
+		"x": 356,
+		"y": 284,
 		"faction": "",
 		"planets": [
 			{
@@ -2224,13 +2224,13 @@
 		"description": "A peaceful residential and recreational system."
 	},
 	{
+		"z": -10,
 		"id": "coeus",
 		"name": "Coeus",
 		"type": "star",
 		"color": "#f6d32d",
 		"x": 198,
 		"y": 162,
-		"z": -10,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2255,13 +2255,13 @@
 		"description": "A remote system dedicated to advanced military research and development."
 	},
 	{
+		"z": -18,
 		"id": "rhea",
 		"name": "Rhea",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 180,
 		"y": 287,
-		"z": -18,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2286,13 +2286,13 @@
 		"description": "The premier leisure and agricultural system in the western Alliance space."
 	},
 	{
+		"z": 8,
 		"id": "castrum_vexilla",
 		"name": "Castrum Vexilla",
 		"type": "star",
 		"color": "#a0c4ff",
 		"x": 630,
 		"y": 750,
-		"z": 8,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2317,13 +2317,13 @@
 		"description": "A massive fortress system where the Ombra consolidate their military power."
 	},
 	{
+		"z": 44,
 		"id": "primus_station",
 		"name": "Primus Station",
 		"type": "star",
 		"color": "#3b82f6",
 		"x": 589,
 		"y": 718,
-		"z": 44,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2343,13 +2343,13 @@
 		"description": "The staging ground for Ombra incursions into neighboring sectors."
 	},
 	{
+		"z": 4,
 		"id": "vexilla_secundus",
 		"name": "Vexilla Secundus",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 740,
-		"y": 644,
-		"z": 4,
+		"x": 742,
+		"y": 671,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2367,13 +2367,13 @@
 		"description": "A training system for Ombra warriors, where clone batches are battle-hardened."
 	},
 	{
+		"z": 42,
 		"id": "praetoria",
 		"name": "Praetoria",
 		"type": "star",
 		"color": "#e66100",
 		"x": 775,
 		"y": 750,
-		"z": 42,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2393,13 +2393,13 @@
 		"description": "Home to the elite guard of the Primus Vexillarius fleet."
 	},
 	{
+		"z": -8,
 		"id": "ocularis",
 		"name": "Ocularis",
 		"type": "star",
 		"color": "#3b82f6",
 		"x": 536,
 		"y": 685,
-		"z": -8,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2417,13 +2417,13 @@
 		"description": "The eyes and ears of the Ombra fleet, monitoring hyperlane traffic for light years."
 	},
 	{
+		"z": 29,
 		"id": "golgotha",
 		"name": "Golgotha",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 574,
 		"y": 785,
-		"z": 29,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2443,13 +2443,13 @@
 		"description": "A system synonymous with the Ombra's brutality and absolute rule."
 	},
 	{
+		"z": -24,
 		"id": "subjugatio",
 		"name": "Subjugatio",
 		"type": "star",
 		"color": "#ffbe6f",
 		"x": 586,
 		"y": 648,
-		"z": -24,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2469,13 +2469,13 @@
 		"description": "A system where the Ombra break the will of newly conquered populations."
 	},
 	{
+		"z": -23,
 		"id": "fronteira",
 		"name": "Fronteira",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 462,
 		"y": 786,
-		"z": -23,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2493,13 +2493,13 @@
 		"description": "The westernmost reach of the Ombra fleet, guarding the boundary of their expansion."
 	},
 	{
+		"z": -49,
 		"id": "clonus_hub",
 		"name": "Clonus Hub",
 		"type": "star",
 		"color": "#a0c4ff",
 		"x": 532,
 		"y": 728,
-		"z": -49,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2519,13 +2519,13 @@
 		"description": "The biological heart of the Ombra, where the aging warrior pool is renewed through advanced technology."
 	},
 	{
+		"z": 0,
 		"id": "tangra",
 		"name": "Tangra",
 		"type": "star",
 		"color": "#ffc107",
 		"x": 396,
 		"y": 622,
-		"z": 0,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -2549,13 +2549,13 @@
 		"description": "A key industrial system for the Ethife. It provides the raw materials required for their massive production capacity."
 	},
 	{
+		"z": 24,
 		"id": "sansuna",
 		"name": "Sansuna",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 376,
 		"y": 551,
-		"z": 24,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -2583,13 +2583,13 @@
 		"description": "A desolate system vital for energy resources. The Ethife maintain complex mobile agricultural arrays in the system's goldilocks zone."
 	},
 	{
+		"z": 51,
 		"id": "merope",
 		"name": "Merope",
 		"type": "star",
 		"color": "#f9f06b",
 		"x": 314,
 		"y": 595,
-		"z": 51,
 		"faction": "ethife",
 		"planets": [
 			{

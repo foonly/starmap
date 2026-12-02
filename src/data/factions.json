@@ -1,61 +1,61 @@
 [
 	{
+		"z": 0,
 		"id": "alliance",
 		"name": "Alliance of Free Worlds",
 		"color": "rgba(100, 100, 100, 0.15)",
 		"x": 298,
 		"y": 259,
-		"z": 0,
 		"fontSize": 17,
 		"rotate": 0
 	},
 	{
+		"z": 0,
 		"id": "federation",
 		"name": "The Federation",
 		"color": "rgba(100, 100, 100, 0.15)",
 		"x": 580,
 		"y": 380,
-		"z": 0,
 		"fontSize": 22,
 		"rotate": 0
 	},
 	{
+		"z": 0,
 		"id": "ombra",
 		"name": "The Ombra",
 		"color": "rgba(100, 100, 100, 0.15)",
 		"x": 646,
 		"y": 749,
-		"z": 0,
 		"fontSize": 24,
 		"rotate": 0
 	},
 	{
+		"z": 0,
 		"id": "edge",
 		"name": "The Edge",
 		"color": "rgba(100, 100, 100, 0.15)",
 		"x": 1008,
 		"y": 529,
-		"z": 0,
 		"fontSize": 24,
 		"rotate": 0
 	},
 	{
+		"z": 0,
 		"id": "maestia",
 		"name": "Empire of Maestia",
 		"color": "rgba(100, 100, 100, 0.15)",
 		"x": 277,
 		"y": 731,
-		"z": 0,
 		"fontSize": 26,
 		"rotate": 0
 	},
 	{
+		"z": 0,
 		"id": "ethife",
 		"name": "The Ethife",
 		"color": "rgba(100, 100, 100, 0.15)",
 		"x": 359,
 		"y": 569,
-		"z": 0,
 		"fontSize": 10,
 		"rotate": 0
 	}
