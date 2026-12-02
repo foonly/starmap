@@ -272,7 +272,7 @@
 	{
 		"from": "maestia_gate",
 		"to": "maestia_prime",
-		"type": "class 3"
+		"type": "class 1"
 	},
 	{
 		"from": "maestia_prime",
@@ -377,7 +377,7 @@
 	{
 		"from": "selene",
 		"to": "lerna",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "hyperion",
