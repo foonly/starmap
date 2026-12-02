@@ -6,6 +6,7 @@
 		"color": "#e0b034",
 		"x": 73,
 		"y": 520,
+		"z": 46,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -90,6 +91,7 @@
 		"color": "#000000",
 		"x": 235,
 		"y": 510,
+		"z": -24,
 		"faction": "alliance",
 		"planets": [],
 		"bases": [
@@ -115,6 +117,7 @@
 		"color": "#000000",
 		"x": 525,
 		"y": 116,
+		"z": -17,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -136,6 +139,7 @@
 		"color": "#000000",
 		"x": 710,
 		"y": 270,
+		"z": 22,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -161,6 +165,7 @@
 		"color": "#000000",
 		"x": 825,
 		"y": 493,
+		"z": 25,
 		"faction": "",
 		"planets": [],
 		"bases": [
@@ -178,6 +183,7 @@
 		"color": "#0000ff",
 		"x": 485,
 		"y": 484,
+		"z": 0,
 		"faction": "federation",
 		"planets": [
 			{
@@ -205,6 +211,7 @@
 		"color": "#ffbe6f",
 		"x": 435,
 		"y": 397,
+		"z": 39,
 		"faction": "federation",
 		"planets": [
 			{
@@ -223,6 +230,7 @@
 		"color": "#ffc107",
 		"x": 397,
 		"y": 442,
+		"z": -60,
 		"faction": "federation",
 		"planets": [
 			{
@@ -263,6 +271,7 @@
 		"color": "#e5a50a",
 		"x": 491,
 		"y": 422,
+		"z": 53,
 		"faction": "federation",
 		"planets": [
 			{
@@ -288,6 +297,7 @@
 		"color": "#ffc107",
 		"x": 569,
 		"y": 439,
+		"z": -41,
 		"faction": "federation",
 		"planets": [
 			{
@@ -315,6 +325,7 @@
 		"color": "#f6d32d",
 		"x": 555,
 		"y": 590,
+		"z": -2,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -332,6 +343,7 @@
 		"color": "#17a2b8",
 		"x": 941,
 		"y": 573,
+		"z": -29,
 		"faction": "",
 		"planets": [
 			{
@@ -355,6 +367,7 @@
 		"color": "#dc3545",
 		"x": 1041,
 		"y": 484,
+		"z": 43,
 		"faction": "",
 		"planets": [
 			{
@@ -373,6 +386,7 @@
 		"color": "#17a2b8",
 		"x": 647,
 		"y": 461,
+		"z": 18,
 		"faction": "federation",
 		"planets": [
 			{
@@ -396,6 +410,7 @@
 		"color": "#17a2b8",
 		"x": 648,
 		"y": 620,
+		"z": 7,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -421,6 +436,7 @@
 		"color": "#3b82f6",
 		"x": 570,
 		"y": 301,
+		"z": 33,
 		"faction": "federation",
 		"planets": [
 			{
@@ -459,6 +475,7 @@
 		"color": "#17a2b8",
 		"x": 628,
 		"y": 280,
+		"z": -26,
 		"faction": "federation",
 		"planets": [
 			{
@@ -487,6 +504,7 @@
 		"color": "#62a0ea",
 		"x": 616,
 		"y": 327,
+		"z": -15,
 		"faction": "federation",
 		"planets": [
 			{
@@ -510,6 +528,7 @@
 		"color": "#62a0ea",
 		"x": 540,
 		"y": 343,
+		"z": 21,
 		"faction": "federation",
 		"planets": [
 			{
@@ -533,6 +552,7 @@
 		"color": "#ffc107",
 		"x": 586,
 		"y": 356,
+		"z": 42,
 		"faction": "federation",
 		"planets": [
 			{
@@ -556,6 +576,7 @@
 		"color": "#a0c4ff",
 		"x": 642,
 		"y": 375,
+		"z": -26,
 		"faction": "federation",
 		"planets": [
 			{
@@ -579,6 +600,7 @@
 		"color": "#62a0ea",
 		"x": 611,
 		"y": 405,
+		"z": -3,
 		"faction": "federation",
 		"planets": [
 			{
@@ -602,6 +624,7 @@
 		"color": "#ffc107",
 		"x": 575,
 		"y": 260,
+		"z": 32,
 		"faction": "federation",
 		"planets": [
 			{
@@ -620,6 +643,7 @@
 		"color": "#0000ff",
 		"x": 740,
 		"y": 140,
+		"z": 25,
 		"faction": "federation",
 		"planets": [
 			{
@@ -656,6 +680,7 @@
 		"color": "#ffffff",
 		"x": 780,
 		"y": 95,
+		"z": -9,
 		"faction": "",
 		"planets": [
 			{
@@ -683,6 +708,7 @@
 		"color": "#f9f06b",
 		"x": 730,
 		"y": 70,
+		"z": 13,
 		"faction": "",
 		"planets": [
 			{
@@ -703,6 +729,7 @@
 		"color": "#28a745",
 		"x": 843,
 		"y": 144,
+		"z": -17,
 		"faction": "",
 		"planets": [
 			{
@@ -721,6 +748,7 @@
 		"color": "#62a0ea",
 		"x": 860,
 		"y": 102,
+		"z": 15,
 		"faction": "",
 		"planets": [
 			{
@@ -744,6 +772,7 @@
 		"color": "#ffbe6f",
 		"x": 291,
 		"y": 388,
+		"z": 34,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -775,6 +804,7 @@
 		"color": "#ffffff",
 		"x": 236,
 		"y": 606,
+		"z": 31,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -798,6 +828,7 @@
 		"color": "#0000ff",
 		"x": 30,
 		"y": 585,
+		"z": 50,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -816,6 +847,7 @@
 		"color": "#c061cb",
 		"x": 93,
 		"y": 607,
+		"z": 25,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -839,6 +871,7 @@
 		"color": "#dc3545",
 		"x": 100,
 		"y": 675,
+		"z": 57,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -862,6 +895,7 @@
 		"color": "#17a2b8",
 		"x": 659,
 		"y": 166,
+		"z": -50,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -879,6 +913,7 @@
 		"color": "#ffc107",
 		"x": 346,
 		"y": 111,
+		"z": -35,
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
@@ -891,6 +926,7 @@
 		"color": "#dc3545",
 		"x": 606,
 		"y": 232,
+		"z": 45,
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
@@ -903,6 +939,7 @@
 		"color": "#dc3545",
 		"x": 880,
 		"y": 190,
+		"z": 22,
 		"faction": "",
 		"planets": [],
 		"bases": [],
@@ -915,6 +952,7 @@
 		"color": "#3b82f6",
 		"x": 674,
 		"y": 96,
+		"z": -26,
 		"faction": "",
 		"planets": [],
 		"bases": [],
@@ -927,6 +965,7 @@
 		"color": "#dc3545",
 		"x": 643,
 		"y": 693,
+		"z": 7,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -950,6 +989,7 @@
 		"color": "#f9f06b",
 		"x": 703,
 		"y": 725,
+		"z": -22,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -975,6 +1015,7 @@
 		"color": "#f9f06b",
 		"x": 822,
 		"y": 688,
+		"z": -31,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -998,6 +1039,7 @@
 		"color": "#ffffff",
 		"x": 704,
 		"y": 818,
+		"z": -42,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1021,6 +1063,7 @@
 		"color": "#17a2b8",
 		"x": 253,
 		"y": 681,
+		"z": 57,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1048,6 +1091,7 @@
 		"color": "#ffc107",
 		"x": 265,
 		"y": 744,
+		"z": 34,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1068,6 +1112,7 @@
 		"color": "#c061cb",
 		"x": 165,
 		"y": 725,
+		"z": -20,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1091,6 +1136,7 @@
 		"color": "#dc3545",
 		"x": 173,
 		"y": 775,
+		"z": -57,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1116,6 +1162,7 @@
 		"color": "#28a745",
 		"x": 350,
 		"y": 760,
+		"z": -33,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1143,6 +1190,7 @@
 		"color": "#f6d32d",
 		"x": 955,
 		"y": 446,
+		"z": 20,
 		"faction": "",
 		"planets": [
 			{
@@ -1166,6 +1214,7 @@
 		"color": "#dc3545",
 		"x": 1050,
 		"y": 394,
+		"z": 20,
 		"faction": "",
 		"planets": [
 			{
@@ -1189,6 +1238,7 @@
 		"color": "#a0c4ff",
 		"x": 1119,
 		"y": 463,
+		"z": 27,
 		"faction": "",
 		"planets": [
 			{
@@ -1207,6 +1257,7 @@
 		"color": "#3b82f6",
 		"x": 1174,
 		"y": 564,
+		"z": -21,
 		"faction": "",
 		"planets": [
 			{
@@ -1230,6 +1281,7 @@
 		"color": "#f6d32d",
 		"x": 277,
 		"y": 115,
+		"z": 58,
 		"faction": "alliance",
 		"planets": [],
 		"bases": [
@@ -1247,6 +1299,7 @@
 		"color": "#f6d32d",
 		"x": 230,
 		"y": 250,
+		"z": 39,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1291,6 +1344,7 @@
 		"color": "#ffffff",
 		"x": 280,
 		"y": 220,
+		"z": 58,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1328,6 +1382,7 @@
 		"color": "#17a2b8",
 		"x": 188,
 		"y": 390,
+		"z": -37,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1374,6 +1429,7 @@
 		"color": "#fdfbd3",
 		"x": 355,
 		"y": 599,
+		"z": -9,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -1411,6 +1467,7 @@
 		"color": "#f9f06b",
 		"x": 516,
 		"y": 294,
+		"z": 19,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1506,6 +1563,7 @@
 		"color": "#ffffff",
 		"x": 501,
 		"y": 245,
+		"z": 20,
 		"faction": "",
 		"planets": [
 			{
@@ -1597,6 +1655,7 @@
 		"color": "#62a0ea",
 		"x": 449,
 		"y": 297,
+		"z": -35,
 		"faction": "",
 		"planets": [
 			{
@@ -1701,6 +1760,7 @@
 		"color": "#ffffff",
 		"x": 393,
 		"y": 333,
+		"z": 14,
 		"faction": "",
 		"planets": [
 			{
@@ -1729,6 +1789,7 @@
 		"color": "#ffbe6f",
 		"x": 402,
 		"y": 255,
+		"z": 58,
 		"faction": "",
 		"planets": [
 			{
@@ -1768,6 +1829,7 @@
 		"color": "#e66100",
 		"x": 563,
 		"y": 495,
+		"z": -2,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1798,6 +1860,7 @@
 		"color": "#f9f06b",
 		"x": 472,
 		"y": 547,
+		"z": 30,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1828,6 +1891,7 @@
 		"color": "#c061cb",
 		"x": 561,
 		"y": 538,
+		"z": 54,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1853,6 +1917,7 @@
 		"color": "#62a0ea",
 		"x": 254,
 		"y": 799,
+		"z": -10,
 		"faction": "",
 		"planets": [
 			{
@@ -1887,6 +1952,7 @@
 		"color": "#62a0ea",
 		"x": 436,
 		"y": 202,
+		"z": 58,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1985,6 +2051,7 @@
 		"color": "#ffffff",
 		"x": 157,
 		"y": 203,
+		"z": 44,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2015,6 +2082,7 @@
 		"color": "#f6d32d",
 		"x": 351,
 		"y": 187,
+		"z": 50,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2045,6 +2113,7 @@
 		"color": "#ffffff",
 		"x": 286,
 		"y": 270,
+		"z": -37,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2073,6 +2142,7 @@
 		"color": "#dc3545",
 		"x": 338,
 		"y": 233,
+		"z": -37,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2103,6 +2173,7 @@
 		"color": "#ffffff",
 		"x": 132,
 		"y": 108,
+		"z": 46,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2133,6 +2204,7 @@
 		"color": "#c061cb",
 		"x": 346,
 		"y": 296,
+		"z": -32,
 		"faction": "",
 		"planets": [
 			{
@@ -2158,6 +2230,7 @@
 		"color": "#f6d32d",
 		"x": 198,
 		"y": 162,
+		"z": -10,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2188,6 +2261,7 @@
 		"color": "#dc3545",
 		"x": 180,
 		"y": 287,
+		"z": -18,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2218,6 +2292,7 @@
 		"color": "#a0c4ff",
 		"x": 630,
 		"y": 750,
+		"z": 8,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2248,6 +2323,7 @@
 		"color": "#3b82f6",
 		"x": 589,
 		"y": 718,
+		"z": 44,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2273,6 +2349,7 @@
 		"color": "#a0c4ff",
 		"x": 740,
 		"y": 644,
+		"z": 4,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2296,6 +2373,7 @@
 		"color": "#e66100",
 		"x": 775,
 		"y": 750,
+		"z": 42,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2321,6 +2399,7 @@
 		"color": "#3b82f6",
 		"x": 536,
 		"y": 685,
+		"z": -8,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2344,6 +2423,7 @@
 		"color": "#dc3545",
 		"x": 574,
 		"y": 785,
+		"z": 29,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2369,6 +2449,7 @@
 		"color": "#ffbe6f",
 		"x": 586,
 		"y": 648,
+		"z": -24,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2394,6 +2475,7 @@
 		"color": "#dc3545",
 		"x": 462,
 		"y": 786,
+		"z": -23,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2417,6 +2499,7 @@
 		"color": "#a0c4ff",
 		"x": 532,
 		"y": 728,
+		"z": -49,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2442,6 +2525,7 @@
 		"color": "#ffc107",
 		"x": 396,
 		"y": 622,
+		"z": 0,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -2471,6 +2555,7 @@
 		"color": "#ffffff",
 		"x": 376,
 		"y": 551,
+		"z": 24,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -2504,6 +2589,7 @@
 		"color": "#f9f06b",
 		"x": 314,
 		"y": 595,
+		"z": 51,
 		"faction": "ethife",
 		"planets": [
 			{

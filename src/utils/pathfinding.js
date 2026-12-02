@@ -60,7 +60,11 @@ export function findShortestPath(
 		const toSys = systemsById.get(conn.to);
 
 		if (fromSys && toSys) {
-			const weight = Math.hypot(fromSys.x - toSys.x, fromSys.y - toSys.y);
+			const weight = Math.hypot(
+				fromSys.x - toSys.x,
+				fromSys.y - toSys.y,
+				(fromSys.z ?? 0) - (toSys.z ?? 0),
+			);
 			adj.get(conn.from).push({ node: conn.to, weight });
 			adj.get(conn.to).push({ node: conn.from, weight });
 		}

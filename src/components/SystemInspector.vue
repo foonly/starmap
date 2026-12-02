@@ -156,7 +156,8 @@ const togglePOIs = (planetIdx) => {
 						{{ system.name }}
 					</h2>
 					<p class="text-xs font-mono text-slate-500 mt-0.5">
-						COORD: [X: {{ system.x.toFixed(0) }}, Y: {{ system.y.toFixed(0) }}]
+						COORD: [X: {{ system.x.toFixed(0) }}, Y: {{ system.y.toFixed(0) }},
+						Z: {{ (system.z ?? 0).toFixed(0) }}]
 					</p>
 				</div>
 				<button

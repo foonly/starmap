@@ -209,6 +209,15 @@ const routeStats = computed(() => {
 								/>
 							</div>
 							<div class="flex items-center gap-1">
+								<span class="text-[8px] font-mono text-slate-500">Z:</span>
+								<input
+									type="number"
+									:value="fac.z ?? 0"
+									@input="updateFactionNumber(fac, 'z', $event.target.value)"
+									class="bg-slate-200 dark:bg-slate-900 text-[10px] rounded px-1 w-full outline-none"
+								/>
+							</div>
+							<div class="flex items-center gap-1">
 								<span class="text-[8px] font-mono text-slate-500">S:</span>
 								<input
 									type="number"

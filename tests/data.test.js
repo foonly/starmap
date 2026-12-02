@@ -25,6 +25,10 @@ describe("dataset integrity", () => {
 			assert.ok(f.name && typeof f.name === "string", `Faction ${f.id} missing name`);
 			assert.equal(typeof f.x, "number", `Faction ${f.id} x must be a number`);
 			assert.equal(typeof f.y, "number", `Faction ${f.id} y must be a number`);
+			assert.ok(
+				typeof f.z === "number" && !Number.isNaN(f.z),
+				`Faction ${f.id} z must be a number`,
+			);
 			assert.equal(
 				typeof f.fontSize,
 				"number",
@@ -54,6 +58,10 @@ describe("dataset integrity", () => {
 			assert.ok(
 				typeof s.y === "number" && !Number.isNaN(s.y),
 				`System ${s.id} has invalid y`,
+			);
+			assert.ok(
+				typeof s.z === "number" && !Number.isNaN(s.z),
+				`System ${s.id} has invalid z`,
 			);
 			if (s.faction) {
 				assert.ok(

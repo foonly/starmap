@@ -111,6 +111,27 @@ describe("findShortestPath", () => {
 			null,
 		);
 	});
+
+	it("incorporates 3D Z elevation into Euclidean shortest-path weights", () => {
+		const systems3d = new Map([
+			["start", { id: "start", x: 0, y: 0, z: 0 }],
+			["high", { id: "high", x: 10, y: 0, z: 100 }],
+			["flat", { id: "flat", x: 10, y: 15, z: 0 }],
+			["end", { id: "end", x: 20, y: 0, z: 0 }],
+		]);
+		const conns3d = [
+			{ from: "start", to: "high", type: "class 1" },
+			{ from: "high", to: "end", type: "class 1" },
+			{ from: "start", to: "flat", type: "class 1" },
+			{ from: "flat", to: "end", type: "class 1" },
+		];
+		// In 2D, "high" would be shorter (20 vs ~36), but in 3D "high" is ~201 vs ~36
+		assert.deepEqual(findShortestPath(systems3d, conns3d, "start", "end", 4), [
+			"start",
+			"flat",
+			"end",
+		]);
+	});
 });
 
 describe("filterSystems", () => {

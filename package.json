@@ -10,8 +10,9 @@
     "test": "node --test"
   },
   "dependencies": {
-    "vue": "^3.5.13",
-    "lucide-vue-next": "^0.471.0"
+    "lucide-vue-next": "^0.471.0",
+    "three": "^0.187.0",
+    "vue": "^3.5.13"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",

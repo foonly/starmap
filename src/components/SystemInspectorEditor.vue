@@ -205,7 +205,7 @@ const availableSystemsToConnect = computed(() => {
 					</select>
 				</div>
 
-				<div class="grid grid-cols-2 gap-3">
+				<div class="grid grid-cols-3 gap-2">
 					<div>
 						<label
 							class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
@@ -227,6 +227,18 @@ const availableSystemsToConnect = computed(() => {
 							type="number"
 							:value="system.y"
 							@input="handleNumberChange('y', $event.target.value)"
+							class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
+						/>
+					</div>
+					<div>
+						<label
+							class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
+							>Coord Z</label
+						>
+						<input
+							type="number"
+							:value="system.z ?? 0"
+							@input="handleNumberChange('z', $event.target.value)"
 							class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
 						/>
 					</div>

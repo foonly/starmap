@@ -26,7 +26,12 @@ const loadInitialData = () => {
 				Array.isArray(parsed?.connections) &&
 				Array.isArray(parsed?.factions)
 			) {
-				return { ...parsed, hasDraft: true };
+				return {
+					systems: parsed.systems.map((s) => ({ z: 0, ...s })),
+					connections: parsed.connections,
+					factions: parsed.factions.map((f) => ({ z: 0, ...f })),
+					hasDraft: true,
+				};
 			}
 		}
 	} catch {
@@ -212,8 +217,9 @@ const handleAddSystem = () => {
 		name: "New System",
 		type: "star",
 		color: "#ffffff",
-		x: 500,
-		y: 400,
+		x: 600,
+		y: 440,
+		z: 0,
 		faction: "",
 		planets: [],
 		bases: [],
@@ -432,6 +438,7 @@ onUnmounted(() => {
 				:origin-id="originId"
 				:destination-id="destinationId"
 				:is-edit-mode="isEditMode"
+				:theme="theme"
 				@select-system="handleSelectSystem"
 				@hover-system="handleHoverSystem"
 				@update-system="handleUpdateSystem"
