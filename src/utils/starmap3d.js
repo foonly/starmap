@@ -1,8 +1,8 @@
 import * as THREE from "three";
 
-// World-space center of the 86-system galactic network (X: 30..1174, Y: 70..818)
-export const GALAXY_CENTER = new THREE.Vector3(602, 0, 444);
-export const DEFAULT_CAMERA_POS = new THREE.Vector3(602, 620, 1100);
+// World-space origin centered on The Cradle (0, 0, 0)
+export const GALAXY_CENTER = new THREE.Vector3(0, 0, 0);
+export const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 620, 660);
 
 /**
  * Maps JSON data coordinates (x, y, z) to Three.js Y-up world coordinates:
@@ -56,7 +56,7 @@ export function createGlowTexture() {
  */
 export function createGalacticGrid(isDark) {
 	const group = new THREE.Group();
-	const width = 1400;
+	const width = 1600;
 	const depth = 1000;
 	const step = 50;
 	const majorEvery = 200;

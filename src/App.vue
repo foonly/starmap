@@ -14,7 +14,7 @@ import factionsDataRaw from "./data/factions.json";
 import pkg from "../package.json";
 
 // Draft persistence & unsaved-changes tracking
-const DRAFT_STORAGE_KEY = "starmap_draft_v1";
+const DRAFT_STORAGE_KEY = "starmap_draft_v2";
 
 const loadInitialData = () => {
 	try {
@@ -217,8 +217,8 @@ const handleAddSystem = () => {
 		name: "New System",
 		type: "star",
 		color: "#ffffff",
-		x: 600,
-		y: 440,
+		x: 0,
+		y: 0,
 		z: 0,
 		faction: "",
 		planets: [],

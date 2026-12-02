@@ -5,8 +5,8 @@
 		"name": "Sol",
 		"type": "star",
 		"color": "#e0b034",
-		"x": 73,
-		"y": 520,
+		"x": -413,
+		"y": 43,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -90,8 +90,8 @@
 		"name": "Valhalla Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 307,
-		"y": 448,
+		"x": -179,
+		"y": -29,
 		"faction": "alliance",
 		"planets": [],
 		"bases": [
@@ -116,8 +116,8 @@
 		"name": "Sinistra Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 524,
-		"y": 118,
+		"x": 38,
+		"y": -359,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -138,8 +138,8 @@
 		"name": "Nair Al Saif Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 709,
-		"y": 292,
+		"x": 223,
+		"y": -185,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -164,8 +164,8 @@
 		"name": "The Edge Black Hole",
 		"type": "black_hole",
 		"color": "#000000",
-		"x": 825,
-		"y": 493,
+		"x": 339,
+		"y": 16,
 		"faction": "",
 		"planets": [],
 		"bases": [
@@ -182,14 +182,141 @@
 		"name": "The Cradle",
 		"type": "star",
 		"color": "#0000ff",
-		"x": 486,
-		"y": 477,
+		"x": 0,
+		"y": 0,
 		"faction": "federation",
 		"planets": [
 			{
-				"name": "Cradle Prime",
+				"name": "Pyra",
+				"type": "Tidally-Locked Volcanic",
+				"description": "Orbiting close to The Cradle’s blue star, Pyra’s sunward hemisphere is a sea of magma while its twilight terminator hosts automated geothermal harvesters and rare-element smelters.",
+				"gravity": "0.72g",
+				"population": "14,000",
+				"points_of_interest": [
+					{
+						"name": "Terminator Array",
+						"description": "A 400-kilometer chain of shielded solar-thermal collectors beaming power to heavy fabrication facilities."
+					},
+					{
+						"name": "Caldera Vault",
+						"description": "Deep-mantle mineral extraction complex operated under joint Federation-Ethife charter."
+					}
+				]
+			},
+			{
+				"name": "Thalassa",
 				"type": "Oceanic City-world",
-				"description": "Highly advanced metropolitan areas covering vast archipelagos."
+				"description": "Jewel of the Federation Core. Vast sunlit archipelagos and floating megastructures span deep cobalt seas, serving as the diplomatic, financial, and navigational heart of the galaxy.",
+				"gravity": "1.04g",
+				"population": "4.6 Billion",
+				"moons": [
+					{
+						"name": "Nereis",
+						"type": "Tidal Oceanic Moon",
+						"description": "A smaller water moon whose gravitational pull drives Thalassa’s massive tidal turbines; home to orbital universities and diplomatic retreats."
+					},
+					{
+						"name": "Pharos",
+						"type": "Beacon Moon",
+						"description": "A hollowed rocky moon housing the Galactic Datum—the zero-point astrogation beacon defining coordinate [0, 0, 0]."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "The Conclave Spire",
+						"description": "Towering oceanic arcology where the Federation Founding Charter was signed and the High Assembly convenes."
+					},
+					{
+						"name": "Grand Archipelago of Solis",
+						"description": "Interconnected island-cities linked by underwater maglev tubes and high-altitude skybridges."
+					},
+					{
+						"name": "Meridian Hydro-Port",
+						"description": "Primary planetary spaceport and customs hub handling interstellar liners from across the Core."
+					}
+				]
+			},
+			{
+				"name": "Aurelia",
+				"type": "Terraformed Semi-Arid",
+				"description": "The breadbasket and logistics staging world of The Cradle. Irrigated canyon basins and terraced plateaus supply foodstuffs and raw alloys to Thalassa’s billions.",
+				"gravity": "0.91g",
+				"population": "620 Million",
+				"moons": [
+					{
+						"name": "Kestrel",
+						"type": "Captured Asteroid",
+						"description": "Converted into an orbital grain silo and fleet supply depot."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "Valles Cantina",
+						"description": "A sprawling terraced canyon metropolis famous for its hydroponic gardens and merchant guilds."
+					},
+					{
+						"name": "Aurelia Proving Grounds",
+						"description": "High-desert testing range for Federation atmospheric dropships and planetary defense batteries."
+					}
+				]
+			},
+			{
+				"name": "Boreas",
+				"type": "Ringed Gas Giant",
+				"description": "A colossal azure gas giant encircled by shimmering silicate-ice rings. Its upper atmosphere is harvested for fusion-grade helium-3, while its moon system anchors heavy industry.",
+				"gravity": "2.4g (Cloud Deck)",
+				"population": "18 Million (Orbital)",
+				"moons": [
+					{
+						"name": "Cygnus",
+						"type": "Cryovolcanic Ice Moon",
+						"description": "Subsurface ocean moon dotted with thermal geysers and deep-sea xeno-biology labs."
+					},
+					{
+						"name": "Tethys-IV",
+						"type": "Industrial Rocky Moon",
+						"description": "Heavily cratered refinery moon supplying refined metals directly to the Ethife Fabrication Yard."
+					},
+					{
+						"name": "Vesper",
+						"type": "Shepherd Moon",
+						"description": "Small icy moon carving a clean gap through Boreas’s outer rings; site of a covert Federation listening post."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "The Azure Skimmers",
+						"description": "Fleets of buoyant atmospheric scoop-platforms harvesting helium-3 along Boreas’s equatorial jetstreams."
+					},
+					{
+						"name": "Ringline Drift",
+						"description": "A bustling zero-G trade bazaar tucked inside the shadow of Boreas’s inner rings."
+					}
+				]
+			},
+			{
+				"name": "Nyx",
+				"type": "Cryogenic Ice World",
+				"description": "A dim, frost-bound sentinel on the cold outer rim of The Cradle. Its frigid vacuum and distance from core interference make it ideal for quantum computing vaults and long-range sensor arrays.",
+				"gravity": "0.64g",
+				"population": "85,000",
+				"moons": [
+					{
+						"name": "Erebus",
+						"type": "Frozen Silicate Moon",
+						"description": "Tidally locked dark moon hosting an automated deep-space telemetry relay."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "Cryo-Archive Zero",
+						"description": "Sub-glacial Federation historical and cryptographic data vault cooled passively to near-absolute zero."
+					},
+					{
+						"name": "Outer Rim Sensor Spire",
+						"description": "Early-warning gravitational telescope monitoring hyperlane traffic entering the Core."
+					}
+				]
 			}
 		],
 		"bases": [
@@ -210,8 +337,8 @@
 		"name": "Holborn",
 		"type": "star",
 		"color": "#ffbe6f",
-		"x": 446,
-		"y": 413,
+		"x": -40,
+		"y": -64,
 		"faction": "federation",
 		"planets": [
 			{
@@ -229,8 +356,8 @@
 		"name": "Vega",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 441,
-		"y": 451,
+		"x": -45,
+		"y": -26,
 		"faction": "federation",
 		"planets": [
 			{
@@ -270,8 +397,8 @@
 		"name": "Kelsen",
 		"type": "star",
 		"color": "#e5a50a",
-		"x": 491,
-		"y": 422,
+		"x": 5,
+		"y": -55,
 		"faction": "federation",
 		"planets": [
 			{
@@ -296,8 +423,8 @@
 		"name": "Fornax",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 569,
-		"y": 439,
+		"x": 83,
+		"y": -38,
 		"faction": "federation",
 		"planets": [
 			{
@@ -324,8 +451,8 @@
 		"name": "Krane Daes",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 555,
-		"y": 590,
+		"x": 69,
+		"y": 113,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -342,8 +469,8 @@
 		"name": "Io",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 941,
-		"y": 573,
+		"x": 455,
+		"y": 96,
 		"faction": "",
 		"planets": [
 			{
@@ -366,8 +493,8 @@
 		"name": "Betria",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 1039,
-		"y": 500,
+		"x": 553,
+		"y": 23,
 		"faction": "",
 		"planets": [
 			{
@@ -385,8 +512,8 @@
 		"name": "Rana",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 647,
-		"y": 461,
+		"x": 161,
+		"y": -16,
 		"faction": "federation",
 		"planets": [
 			{
@@ -409,8 +536,8 @@
 		"name": "Shaula",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 648,
-		"y": 620,
+		"x": 162,
+		"y": 143,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -435,8 +562,8 @@
 		"name": "Ghienna",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 570,
-		"y": 301,
+		"x": 84,
+		"y": -176,
 		"faction": "federation",
 		"planets": [
 			{
@@ -474,8 +601,8 @@
 		"name": "Aldhafera",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 628,
-		"y": 280,
+		"x": 142,
+		"y": -197,
 		"faction": "federation",
 		"planets": [
 			{
@@ -503,8 +630,8 @@
 		"name": "Kastra",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 616,
-		"y": 327,
+		"x": 130,
+		"y": -150,
 		"faction": "federation",
 		"planets": [
 			{
@@ -527,8 +654,8 @@
 		"name": "Enif",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 540,
-		"y": 343,
+		"x": 54,
+		"y": -134,
 		"faction": "federation",
 		"planets": [
 			{
@@ -551,8 +678,8 @@
 		"name": "Pictor",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 586,
-		"y": 356,
+		"x": 100,
+		"y": -121,
 		"faction": "federation",
 		"planets": [
 			{
@@ -575,8 +702,8 @@
 		"name": "Minkar",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 642,
-		"y": 375,
+		"x": 156,
+		"y": -102,
 		"faction": "federation",
 		"planets": [
 			{
@@ -599,8 +726,8 @@
 		"name": "Meka",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 611,
-		"y": 405,
+		"x": 125,
+		"y": -72,
 		"faction": "federation",
 		"planets": [
 			{
@@ -623,8 +750,8 @@
 		"name": "Capella",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 575,
-		"y": 260,
+		"x": 89,
+		"y": -217,
 		"faction": "federation",
 		"planets": [
 			{
@@ -642,8 +769,8 @@
 		"name": "Nashira",
 		"type": "star",
 		"color": "#0000ff",
-		"x": 735,
-		"y": 182,
+		"x": 249,
+		"y": -295,
 		"faction": "federation",
 		"planets": [
 			{
@@ -679,8 +806,8 @@
 		"name": "Zaniah",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 783,
-		"y": 144,
+		"x": 297,
+		"y": -333,
 		"faction": "",
 		"planets": [
 			{
@@ -707,8 +834,8 @@
 		"name": "Terebel",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 726,
-		"y": 128,
+		"x": 240,
+		"y": -349,
 		"faction": "",
 		"planets": [
 			{
@@ -728,8 +855,8 @@
 		"name": "Adrianus",
 		"type": "star",
 		"color": "#28a745",
-		"x": 810,
-		"y": 229,
+		"x": 324,
+		"y": -248,
 		"faction": "",
 		"planets": [
 			{
@@ -747,8 +874,8 @@
 		"name": "Tyl",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 812,
-		"y": 107,
+		"x": 326,
+		"y": -370,
 		"faction": "",
 		"planets": [
 			{
@@ -771,8 +898,8 @@
 		"name": "Valhalla Nexus",
 		"type": "star",
 		"color": "#ffbe6f",
-		"x": 291,
-		"y": 388,
+		"x": -195,
+		"y": -89,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -803,8 +930,8 @@
 		"name": "Valhalla South",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 236,
-		"y": 606,
+		"x": -250,
+		"y": 129,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -827,8 +954,8 @@
 		"name": "Vanguard Prime",
 		"type": "star",
 		"color": "#0000ff",
-		"x": 45,
-		"y": 600,
+		"x": -441,
+		"y": 123,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -846,8 +973,8 @@
 		"name": "Vanguard Alpha",
 		"type": "star",
 		"color": "#c061cb",
-		"x": 93,
-		"y": 607,
+		"x": -393,
+		"y": 130,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -870,8 +997,8 @@
 		"name": "Vanguard Beta",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 97,
-		"y": 622,
+		"x": -389,
+		"y": 145,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -894,8 +1021,8 @@
 		"name": "Nair Gateway",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 659,
-		"y": 166,
+		"x": 173,
+		"y": -311,
 		"faction": "federation",
 		"planets": [],
 		"bases": [
@@ -912,8 +1039,8 @@
 		"name": "Sinistra Minor",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 346,
-		"y": 111,
+		"x": -140,
+		"y": -366,
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
@@ -925,8 +1052,8 @@
 		"name": "Capella Minor",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 606,
-		"y": 232,
+		"x": 120,
+		"y": -245,
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
@@ -938,8 +1065,8 @@
 		"name": "Adrianus Outpost",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 841,
-		"y": 273,
+		"x": 355,
+		"y": -204,
 		"faction": "",
 		"planets": [],
 		"bases": [],
@@ -951,8 +1078,8 @@
 		"name": "Terebel Outpost",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 684,
-		"y": 116,
+		"x": 198,
+		"y": -361,
 		"faction": "",
 		"planets": [],
 		"bases": [],
@@ -964,8 +1091,8 @@
 		"name": "Ombra Outpost Alpha",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 643,
-		"y": 693,
+		"x": 157,
+		"y": 216,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -988,8 +1115,8 @@
 		"name": "The Vexillarius Core",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 703,
-		"y": 725,
+		"x": 217,
+		"y": 248,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1014,8 +1141,8 @@
 		"name": "Void Sentry",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 769,
-		"y": 690,
+		"x": 283,
+		"y": 213,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1038,8 +1165,8 @@
 		"name": "Ombra Deep Outpost",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 704,
-		"y": 818,
+		"x": 218,
+		"y": 341,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -1062,8 +1189,8 @@
 		"name": "Maestia Gate",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 253,
-		"y": 681,
+		"x": -233,
+		"y": 204,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1090,8 +1217,8 @@
 		"name": "Maestia Prime",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 265,
-		"y": 744,
+		"x": -221,
+		"y": 267,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1111,8 +1238,8 @@
 		"name": "Aegis",
 		"type": "star",
 		"color": "#c061cb",
-		"x": 165,
-		"y": 725,
+		"x": -321,
+		"y": 248,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1135,8 +1262,8 @@
 		"name": "Corona",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 173,
-		"y": 775,
+		"x": -313,
+		"y": 298,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1161,8 +1288,8 @@
 		"name": "Titan Forge",
 		"type": "star",
 		"color": "#28a745",
-		"x": 350,
-		"y": 759,
+		"x": -136,
+		"y": 282,
 		"faction": "maestia",
 		"planets": [
 			{
@@ -1189,8 +1316,8 @@
 		"name": "Edge Sentinel",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 1002,
-		"y": 473,
+		"x": 516,
+		"y": -4,
 		"faction": "",
 		"planets": [
 			{
@@ -1213,8 +1340,8 @@
 		"name": "Terminus",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 1050,
-		"y": 414,
+		"x": 564,
+		"y": -63,
 		"faction": "",
 		"planets": [
 			{
@@ -1237,8 +1364,8 @@
 		"name": "Outer Haven",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 1088,
-		"y": 456,
+		"x": 602,
+		"y": -21,
 		"faction": "",
 		"planets": [
 			{
@@ -1256,8 +1383,8 @@
 		"name": "Edge Outpost 9",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 1167,
-		"y": 549,
+		"x": 681,
+		"y": 72,
 		"faction": "",
 		"planets": [
 			{
@@ -1280,8 +1407,8 @@
 		"name": "Lerna",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 277,
-		"y": 115,
+		"x": -209,
+		"y": -362,
 		"faction": "alliance",
 		"planets": [],
 		"bases": [
@@ -1298,8 +1425,8 @@
 		"name": "Hyperion",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 230,
-		"y": 250,
+		"x": -256,
+		"y": -227,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1343,8 +1470,8 @@
 		"name": "Selene",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 280,
-		"y": 220,
+		"x": -206,
+		"y": -257,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1381,8 +1508,8 @@
 		"name": "Artemis",
 		"type": "star",
 		"color": "#17a2b8",
-		"x": 188,
-		"y": 390,
+		"x": -298,
+		"y": -87,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1428,8 +1555,8 @@
 		"name": "Ethife Prime",
 		"type": "star",
 		"color": "#fdfbd3",
-		"x": 355,
-		"y": 599,
+		"x": -131,
+		"y": 122,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -1466,8 +1593,8 @@
 		"name": "Aerith",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 516,
-		"y": 294,
+		"x": 30,
+		"y": -183,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1562,8 +1689,8 @@
 		"name": "Hairi",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 501,
-		"y": 245,
+		"x": 15,
+		"y": -232,
 		"faction": "",
 		"planets": [
 			{
@@ -1654,8 +1781,8 @@
 		"name": "Noriah",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 449,
-		"y": 297,
+		"x": -37,
+		"y": -180,
 		"faction": "",
 		"planets": [
 			{
@@ -1759,8 +1886,8 @@
 		"name": "Shengong",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 393,
-		"y": 332,
+		"x": -93,
+		"y": -145,
 		"faction": "",
 		"planets": [
 			{
@@ -1788,8 +1915,8 @@
 		"name": "Kalausi",
 		"type": "star",
 		"color": "#ffbe6f",
-		"x": 389,
-		"y": 267,
+		"x": -97,
+		"y": -210,
 		"faction": "",
 		"planets": [
 			{
@@ -1828,8 +1955,8 @@
 		"name": "Poerava",
 		"type": "star",
 		"color": "#e66100",
-		"x": 563,
-		"y": 495,
+		"x": 77,
+		"y": 18,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1859,8 +1986,8 @@
 		"name": "Shakh",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 472,
-		"y": 547,
+		"x": -14,
+		"y": 70,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1890,8 +2017,8 @@
 		"name": "Bosona",
 		"type": "star",
 		"color": "#c061cb",
-		"x": 561,
-		"y": 538,
+		"x": 75,
+		"y": 61,
 		"faction": "federation",
 		"planets": [
 			{
@@ -1916,8 +2043,8 @@
 		"name": "Stribor",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 254,
-		"y": 799,
+		"x": -232,
+		"y": 322,
 		"faction": "",
 		"planets": [
 			{
@@ -1951,8 +2078,8 @@
 		"name": "Veritate",
 		"type": "star",
 		"color": "#62a0ea",
-		"x": 436,
-		"y": 202,
+		"x": -50,
+		"y": -275,
 		"faction": "federation",
 		"planets": [
 			{
@@ -2050,8 +2177,8 @@
 		"name": "Krios",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 157,
-		"y": 203,
+		"x": -329,
+		"y": -274,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2081,8 +2208,8 @@
 		"name": "Oceanus",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 351,
-		"y": 187,
+		"x": -135,
+		"y": -290,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2112,8 +2239,8 @@
 		"name": "Tethys",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 286,
-		"y": 270,
+		"x": -200,
+		"y": -207,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2141,8 +2268,8 @@
 		"name": "Iapetus",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 338,
-		"y": 233,
+		"x": -148,
+		"y": -244,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2172,8 +2299,8 @@
 		"name": "Mnemosyne",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 132,
-		"y": 108,
+		"x": -354,
+		"y": -369,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2203,8 +2330,8 @@
 		"name": "Phoebe",
 		"type": "star",
 		"color": "#c061cb",
-		"x": 356,
-		"y": 284,
+		"x": -130,
+		"y": -193,
 		"faction": "",
 		"planets": [
 			{
@@ -2229,8 +2356,8 @@
 		"name": "Coeus",
 		"type": "star",
 		"color": "#f6d32d",
-		"x": 198,
-		"y": 162,
+		"x": -288,
+		"y": -315,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2260,8 +2387,8 @@
 		"name": "Rhea",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 180,
-		"y": 287,
+		"x": -306,
+		"y": -190,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -2291,8 +2418,8 @@
 		"name": "Castrum Vexilla",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 630,
-		"y": 750,
+		"x": 144,
+		"y": 273,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2322,8 +2449,8 @@
 		"name": "Primus Station",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 589,
-		"y": 718,
+		"x": 103,
+		"y": 241,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2348,8 +2475,8 @@
 		"name": "Vexilla Secundus",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 742,
-		"y": 671,
+		"x": 256,
+		"y": 194,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2372,8 +2499,8 @@
 		"name": "Praetoria",
 		"type": "star",
 		"color": "#e66100",
-		"x": 775,
-		"y": 750,
+		"x": 289,
+		"y": 273,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2398,8 +2525,8 @@
 		"name": "Ocularis",
 		"type": "star",
 		"color": "#3b82f6",
-		"x": 536,
-		"y": 685,
+		"x": 50,
+		"y": 208,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2422,8 +2549,8 @@
 		"name": "Golgotha",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 574,
-		"y": 785,
+		"x": 88,
+		"y": 308,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2448,8 +2575,8 @@
 		"name": "Subjugatio",
 		"type": "star",
 		"color": "#ffbe6f",
-		"x": 586,
-		"y": 648,
+		"x": 100,
+		"y": 171,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2474,8 +2601,8 @@
 		"name": "Fronteira",
 		"type": "star",
 		"color": "#dc3545",
-		"x": 462,
-		"y": 786,
+		"x": -24,
+		"y": 309,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2498,8 +2625,8 @@
 		"name": "Clonus Hub",
 		"type": "star",
 		"color": "#a0c4ff",
-		"x": 532,
-		"y": 728,
+		"x": 46,
+		"y": 251,
 		"faction": "ombra",
 		"planets": [
 			{
@@ -2524,8 +2651,8 @@
 		"name": "Tangra",
 		"type": "star",
 		"color": "#ffc107",
-		"x": 396,
-		"y": 622,
+		"x": -90,
+		"y": 145,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -2554,8 +2681,8 @@
 		"name": "Sansuna",
 		"type": "star",
 		"color": "#ffffff",
-		"x": 376,
-		"y": 551,
+		"x": -110,
+		"y": 74,
 		"faction": "ethife",
 		"planets": [
 			{
@@ -2588,8 +2715,8 @@
 		"name": "Merope",
 		"type": "star",
 		"color": "#f9f06b",
-		"x": 314,
-		"y": 595,
+		"x": -172,
+		"y": 118,
 		"faction": "ethife",
 		"planets": [
 			{
