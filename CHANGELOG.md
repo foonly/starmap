@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.0 (2026-12-02)
+
+#### Features
+
+- data: update hyperlane connections (b78311b)
+- add light-year distances, edit-mode lane validation, and updated 3D data (304577c)
+- 3d: replace 2D SVG map with interactive Three.js 3D starfield (b4bf8c4)
+
 ## 1.12.0 (2026-12-02)
 
 #### Features
