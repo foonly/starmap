@@ -263,6 +263,85 @@ export function solveKeplerPosition(meanAnomaly, orbit) {
 }
 
 /**
+ * Resolves the orbital host body (planet, moon, or central star/black hole)
+ * for every base in a system. Matches explicit `base.orbits` first, then
+ * falls back to smart-matching against defined planet/moon names, and
+ * defaults to the central star/black hole.
+ */
+export function resolveBaseHosts(system) {
+	if (!system) return [];
+
+	const rawPlanets = Array.isArray(system.planets) ? system.planets : [];
+	const rawBases = Array.isArray(system.bases) ? system.bases : [];
+
+	const definedPlanetNames = new Map();
+	const definedMoonNames = new Map();
+
+	rawPlanets.forEach((rawPlanet, pIdx) => {
+		if (rawPlanet.name) {
+			definedPlanetNames.set(rawPlanet.name.toLowerCase(), {
+				bodyKey: `planet:${pIdx}`,
+				hostName: rawPlanet.name,
+				hostType: "planet",
+				parentPlanetName: null,
+			});
+		}
+		(rawPlanet.moons || []).forEach((rawMoon, mIdx) => {
+			if (rawMoon.name) {
+				definedMoonNames.set(rawMoon.name.toLowerCase(), {
+					bodyKey: `moon:${pIdx}:${mIdx}`,
+					hostName: rawMoon.name,
+					hostType: "moon",
+					parentPlanetName: rawPlanet.name || null,
+				});
+			}
+		});
+	});
+
+	const starHost = {
+		bodyKey: "star",
+		hostName: system.name || "Unknown Star",
+		hostType: system.type === "black_hole" ? "black_hole" : "star",
+		parentPlanetName: null,
+	};
+
+	return rawBases.map((rawBase) => {
+		if (rawBase.orbits) {
+			const q = String(rawBase.orbits).toLowerCase();
+			if (q === "star") return starHost;
+			if (definedMoonNames.has(q)) return definedMoonNames.get(q);
+			if (definedPlanetNames.has(q)) return definedPlanetNames.get(q);
+		}
+		if (rawBase.name) {
+			const baseLower = rawBase.name.toLowerCase();
+			for (const [mName, info] of definedMoonNames.entries()) {
+				if (mName.length >= 3 && baseLower.includes(mName)) return info;
+			}
+			for (const [pName, info] of definedPlanetNames.entries()) {
+				if (pName.length >= 3 && baseLower.includes(pName)) return info;
+			}
+		}
+		return starHost;
+	});
+}
+
+/**
+ * Formats a resolved base host entry into a human-readable label for display.
+ */
+export function formatBaseOrbitLabel(host) {
+	if (!host) return "";
+	if (host.hostType === "moon") {
+		return host.parentPlanetName
+			? `${host.hostName} (${host.parentPlanetName})`
+			: host.hostName;
+	}
+	if (host.hostType === "planet" || host.hostType === "black_hole") {
+		return host.hostName;
+	}
+	return `${host.hostName} (Star)`;
+}
+
+/**
  * Generates a complete, deterministic 3D orrery model for a star system.
  * Optionally accepts `{ systems, connections }` to place close-in jump lanes
  * in orbits 90° off each destination's 3D direction vector.
@@ -349,42 +428,7 @@ export function generateSystemModel(system, options = {}) {
 	// Pre-classify bases so independent star-orbiting stations (customs, trade ports,
 	// jump-gate complexes) sit in the inner system near the jump lanes rather than
 	// outside the outer planets.
-	const definedPlanetNames = new Map();
-	const definedMoonNames = new Map();
-	rawPlanets.forEach((rawPlanet, pIdx) => {
-		if (rawPlanet.name) {
-			definedPlanetNames.set(rawPlanet.name.toLowerCase(), `planet:${pIdx}`);
-		}
-		(rawPlanet.moons || []).forEach((rawMoon, mIdx) => {
-			if (rawMoon.name) {
-				definedMoonNames.set(
-					rawMoon.name.toLowerCase(),
-					`moon:${pIdx}:${mIdx}`,
-				);
-			}
-		});
-	});
-
-	const resolveBaseHostKey = (rawBase) => {
-		if (rawBase.orbits) {
-			const q = String(rawBase.orbits).toLowerCase();
-			if (q === "star") return "star";
-			if (definedMoonNames.has(q)) return definedMoonNames.get(q);
-			if (definedPlanetNames.has(q)) return definedPlanetNames.get(q);
-		}
-		if (rawBase.name) {
-			const baseLower = rawBase.name.toLowerCase();
-			for (const [mName, key] of definedMoonNames.entries()) {
-				if (mName.length >= 3 && baseLower.includes(mName)) return key;
-			}
-			for (const [pName, key] of definedPlanetNames.entries()) {
-				if (pName.length >= 3 && baseLower.includes(pName)) return key;
-			}
-		}
-		return "star";
-	};
-
-	const baseHostKeys = rawBases.map(resolveBaseHostKey);
+	const baseHostKeys = resolveBaseHosts(system).map((h) => h.bodyKey);
 
 	// Place star-orbiting bases in a tight inner ring right outside the jump lanes
 	let innerBaseCursor = maxJumpOrbit + 3.2;
@@ -673,6 +717,7 @@ export function generateSystemModel(system, options = {}) {
 				baseIndex: bIdx,
 				name: rawBase.name || `Station ${bIdx + 1}`,
 				type: rawBase.type || "Orbital Station",
+				description: rawBase.description || "",
 				parentBodyKey,
 				parentBodyName: host.name,
 				orbitRadius: ellipse.apoapsis,
@@ -698,6 +743,7 @@ export function generateSystemModel(system, options = {}) {
 				baseIndex: bIdx,
 				name: rawBase.name || `Station ${bIdx + 1}`,
 				type: rawBase.type || "Orbital Station",
+				description: rawBase.description || "",
 				parentBodyKey: "star",
 				parentBodyName: null,
 				orbitRadius: ellipse.apoapsis,

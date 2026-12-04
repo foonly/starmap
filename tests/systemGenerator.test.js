@@ -9,6 +9,8 @@ import {
 	bakeSystemModel,
 	computeEllipseParams,
 	solveKeplerPosition,
+	resolveBaseHosts,
+	formatBaseOrbitLabel,
 } from "../src/utils/systemGenerator.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -292,6 +294,62 @@ describe("generateSystemModel", () => {
 		assert.ok(
 			distPeri > distApo * 2,
 			`Expected faster motion near periapsis (${distPeri}) than apoapsis (${distApo})`,
+		);
+	});
+
+	it("resolves and formats base orbit hosts for moons, planets, stars, and black holes", () => {
+		const sol = systems.find((s) => s.id === "sol");
+		const solHosts = resolveBaseHosts(sol);
+		const solLabels = solHosts.map(formatBaseOrbitLabel);
+
+		assert.equal(solLabels[0], "Luna (Earth)");
+		assert.equal(solLabels[1], "Phobos (Mars)");
+		assert.equal(solLabels[2], "Sol (Star)");
+		assert.equal(solLabels[3], "Sol (Star)");
+
+		const aerith = systems.find((s) => s.id === "aerith");
+		const aerithLabels = resolveBaseHosts(aerith).map(formatBaseOrbitLabel);
+		const agriIdx = aerith.bases.findIndex(
+			(b) => b.name === "Fenrisil Agri-Transit",
+		);
+		assert.equal(aerithLabels[agriIdx], "Aerith II");
+
+		const bh = systems.find((s) => s.type === "black_hole");
+		const bhHosts = resolveBaseHosts(bh);
+		assert.ok(bhHosts.length > 0);
+		assert.equal(formatBaseOrbitLabel(bhHosts[0]), bh.name);
+	});
+
+	it("carries and bakes optional base descriptions", () => {
+		const sys = {
+			id: "desc_test",
+			name: "Desc Star",
+			type: "star",
+			color: "#ffffff",
+			x: 0,
+			y: 0,
+			z: 0,
+			planets: [{ name: "Halo", type: "Terrestrial" }],
+			bases: [
+				{
+					name: "Halo Dock",
+					type: "Orbital Port",
+					orbits: "Halo",
+					description: "Longer operational history.\n\nSecond paragraph.",
+				},
+			],
+		};
+
+		const model = generateSystemModel(sys);
+		assert.equal(
+			model.bases[0].description,
+			"Longer operational history.\n\nSecond paragraph.",
+		);
+
+		const baked = bakeSystemModel(sys, { systems: [sys], connections: [] });
+		assert.equal(
+			baked.bases[0].description,
+			"Longer operational history.\n\nSecond paragraph.",
 		);
 	});
 });

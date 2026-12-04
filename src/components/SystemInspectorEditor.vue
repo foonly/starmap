@@ -1120,6 +1120,20 @@ const availableSystemsToConnect = computed(() => {
 						placeholder="Base Type"
 						class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none"
 					/>
+					<textarea
+						:value="base.description || ''"
+						@input="
+							handleOptionalNestedField(
+								idx,
+								'description',
+								$event.target.value,
+								'bases',
+							)
+						"
+						placeholder="Description / Lore"
+						rows="3"
+						class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none resize-y"
+					></textarea>
 					<div class="grid grid-cols-3 gap-1.5">
 						<div class="col-span-2">
 							<label class="text-[8px] font-mono text-slate-500 uppercase block"

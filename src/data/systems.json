@@ -21,7 +21,7 @@
 				},
 				{
 					"name": "Kuiper Belt",
-					"radius": 262,
+					"radius": 292,
 					"width": 22,
 					"count": 650,
 					"color": "#64748b"
@@ -47,7 +47,8 @@
 				"population": "1.8 Million",
 				"orbitRadius": 42,
 				"radius": 2.2,
-				"hasRings": false
+				"hasRings": false,
+				"moons": []
 			},
 			{
 				"name": "Earth",
@@ -205,6 +206,21 @@
 						"name": "Triton",
 						"type": "Cryo-Frozen Moon",
 						"description": "Retrograde nitrogen-ice moon equipped with long-range jump-signature telemetry arrays."
+					}
+				]
+			},
+			{
+				"name": "Pluto",
+				"type": "Barren Rock",
+				"description": "",
+				"radius": 0.3,
+				"orbitRadius": 260,
+				"periapsis": 225,
+				"moons": [
+					{
+						"name": "Charon",
+						"type": "Natural Satellite",
+						"description": ""
 					}
 				]
 			}
@@ -1779,7 +1795,9 @@
 				"type": "Doomsday Wreckage",
 				"gravity": "Unstable",
 				"population": "None (Hazardous)",
-				"description": "Once a thriving industrial world, it was destroyed by a doomsday bomb during the Great War. The planet is now a broken, irradiated shell that is nearly impossible to land on."
+				"description": "Once a thriving industrial world, it was destroyed by a doomsday bomb during the Great War. The planet is now a broken, irradiated shell that is nearly impossible to land on.",
+				"hasRings": false,
+				"orbitRadius": 35
 			},
 			{
 				"name": "Colossus",
@@ -1830,6 +1848,13 @@
 					"radius": 103,
 					"width": 40,
 					"count": 800,
+					"color": "#94a3b8"
+				},
+				{
+					"name": "Shattered Belt",
+					"radius": 35,
+					"width": 12,
+					"count": 50,
 					"color": "#94a3b8"
 				},
 				{
@@ -2489,8 +2514,8 @@
 			{
 				"name": "Aegis Industrial Siphon",
 				"type": "Corporate Resource Extractor",
-				"orbits": "star",
-				"orbitRadius": 22.9
+				"orbits": "Veritate Prime",
+				"orbitRadius": 6
 			}
 		],
 		"description": "Conquered 10 years ago by the Federation after a 3-month siege, Veritate is under de-facto martial law. While Federation-backed private corporations run the space lanes and subsidized mining, the Roman-inspired native resistance coordinates strikes from hidden mountain bunkers and the deep jungle.",
@@ -2645,18 +2670,21 @@
 				"type": "Terrestrial (Arid)",
 				"gravity": "0.8g",
 				"population": "80 Million",
-				"description": "A quiet world home to the Alliance's primary archival vaults."
-			},
-			{
-				"name": "Memory",
-				"type": "Ice Moon",
-				"description": "A crystalline moon that reflects the star's light brilliantly."
+				"description": "A quiet world home to the Alliance's primary archival vaults.",
+				"moons": [
+					{
+						"name": "Memory",
+						"type": "Ice Moon",
+						"description": "A crystalline moon that reflects the star's light brilliantly."
+					}
+				]
 			}
 		],
 		"bases": [
 			{
 				"name": "The Archive",
-				"type": "Data Vault"
+				"type": "Data Vault",
+				"orbits": "Memory"
 			}
 		],
 		"description": "The cultural and historical heart of the Alliance's northern reach."

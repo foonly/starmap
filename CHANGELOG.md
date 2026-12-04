@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.16.0 (2026-12-04)
+
+#### Features
+
+- data: update Sol, Ethife Prime, and Veritate system layouts (ef4fa4b)
+- add orbital infrastructure descriptions and orbit host display (3738628)
+
+#### Maintenance
+
+- fix moon location (f542a38)
+
+## 1.15.0 (2026-12-04)
+
+#### Features
+
+- add procedural star textures, 3D system view orrery, and dev data save (81a3911)
+
 ## 1.14.0 (2026-12-02)
 
 #### Features
