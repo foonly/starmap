@@ -17,7 +17,13 @@ const mockSystems = [
 		faction: "alliance",
 		description: "Home system",
 		planets: [{ name: "Prime", description: "Lush world" }],
-		bases: [{ name: "Alpha Dock", type: "Shipyard" }],
+		bases: [
+			{
+				name: "Alpha Dock",
+				type: "Shipyard",
+				description: "Deep-space drydock and refueling hub",
+			},
+		],
 	},
 	{
 		id: "b",
@@ -164,6 +170,10 @@ describe("filterSystems", () => {
 		);
 		assert.deepEqual(
 			filterSystems(mockSystems, { searchQuery: "SHIPYARD" }).map((s) => s.id),
+			["a"],
+		);
+		assert.deepEqual(
+			filterSystems(mockSystems, { searchQuery: "drydock" }).map((s) => s.id),
 			["a"],
 		);
 		assert.deepEqual(

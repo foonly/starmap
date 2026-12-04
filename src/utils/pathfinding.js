@@ -79,7 +79,8 @@ export function filterSystems(systems, { factionId = "", searchQuery = "" } = {}
 			const matchBases = sys.bases?.some(
 				(b) =>
 					b.name?.toLowerCase().includes(q) ||
-					b.type?.toLowerCase().includes(q),
+					b.type?.toLowerCase().includes(q) ||
+					b.description?.toLowerCase().includes(q),
 			);
 			return Boolean(matchName || matchDesc || matchPlanets || matchBases);
 		}

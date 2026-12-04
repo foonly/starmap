@@ -18,7 +18,11 @@ import {
 	calculateDistanceLY,
 	validateLaneClass,
 } from "../utils/pathfinding.js";
-import { generateSystemModel } from "../utils/systemGenerator.js";
+import {
+	generateSystemModel,
+	resolveBaseHosts,
+	formatBaseOrbitLabel,
+} from "../utils/systemGenerator.js";
 import SystemInspectorEditor from "./SystemInspectorEditor.vue";
 
 const props = defineProps({
@@ -114,6 +118,11 @@ const isDestination = computed(
 
 const expandedMoons = ref({});
 const expandedPOIs = ref({});
+
+const baseOrbitLabels = computed(() => {
+	if (!props.system) return [];
+	return resolveBaseHosts(props.system).map(formatBaseOrbitLabel);
+});
 
 const selectedProceduralBody = computed(() => {
 	if (
@@ -608,28 +617,52 @@ const togglePOIs = (planetIdx) => {
 								:key="`${base.name}-${bIdx}`"
 								@click="focusBodyInSystem(`base:${bIdx}`)"
 								:class="[
-									'bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border flex items-center justify-between transition-colors',
+									'bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border space-y-2 transition-colors',
 									viewMode === 'system' ? 'cursor-pointer' : '',
 									viewMode === 'system' && selectedBodyKey === `base:${bIdx}`
 										? 'border-cyan-500/80 ring-1 ring-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20'
 										: 'border-slate-200 dark:border-slate-800/50 hover:border-slate-300 dark:hover:border-slate-700/50',
 								]"
 							>
-								<div>
-									<div
-										class="font-semibold text-sm text-slate-800 dark:text-slate-100"
-									>
-										{{ base.name }}
+								<div class="flex items-start justify-between gap-2">
+									<div>
+										<div
+											class="font-semibold text-sm text-slate-800 dark:text-slate-100"
+										>
+											{{ base.name }}
+										</div>
+										<div
+											class="text-[10px] font-mono text-slate-500 uppercase mt-0.5"
+										>
+											{{ base.type }}
+										</div>
 									</div>
-									<div
-										class="text-[10px] font-mono text-slate-500 uppercase mt-0.5"
-									>
-										{{ base.type }}
-									</div>
+									<Star
+										class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-400/20 shrink-0 mt-0.5"
+									/>
 								</div>
-								<Star
-									class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 fill-amber-400/20 shrink-0"
-								/>
+
+								<p
+									v-if="base.description"
+									class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line"
+								>
+									{{ base.description }}
+								</p>
+
+								<div
+									v-if="baseOrbitLabels[bIdx]"
+									class="flex items-center gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800/50 text-[10px] font-mono text-slate-500 dark:text-slate-400"
+								>
+									<Orbit
+										class="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0"
+									/>
+									<span class="uppercase text-slate-400 dark:text-slate-500"
+										>Orbits</span
+									>
+									<span class="font-semibold text-slate-700 dark:text-slate-300">
+										{{ baseOrbitLabels[bIdx] }}
+									</span>
+								</div>
 							</div>
 						</div>
 					</div>
