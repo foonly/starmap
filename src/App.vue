@@ -1,8 +1,9 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
-import { Sun, Moon, Database } from "lucide-vue-next";
+import { Sun, Moon, Database, ArrowLeft } from "lucide-vue-next";
 
 import Starmap from "./components/Starmap.vue";
+import SystemView from "./components/SystemView.vue";
 import ControlPanel from "./components/ControlPanel.vue";
 import SystemInspector from "./components/SystemInspector.vue";
 import { findShortestPath, filterSystems } from "./utils/pathfinding.js";
@@ -89,6 +90,8 @@ const discardDraft = () => {
 	factionsData.value = structuredClone(factionsDataRaw);
 	hasUnsavedChanges.value = false;
 	selectedSystemId.value = null;
+	viewMode.value = "galaxy";
+	selectedBodyKey.value = null;
 	originId.value = null;
 	destinationId.value = null;
 };
@@ -97,6 +100,8 @@ const searchQuery = ref("");
 const selectedFactionId = ref("");
 const selectedSystemId = ref(null);
 const hoveredSystemId = ref(null);
+const viewMode = ref("galaxy"); // "galaxy" | "system"
+const selectedBodyKey = ref(null);
 const originId = ref(null);
 const destinationId = ref(null);
 const theme = ref("dark");
@@ -154,6 +159,25 @@ const shortestPath = computed(() => {
 // Event Handlers
 const handleSelectSystem = (sysId) => {
 	selectedSystemId.value = sysId;
+	selectedBodyKey.value = null;
+	if (!sysId) {
+		viewMode.value = "galaxy";
+	}
+};
+
+const openSystemView = () => {
+	if (!selectedSystem.value) return;
+	selectedBodyKey.value = null;
+	viewMode.value = "system";
+};
+
+const returnToGalaxy = () => {
+	viewMode.value = "galaxy";
+	selectedBodyKey.value = null;
+};
+
+const handleSelectBody = (bodyKey) => {
+	selectedBodyKey.value = bodyKey;
 };
 
 const handleHoverSystem = (sysId) => {
@@ -204,6 +228,8 @@ const handleDeleteSystem = (sysId) => {
 
 	if (selectedSystemId.value === sysId) {
 		selectedSystemId.value = null;
+		viewMode.value = "galaxy";
+		selectedBodyKey.value = null;
 	}
 	if (originId.value === sysId) originId.value = null;
 	if (destinationId.value === sysId) destinationId.value = null;
@@ -259,6 +285,43 @@ const handleRemoveConnection = ({ from, to }) => {
 	markDirty();
 };
 
+const isDevServer = import.meta.env.DEV;
+const saveStatus = ref("idle"); // "idle" | "saving" | "saved" | "error"
+let saveStatusTimer = null;
+
+const saveDataToProject = async () => {
+	if (saveStatus.value === "saving") return;
+	saveStatus.value = "saving";
+	if (saveStatusTimer !== null) clearTimeout(saveStatusTimer);
+
+	try {
+		const res = await fetch("/__save-data", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				systems: systemsData.value,
+				connections: connectionsData.value,
+				factions: factionsData.value,
+			}),
+		});
+		if (!res.ok) {
+			throw new Error(`HTTP ${res.status}`);
+		}
+		hasUnsavedChanges.value = false;
+		if (draftSaveTimer !== null) clearTimeout(draftSaveTimer);
+		localStorage.removeItem(DRAFT_STORAGE_KEY);
+		saveStatus.value = "saved";
+		saveStatusTimer = setTimeout(() => {
+			saveStatus.value = "idle";
+		}, 2000);
+	} catch {
+		saveStatus.value = "error";
+		saveStatusTimer = setTimeout(() => {
+			saveStatus.value = "idle";
+		}, 3000);
+	}
+};
+
 const downloadData = () => {
 	const data = {
 		systems: systemsData.value,
@@ -309,6 +372,16 @@ const applyTheme = () => {
 const handleKeyDown = (e) => {
 	if (e.altKey && e.shiftKey && e.code === "KeyE") {
 		toggleEditMode();
+		return;
+	}
+	if (e.code === "Escape" && viewMode.value === "system") {
+		const tag = e.target?.tagName;
+		if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+		if (selectedBodyKey.value) {
+			selectedBodyKey.value = null;
+		} else {
+			returnToGalaxy();
+		}
 	}
 };
 
@@ -333,6 +406,7 @@ onUnmounted(() => {
 	window.removeEventListener("keydown", handleKeyDown);
 	window.removeEventListener("beforeunload", handleBeforeUnload);
 	if (draftSaveTimer !== null) clearTimeout(draftSaveTimer);
+	if (saveStatusTimer !== null) clearTimeout(saveStatusTimer);
 });
 </script>
 
@@ -368,16 +442,33 @@ onUnmounted(() => {
 						</button>
 					</h1>
 				</div>
+
+				<!-- Back to Galaxy Map button when inside System View -->
+				<button
+					v-if="viewMode === 'system'"
+					type="button"
+					@click="returnToGalaxy"
+					class="ml-2 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold flex items-center gap-1.5 transition-colors"
+				>
+					<ArrowLeft class="w-3.5 h-3.5" />
+					GALAXY MAP
+				</button>
 			</div>
 
-			<!-- Live Sentry Banner (Decorative) -->
+			<!-- Live Sentry Banner / System Breadcrumb -->
 			<div
-				class="hidden md:flex items-center gap-2 text-[10px] font-mono tracking-widest text-slate-400 dark:text-slate-500"
+				class="hidden md:flex items-center gap-2 text-[10px] font-mono tracking-widest text-slate-400 dark:text-slate-500 uppercase"
 			>
 				<span
-					class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+					class="w-1.5 h-1.5 rounded-full animate-pulse"
+					:class="viewMode === 'system' ? 'bg-cyan-400' : 'bg-emerald-500'"
 				></span>
-				TRANSIT ARRAYS OPERATIONAL // GRID LOAD STABLE
+				<template v-if="viewMode === 'system' && selectedSystem">
+					SYSTEM ORRERY // {{ selectedSystem.name }}
+				</template>
+				<template v-else>
+					TRANSIT ARRAYS OPERATIONAL // GRID LOAD STABLE
+				</template>
 			</div>
 
 			<!-- Quick Actions (Theme Switch) -->
@@ -392,7 +483,36 @@ onUnmounted(() => {
 				</button>
 
 				<button
-					v-if="isEditMode"
+					v-if="isEditMode && isDevServer"
+					type="button"
+					@click="saveDataToProject"
+					:disabled="saveStatus === 'saving'"
+					:class="[
+						'px-3 py-2 rounded-lg text-white border transition-colors flex items-center gap-2 text-xs font-bold font-mono',
+						saveStatus === 'saved'
+							? 'bg-emerald-600 border-emerald-500'
+							: saveStatus === 'error'
+								? 'bg-red-600 border-red-500'
+								: hasUnsavedChanges
+									? 'bg-blue-500 hover:bg-blue-600 border-blue-600 animate-pulse'
+									: 'bg-blue-500/80 hover:bg-blue-600 border-blue-600',
+					]"
+					title="Write JSON directly to src/data/"
+				>
+					{{
+						saveStatus === "saving"
+							? "SAVING..."
+							: saveStatus === "saved"
+								? "SAVED TO SRC/DATA"
+								: saveStatus === "error"
+									? "SAVE FAILED"
+									: "SAVE DATA"
+					}}
+				</button>
+
+				<button
+					v-else-if="isEditMode"
+					type="button"
 					@click="downloadData"
 					class="px-3 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white border border-blue-600 transition-colors flex items-center gap-2 text-xs font-bold font-mono animate-pulse"
 					title="Download JSON Data"
@@ -426,8 +546,9 @@ onUnmounted(() => {
 
 		<!-- CONTENT WORKSPACE AREA -->
 		<main class="flex-1 w-full relative overflow-hidden">
-			<!-- Interactive SVG Starmap Backdrop -->
+			<!-- Interactive 3D Galaxy Starmap -->
 			<Starmap
+				v-if="viewMode === 'galaxy'"
 				:systems="systemsData"
 				:filtered-systems="filteredSystems"
 				:connections="activeConnections"
@@ -444,8 +565,21 @@ onUnmounted(() => {
 				@update-system="handleUpdateSystem"
 			/>
 
-			<!-- Left Console Control Panel -->
+			<!-- Interactive 3D Individual Star System Orrery -->
+			<SystemView
+				v-else-if="viewMode === 'system' && selectedSystem"
+				:system="selectedSystem"
+				:systems="systemsData"
+				:connections="connectionsData"
+				:selected-body-key="selectedBodyKey"
+				:theme="theme"
+				@select-body="handleSelectBody"
+				@back-to-galaxy="returnToGalaxy"
+			/>
+
+			<!-- Left Console Control Panel (Galaxy View only) -->
 			<ControlPanel
+				v-if="viewMode === 'galaxy'"
 				:systems="systemsData"
 				:connections="connectionsData"
 				:factions="factionsData"
@@ -477,6 +611,8 @@ onUnmounted(() => {
 				:origin-id="originId"
 				:destination-id="destinationId"
 				:is-edit-mode="isEditMode"
+				:view-mode="viewMode"
+				:selected-body-key="selectedBodyKey"
 				@close="handleSelectSystem(null)"
 				@select-system="handleSelectSystem"
 				@set-origin="setRouteOrigin"
@@ -485,6 +621,9 @@ onUnmounted(() => {
 				@delete-system="handleDeleteSystem"
 				@add-connection="handleAddConnection"
 				@remove-connection="handleRemoveConnection"
+				@open-system-view="openSystemView"
+				@back-to-galaxy="returnToGalaxy"
+				@select-body="handleSelectBody"
 			/>
 		</main>
 	</div>

@@ -21,6 +21,16 @@
 	},
 	{
 		"z": 0,
+		"id": "core",
+		"name": "The Core",
+		"color": "rgba(100, 100, 100, 0.15)",
+		"x": -15,
+		"y": -30,
+		"fontSize": 10,
+		"rotate": 0
+	},
+	{
+		"z": 0,
 		"id": "ombra",
 		"name": "The Ombra",
 		"color": "rgba(100, 100, 100, 0.15)",
@@ -34,7 +44,7 @@
 		"id": "edge",
 		"name": "The Edge",
 		"color": "rgba(100, 100, 100, 0.15)",
-		"x": 522,
+		"x": 601,
 		"y": 52,
 		"fontSize": 24,
 		"rotate": 0

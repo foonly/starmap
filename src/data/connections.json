@@ -315,11 +315,6 @@
 		"type": "class 2"
 	},
 	{
-		"from": "edge_outpost_9",
-		"to": "the_edge_bh",
-		"type": "class 3"
-	},
-	{
 		"from": "lerna",
 		"to": "sinistra_minor",
 		"type": "class 2"
@@ -397,7 +392,7 @@
 	{
 		"from": "edge_sentinel",
 		"to": "betria",
-		"type": "class 1"
+		"type": "class 2"
 	},
 	{
 		"from": "terebel_outpost",
@@ -613,5 +608,10 @@
 		"from": "ethife",
 		"to": "the_cradle",
 		"type": "class 2"
+	},
+	{
+		"from": "vanguard_beta",
+		"to": "vanguard_prime",
+		"type": "class 1"
 	}
 ]

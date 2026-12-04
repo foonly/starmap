@@ -95,6 +95,14 @@ const systemsById = computed(
 	() => new Map(props.systems.map((s) => [s.id, s])),
 );
 
+// Only list factions that have at least one system assigned (exclude label-only factions)
+const factionsWithSystems = computed(() => {
+	const assignedFactionIds = new Set(
+		props.systems.map((s) => s.faction).filter(Boolean),
+	);
+	return props.factions.filter((f) => assignedFactionIds.has(f.id));
+});
+
 // Find actual system records for origin/destination
 const originSystem = computed(() => systemsById.value.get(props.originId));
 const destinationSystem = computed(() =>
@@ -398,7 +406,7 @@ const fixAllLaneWarnings = () => {
 					<option value="">-- ALL SECTORS --</option>
 					<option value="independent">-- INDEPENDENT --</option>
 					<option
-						v-for="faction in factions"
+						v-for="faction in factionsWithSystems"
 						:key="faction.id"
 						:value="faction.id"
 					>

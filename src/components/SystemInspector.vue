@@ -7,6 +7,7 @@ import {
 	Shield,
 	Radio,
 	ArrowRight,
+	ArrowLeft,
 	Star,
 	Disc,
 	ChevronDown,
@@ -17,6 +18,7 @@ import {
 	calculateDistanceLY,
 	validateLaneClass,
 } from "../utils/pathfinding.js";
+import { generateSystemModel } from "../utils/systemGenerator.js";
 import SystemInspectorEditor from "./SystemInspectorEditor.vue";
 
 const props = defineProps({
@@ -52,6 +54,14 @@ const props = defineProps({
 		type: Boolean,
 		default: false,
 	},
+	viewMode: {
+		type: String,
+		default: "galaxy",
+	},
+	selectedBodyKey: {
+		type: String,
+		default: null,
+	},
 });
 
 const emit = defineEmits([
@@ -63,6 +73,9 @@ const emit = defineEmits([
 	"delete-system",
 	"add-connection",
 	"remove-connection",
+	"open-system-view",
+	"back-to-galaxy",
+	"select-body",
 ]);
 
 const systemsById = computed(() => {
@@ -102,6 +115,20 @@ const isDestination = computed(
 const expandedMoons = ref({});
 const expandedPOIs = ref({});
 
+const selectedProceduralBody = computed(() => {
+	if (
+		props.viewMode !== "system" ||
+		!props.system ||
+		!props.selectedBodyKey?.startsWith("proc:")
+	) {
+		return null;
+	}
+	const model = generateSystemModel(props.system);
+	return (
+		model?.planets.find((p) => p.bodyKey === props.selectedBodyKey) || null
+	);
+});
+
 watch(
 	() => props.system?.id,
 	() => {
@@ -109,6 +136,22 @@ watch(
 		expandedPOIs.value = {};
 	},
 );
+
+watch(
+	() => props.selectedBodyKey,
+	(key) => {
+		if (!key) return;
+		const moonMatch = /^moon:(\d+):(\d+)$/.exec(key);
+		if (moonMatch) {
+			expandedMoons.value[Number(moonMatch[1])] = true;
+		}
+	},
+);
+
+const focusBodyInSystem = (bodyKey) => {
+	if (props.viewMode !== "system") return;
+	emit("select-body", bodyKey);
+};
 
 const toggleMoons = (planetIdx) => {
 	expandedMoons.value[planetIdx] = !expandedMoons.value[planetIdx];
@@ -187,6 +230,7 @@ const togglePOIs = (planetIdx) => {
 					v-if="isEditMode"
 					:system="system"
 					:systems="systems"
+					:connections="connections"
 					:factions="factions"
 					:adjacent-lanes="adjacentLanes"
 					@update-system="emit('update-system', $event)"
@@ -242,6 +286,54 @@ const togglePOIs = (planetIdx) => {
 								INDEPENDENT / NEUTRAL
 							</div>
 						</div>
+					</div>
+
+					<!-- System View Mode Switch -->
+					<button
+						v-if="viewMode === 'galaxy'"
+						type="button"
+						@click="emit('open-system-view')"
+						class="w-full py-2.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-500/70 text-xs font-mono font-bold tracking-wider flex items-center justify-center gap-2 shadow-md shadow-indigo-500/20 transition-all"
+					>
+						<Orbit class="w-4 h-4" />
+						OPEN 3D SYSTEM VIEW
+					</button>
+					<button
+						v-else
+						type="button"
+						@click="emit('back-to-galaxy')"
+						class="w-full py-2 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold tracking-wider flex items-center justify-center gap-2 transition-all"
+					>
+						<ArrowLeft class="w-3.5 h-3.5" />
+						RETURN TO GALAXY MAP
+					</button>
+
+					<!-- Selected Procedural / Uncharted Body Telemetry Card -->
+					<div
+						v-if="selectedProceduralBody"
+						class="p-3 rounded-lg border border-cyan-500/50 bg-cyan-50/60 dark:bg-cyan-950/30 space-y-1.5"
+					>
+						<div class="flex items-center justify-between gap-2">
+							<span
+								class="text-xs font-bold text-slate-900 dark:text-cyan-200"
+							>
+								{{ selectedProceduralBody.name }}
+							</span>
+							<span
+								class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30"
+							>
+								UNCHARTED
+							</span>
+						</div>
+						<div
+							class="text-[10px] font-mono text-slate-500 dark:text-slate-400"
+						>
+							{{ selectedProceduralBody.type }} · ORBIT
+							{{ selectedProceduralBody.orbitRadius.toFixed(0) }} AU-EQ
+						</div>
+						<p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+							{{ selectedProceduralBody.description }}
+						</p>
 					</div>
 
 					<!-- Navigation Pathfinder Controls -->
@@ -325,7 +417,15 @@ const togglePOIs = (planetIdx) => {
 							<div
 								v-for="(planet, pIdx) in system.planets"
 								:key="`${planet.name}-${pIdx}`"
-								class="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border border-slate-200 dark:border-slate-800/50 hover:border-slate-300 dark:hover:border-slate-700/50 transition-colors"
+								@click="focusBodyInSystem(`planet:${pIdx}`)"
+								:class="[
+									'bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border transition-colors',
+									viewMode === 'system' ? 'cursor-pointer' : '',
+									viewMode === 'system' &&
+									selectedBodyKey === `planet:${pIdx}`
+										? 'border-cyan-500/80 ring-1 ring-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20'
+										: 'border-slate-200 dark:border-slate-800/50 hover:border-slate-300 dark:hover:border-slate-700/50',
+								]"
 							>
 								<div class="flex items-center justify-between mb-1">
 									<span
@@ -381,7 +481,7 @@ const togglePOIs = (planetIdx) => {
 									<button
 										type="button"
 										v-if="planet.moons && planet.moons.length > 0"
-										@click="toggleMoons(pIdx)"
+										@click.stop="toggleMoons(pIdx)"
 										:aria-expanded="Boolean(expandedMoons[pIdx])"
 										class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/40 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
 									>
@@ -401,7 +501,7 @@ const togglePOIs = (planetIdx) => {
 											planet.points_of_interest &&
 											planet.points_of_interest.length > 0
 										"
-										@click="togglePOIs(pIdx)"
+										@click.stop="togglePOIs(pIdx)"
 										:aria-expanded="Boolean(expandedPOIs[pIdx])"
 										class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/40 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
 									>
@@ -429,7 +529,17 @@ const togglePOIs = (planetIdx) => {
 									<div
 										v-for="(moon, mIdx) in planet.moons"
 										:key="`${moon.name}-${mIdx}`"
-										class="text-xs"
+										@click.stop="focusBodyInSystem(`moon:${pIdx}:${mIdx}`)"
+										:class="[
+											'text-xs rounded px-1.5 py-1 transition-colors',
+											viewMode === 'system'
+												? 'cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+												: '',
+											viewMode === 'system' &&
+											selectedBodyKey === `moon:${pIdx}:${mIdx}`
+												? 'bg-cyan-500/15 ring-1 ring-cyan-500/50'
+												: '',
+										]"
 									>
 										<div class="flex items-center justify-between">
 											<span
@@ -496,7 +606,14 @@ const togglePOIs = (planetIdx) => {
 							<div
 								v-for="(base, bIdx) in system.bases"
 								:key="`${base.name}-${bIdx}`"
-								class="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border border-slate-200 dark:border-slate-800/50 flex items-center justify-between"
+								@click="focusBodyInSystem(`base:${bIdx}`)"
+								:class="[
+									'bg-slate-50 dark:bg-slate-950/40 p-3 rounded-lg border flex items-center justify-between transition-colors',
+									viewMode === 'system' ? 'cursor-pointer' : '',
+									viewMode === 'system' && selectedBodyKey === `base:${bIdx}`
+										? 'border-cyan-500/80 ring-1 ring-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20'
+										: 'border-slate-200 dark:border-slate-800/50 hover:border-slate-300 dark:hover:border-slate-700/50',
+								]"
 							>
 								<div>
 									<div
@@ -534,7 +651,13 @@ const togglePOIs = (planetIdx) => {
 								v-for="lane in adjacentLanes"
 								:key="lane.system.id + '-' + lane.type"
 								@click="emit('select-system', lane.system.id)"
-								class="w-full text-left bg-slate-50 dark:bg-slate-950/40 hover:bg-slate-100 dark:hover:bg-slate-800/80 p-3 rounded-lg border border-slate-200 dark:border-slate-800/40 hover:border-slate-300 dark:hover:border-slate-700/80 transition-all flex items-center justify-between group"
+								:class="[
+									'w-full text-left bg-slate-50 dark:bg-slate-950/40 hover:bg-slate-100 dark:hover:bg-slate-800/80 p-3 rounded-lg border transition-all flex items-center justify-between group',
+									viewMode === 'system' &&
+									selectedBodyKey === `jump:${lane.system.id}`
+										? 'border-cyan-500/80 ring-1 ring-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20'
+										: 'border-slate-200 dark:border-slate-800/40 hover:border-slate-300 dark:hover:border-slate-700/80',
+								]"
 							>
 								<div class="flex items-center gap-2.5">
 									<span

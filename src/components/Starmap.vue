@@ -14,6 +14,7 @@ import {
 	dataToWorld,
 	worldToData,
 	createGlowTexture,
+	createStarTexture,
 	createGalacticGrid,
 	createIndicatorRing,
 	disposeObject3D,
@@ -101,6 +102,7 @@ let animationFrameId = null;
 
 // Shared resources (disposed once on unmount)
 let glowTexture = null;
+let starTexture = null;
 let starGeo = null;
 let blackHoleGeo = null;
 let hitGeo = null;
@@ -301,10 +303,25 @@ const createSystemEntry = (star) => {
 	// Central celestial body
 	const coreMat = new THREE.MeshBasicMaterial({
 		color: isBH ? 0x020617 : new THREE.Color(star.color || "#ffffff"),
+		map: isBH ? null : starTexture,
 		transparent: true,
 		opacity: 1,
 	});
 	const coreMesh = new THREE.Mesh(isBH ? blackHoleGeo : starGeo, coreMat);
+	let spinSpeed = 0;
+	if (!isBH) {
+		let hash = 0;
+		for (let i = 0; i < star.id.length; i++) {
+			hash = (Math.imul(hash, 31) + star.id.charCodeAt(i)) | 0;
+		}
+		const seed = (hash >>> 0) / 4294967295;
+		coreMesh.rotation.set(
+			(seed * 2 - 1) * 0.6,
+			seed * Math.PI * 2,
+			(((seed * 13.7) % 1) * 2 - 1) * 0.4,
+		);
+		spinSpeed = 0.14 + ((seed * 7.3) % 1) * 0.18;
+	}
 	group.add(coreMesh);
 
 	// Additive radial glow sprite
@@ -377,6 +394,7 @@ const createSystemEntry = (star) => {
 		id: star.id,
 		type: star.type,
 		color: star.color,
+		spinSpeed,
 		group,
 		hitMesh,
 		coreMesh,
@@ -885,9 +903,12 @@ const animate = (now) => {
 		orb.sprite.position.lerpVectors(orb.start, orb.end, orb.phase);
 	}
 
-	// Distance-based opacity fading for crisp CSS2D labels
+	// Gently rotate star photospheres & update distance-based label fading
 	const filtered = filteredSystemIds.value;
 	for (const [id, entry] of systemEntries.entries()) {
+		if (entry.spinSpeed) {
+			entry.coreMesh.rotation.y += dt * entry.spinSpeed;
+		}
 		const isHighlighted =
 			id === props.selectedSystemId ||
 			id === props.hoveredSystemId ||
@@ -961,7 +982,8 @@ onMounted(() => {
 
 	// Create shared geometries & textures
 	glowTexture = createGlowTexture();
-	starGeo = new THREE.SphereGeometry(2.8, 16, 16);
+	starTexture = createStarTexture();
+	starGeo = new THREE.SphereGeometry(2.8, 24, 24);
 	blackHoleGeo = new THREE.SphereGeometry(6.5, 20, 20);
 	hitGeo = new THREE.SphereGeometry(12, 10, 10);
 	anchorGeo = new THREE.RingGeometry(1.6, 2.5, 20);
@@ -970,6 +992,7 @@ onMounted(() => {
 	pulseGeo = new THREE.SphereGeometry(3, 8, 8);
 	[
 		glowTexture,
+		starTexture,
 		starGeo,
 		blackHoleGeo,
 		hitGeo,

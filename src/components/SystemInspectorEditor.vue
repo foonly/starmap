@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
-import { X, AlertTriangle } from "lucide-vue-next";
+import { X, AlertTriangle, Sparkles } from "lucide-vue-next";
+import { bakeSystemModel } from "../utils/systemGenerator.js";
 
 const props = defineProps({
 	system: {
@@ -10,6 +11,10 @@ const props = defineProps({
 	systems: {
 		type: Array,
 		required: true,
+	},
+	connections: {
+		type: Array,
+		default: () => [],
 	},
 	factions: {
 		type: Array,
@@ -117,6 +122,148 @@ const removeItem = (index, listName) => {
 		[listName]: newList,
 	});
 };
+
+// Optional numeric override helper on nested planet/base items (empty clears override)
+const handleOptionalNestedNumber = (index, field, raw, listName) => {
+	const newList = [...props.system[listName]];
+	const item = { ...newList[index] };
+	if (raw === "" || raw === null || raw === undefined) {
+		delete item[field];
+	} else {
+		const num = parseFloat(raw);
+		if (Number.isNaN(num)) return;
+		item[field] = num;
+	}
+	newList[index] = item;
+	emit("update-system", {
+		...props.system,
+		[listName]: newList,
+	});
+};
+
+const formatTiltDeg = (rad) => {
+	if (typeof rad !== "number" || Number.isNaN(rad)) return "";
+	return Math.round((rad * 180) / Math.PI);
+};
+
+const handlePlanetTiltDegrees = (index, raw) => {
+	const newList = [...props.system.planets];
+	const item = { ...newList[index] };
+	if (raw === "" || raw === null || raw === undefined) {
+		delete item.tilt;
+	} else {
+		const deg = parseFloat(raw);
+		if (Number.isNaN(deg)) return;
+		item.tilt = Math.round(((deg * Math.PI) / 180) * 100) / 100;
+	}
+	newList[index] = item;
+	emit("update-system", {
+		...props.system,
+		planets: newList,
+	});
+};
+
+const handleOptionalNestedField = (index, field, value, listName) => {
+	const newList = [...props.system[listName]];
+	const item = { ...newList[index] };
+	if (value === "" || value === null || value === undefined) {
+		delete item[field];
+	} else {
+		item[field] = value;
+	}
+	newList[index] = item;
+	emit("update-system", {
+		...props.system,
+		[listName]: newList,
+	});
+};
+
+// System Orrery & Asteroid Belt helpers
+const updateSystemModel = (patch) => {
+	emit("update-system", {
+		...props.system,
+		systemModel: {
+			...(props.system.systemModel || {}),
+			...patch,
+		},
+	});
+};
+
+const handleStarRadiusChange = (raw) => {
+	const next = { ...(props.system.systemModel || {}) };
+	if (raw === "") {
+		delete next.starRadius;
+	} else {
+		const num = parseFloat(raw);
+		if (Number.isNaN(num)) return;
+		next.starRadius = num;
+	}
+	emit("update-system", { ...props.system, systemModel: next });
+};
+
+const addAsteroidBelt = () => {
+	const existing = Array.isArray(props.system.systemModel?.belts)
+		? props.system.systemModel.belts
+		: [];
+	const lastRadius =
+		existing.length > 0 ? existing[existing.length - 1].radius : 75;
+	const nextBelts = [
+		...existing,
+		{
+			name: `Asteroid Belt ${existing.length + 1}`,
+			radius: Math.round(lastRadius + 28),
+			width: 12,
+			count: 420,
+			color: "#94a3b8",
+		},
+	];
+	updateSystemModel({ belts: nextBelts });
+};
+
+const updateAsteroidBelt = (bIdx, field, raw, isNumber = false) => {
+	const existing = Array.isArray(props.system.systemModel?.belts)
+		? [...props.system.systemModel.belts]
+		: [];
+	if (!existing[bIdx]) return;
+	const belt = { ...existing[bIdx] };
+	if (isNumber) {
+		const num = parseFloat(raw);
+		if (Number.isNaN(num)) return;
+		belt[field] = num;
+	} else {
+		belt[field] = raw;
+	}
+	existing[bIdx] = belt;
+	updateSystemModel({ belts: existing });
+};
+
+const removeAsteroidBelt = (bIdx) => {
+	const existing = Array.isArray(props.system.systemModel?.belts)
+		? [...props.system.systemModel.belts]
+		: [];
+	existing.splice(bIdx, 1);
+	updateSystemModel({ belts: existing });
+};
+
+const handleBakeProcedural = () => {
+	const baked = bakeSystemModel(props.system, {
+		systems: props.systems,
+		connections: props.connections,
+	});
+	emit("update-system", baked);
+};
+
+// All valid orbit host names (planets & moons) for the base `orbits` selector
+const orbitHostOptions = computed(() => {
+	const opts = [];
+	for (const p of props.system.planets || []) {
+		if (p.name) opts.push({ label: `Planet: ${p.name}`, value: p.name });
+		for (const m of p.moons || []) {
+			if (m.name) opts.push({ label: `Moon: ${m.name} (${p.name})`, value: m.name });
+		}
+	}
+	return opts;
+});
 
 const availableSystemsToConnect = computed(() => {
 	const connectedIds = new Set(props.adjacentLanes.map((l) => l.system.id));
@@ -267,6 +414,160 @@ const availableSystemsToConnect = computed(() => {
 					</button>
 				</div>
 			</div>
+		</div>
+
+		<!-- SYSTEM ORRERY & ASTEROID BELTS -->
+		<div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+			<div class="flex items-center justify-between">
+				<h3
+					class="text-[10px] tracking-widest font-mono text-cyan-600 dark:text-cyan-400 uppercase font-black"
+				>
+					SYSTEM ORRERY &amp; BELTS
+				</h3>
+				<button
+					type="button"
+					@click="addAsteroidBelt"
+					class="text-[10px] font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 px-2 py-1 rounded border border-cyan-500/30 hover:bg-cyan-500/25 transition-colors"
+				>
+					+ ADD BELT
+				</button>
+			</div>
+
+			<button
+				type="button"
+				@click="handleBakeProcedural"
+				class="w-full py-2 px-3 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 border border-indigo-500/35 text-[10px] font-mono font-bold tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+				title="Copy procedurally generated uncharted bodies, orbits, and asteroid belts into editable system data"
+			>
+				<Sparkles class="w-3.5 h-3.5" />
+				SAVE PROCEDURAL DATA TO SYSTEM
+			</button>
+
+			<div class="grid grid-cols-2 gap-2 items-center">
+				<div>
+					<label
+						class="text-[9px] font-mono text-slate-500 uppercase block mb-0.5"
+						>Star Radius</label
+					>
+					<input
+						type="number"
+						step="0.5"
+						min="3"
+						:value="system.systemModel?.starRadius ?? ''"
+						@input="handleStarRadiusChange($event.target.value)"
+						placeholder="Auto (10.5)"
+						class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-[10px] focus:border-cyan-500 outline-none"
+					/>
+				</div>
+				<label
+					class="flex items-center gap-2 pt-3 text-[10px] font-mono text-slate-600 dark:text-slate-300 cursor-pointer select-none"
+				>
+					<input
+						type="checkbox"
+						:checked="Boolean(system.systemModel?.suppressProceduralBodies)"
+						@change="
+							updateSystemModel({
+								suppressProceduralBodies: $event.target.checked,
+							})
+						"
+						class="rounded border-slate-400 dark:border-slate-600 accent-cyan-500"
+					/>
+					Disable Auto-Fill
+				</label>
+			</div>
+
+			<div
+				v-if="
+					Array.isArray(system.systemModel?.belts) &&
+					system.systemModel.belts.length > 0
+				"
+				class="space-y-2"
+			>
+				<div
+					v-for="(belt, bIdx) in system.systemModel.belts"
+					:key="bIdx"
+					class="p-2.5 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 relative"
+				>
+					<button
+						type="button"
+						:aria-label="`Remove belt ${belt.name || bIdx + 1}`"
+						@click="removeAsteroidBelt(bIdx)"
+						class="absolute top-2 right-2 text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors"
+					>
+						<X class="w-3.5 h-3.5" />
+					</button>
+					<div class="flex gap-2 pr-5">
+						<input
+							type="text"
+							:value="belt.name"
+							@input="updateAsteroidBelt(bIdx, 'name', $event.target.value)"
+							placeholder="Belt Name"
+							class="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+						/>
+						<input
+							type="color"
+							:value="belt.color || '#94a3b8'"
+							@input="updateAsteroidBelt(bIdx, 'color', $event.target.value)"
+							title="Belt Color"
+							class="w-7 h-6 p-0.5 rounded bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-pointer"
+						/>
+					</div>
+					<div class="grid grid-cols-3 gap-1.5">
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Orbit</label
+							>
+							<input
+								type="number"
+								step="1"
+								min="15"
+								:value="belt.radius"
+								@input="
+									updateAsteroidBelt(bIdx, 'radius', $event.target.value, true)
+								"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Width</label
+							>
+							<input
+								type="number"
+								step="1"
+								min="2"
+								:value="belt.width ?? 12"
+								@input="
+									updateAsteroidBelt(bIdx, 'width', $event.target.value, true)
+								"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Density</label
+							>
+							<input
+								type="number"
+								step="50"
+								min="50"
+								max="2000"
+								:value="belt.count ?? 420"
+								@input="
+									updateAsteroidBelt(bIdx, 'count', $event.target.value, true)
+								"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+			<p
+				v-else-if="Array.isArray(system.systemModel?.belts)"
+				class="text-[10px] font-mono text-slate-500 italic"
+			>
+				No asteroid belts defined (0 belts). Click + ADD BELT to place one.
+			</p>
 		</div>
 
 		<div class="space-y-4">
@@ -494,6 +795,110 @@ const availableSystemsToConnect = computed(() => {
 						/>
 					</div>
 
+					<!-- Planet Orrery Overrides -->
+					<div class="grid grid-cols-4 gap-1.5 pt-1 items-center">
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Orbit</label
+							>
+							<input
+								type="number"
+								step="1"
+								min="15"
+								:value="planet.orbitRadius ?? ''"
+								@input="
+									handleOptionalNestedNumber(
+										idx,
+										'orbitRadius',
+										$event.target.value,
+										'planets',
+									)
+								"
+								placeholder="Auto"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Size</label
+							>
+							<input
+								type="number"
+								step="0.2"
+								min="0.6"
+								max="12"
+								:value="planet.radius ?? ''"
+								@input="
+									handleOptionalNestedNumber(
+										idx,
+										'radius',
+										$event.target.value,
+										'planets',
+									)
+								"
+								placeholder="Auto"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Tilt (°)</label
+							>
+							<input
+								type="number"
+								step="1"
+								min="-180"
+								max="180"
+								:value="formatTiltDeg(planet.tilt)"
+								@input="handlePlanetTiltDegrees(idx, $event.target.value)"
+								placeholder="Auto"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+						<label
+							class="flex items-center gap-1 pt-3 text-[10px] font-mono text-slate-600 dark:text-slate-300 cursor-pointer select-none"
+						>
+							<input
+								type="checkbox"
+								:checked="Boolean(planet.hasRings)"
+								@change="
+									handleNestedInputChange(
+										idx,
+										'hasRings',
+										$event.target.checked,
+										'planets',
+									)
+								"
+								class="rounded border-slate-400 dark:border-slate-600 accent-cyan-500"
+							/>
+							Rings
+						</label>
+					</div>
+
+					<!-- Optional Elliptical Periapsis (<= Orbit Radius) -->
+					<div>
+						<label class="text-[8px] font-mono text-slate-500 uppercase block"
+							>Periapsis (Optional, &le; Orbit)</label
+						>
+						<input
+							type="number"
+							step="1"
+							min="15"
+							:max="planet.orbitRadius || undefined"
+							:value="planet.periapsis ?? ''"
+							@input="
+								handleOptionalNestedNumber(
+									idx,
+									'periapsis',
+									$event.target.value,
+									'planets',
+								)
+							"
+							placeholder="Circular (same as Orbit)"
+							class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+						/>
+					</div>
+
 					<!-- Moons Edit Section -->
 					<div
 						class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 space-y-2"
@@ -715,6 +1120,78 @@ const availableSystemsToConnect = computed(() => {
 						placeholder="Base Type"
 						class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-xs focus:border-blue-500 outline-none"
 					/>
+					<div class="grid grid-cols-3 gap-1.5">
+						<div class="col-span-2">
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Orbits</label
+							>
+							<select
+								:value="base.orbits || ''"
+								@change="
+									handleOptionalNestedField(
+										idx,
+										'orbits',
+										$event.target.value,
+										'bases',
+									)
+								"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							>
+								<option value="">Auto (Smart Match)</option>
+								<option value="star">Star (Inner Jump Zone)</option>
+								<option
+									v-for="opt in orbitHostOptions"
+									:key="opt.value"
+									:value="opt.value"
+								>
+									{{ opt.label }}
+								</option>
+							</select>
+						</div>
+						<div>
+							<label class="text-[8px] font-mono text-slate-500 uppercase block"
+								>Orbit R</label
+							>
+							<input
+								type="number"
+								step="1"
+								min="2"
+								:value="base.orbitRadius ?? ''"
+								@input="
+									handleOptionalNestedNumber(
+										idx,
+										'orbitRadius',
+										$event.target.value,
+										'bases',
+									)
+								"
+								placeholder="Auto"
+								class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+							/>
+						</div>
+					</div>
+					<div>
+						<label class="text-[8px] font-mono text-slate-500 uppercase block"
+							>Periapsis (Optional, &le; Orbit R)</label
+						>
+						<input
+							type="number"
+							step="1"
+							min="2"
+							:max="base.orbitRadius || undefined"
+							:value="base.periapsis ?? ''"
+							@input="
+								handleOptionalNestedNumber(
+									idx,
+									'periapsis',
+									$event.target.value,
+									'bases',
+								)
+							"
+							placeholder="Circular (same as Orbit R)"
+							class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1 text-[10px] focus:border-cyan-500 outline-none"
+						/>
+					</div>
 				</div>
 			</div>
 		</div>
