@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0 (2026-12-04)
+
+#### Features
+
+- add procedural star textures, 3D system view orrery, and dev data save (81a3911)
+
 ## 1.14.0 (2026-12-02)
 
 #### Features
