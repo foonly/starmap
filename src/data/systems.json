@@ -2655,18 +2655,21 @@
 				"type": "Terrestrial (Arid)",
 				"gravity": "0.8g",
 				"population": "80 Million",
-				"description": "A quiet world home to the Alliance's primary archival vaults."
-			},
-			{
-				"name": "Memory",
-				"type": "Ice Moon",
-				"description": "A crystalline moon that reflects the star's light brilliantly."
+				"description": "A quiet world home to the Alliance's primary archival vaults.",
+				"moons": [
+					{
+						"name": "Memory",
+						"type": "Ice Moon",
+						"description": "A crystalline moon that reflects the star's light brilliantly."
+					}
+				]
 			}
 		],
 		"bases": [
 			{
 				"name": "The Archive",
-				"type": "Data Vault"
+				"type": "Data Vault",
+				"orbits": "Memory"
 			}
 		],
 		"description": "The cultural and historical heart of the Alliance's northern reach."
