@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { Sun, Moon, Database, ArrowLeft } from "lucide-vue-next";
 
 import Starmap from "./components/Starmap.vue";
@@ -7,6 +7,12 @@ import SystemView from "./components/SystemView.vue";
 import ControlPanel from "./components/ControlPanel.vue";
 import SystemInspector from "./components/SystemInspector.vue";
 import { findShortestPath, filterSystems } from "./utils/pathfinding.js";
+import {
+	parseRouteHash,
+	formatRouteHash,
+	resolveRoute,
+	hashesMatch,
+} from "./utils/router.js";
 
 import systemsDataRaw from "./data/systems.json";
 import connectionsDataRaw from "./data/connections.json";
@@ -96,12 +102,17 @@ const discardDraft = () => {
 	destinationId.value = null;
 };
 
+const initialRoute = resolveRoute(parseRouteHash(window.location.hash), {
+	systems: initialData.systems,
+	connections: initialData.connections,
+});
+
 const searchQuery = ref("");
 const selectedFactionId = ref("");
-const selectedSystemId = ref(null);
+const selectedSystemId = ref(initialRoute.selectedSystemId);
 const hoveredSystemId = ref(null);
-const viewMode = ref("galaxy"); // "galaxy" | "system"
-const selectedBodyKey = ref(null);
+const viewMode = ref(initialRoute.viewMode); // "galaxy" | "system"
+const selectedBodyKey = ref(initialRoute.selectedBodyKey);
 const originId = ref(null);
 const destinationId = ref(null);
 const theme = ref("dark");
@@ -391,20 +402,64 @@ const handleBeforeUnload = (e) => {
 	e.returnValue = "";
 };
 
+const syncStateFromHash = () => {
+	const resolved = resolveRoute(parseRouteHash(window.location.hash), {
+		systemsById: systemsById.value,
+		systems: systemsData.value,
+		connections: connectionsData.value,
+	});
+	const canonicalHash = formatRouteHash(resolved);
+	if (
+		window.location.hash &&
+		!hashesMatch(window.location.hash, canonicalHash)
+	) {
+		window.history.replaceState(null, "", canonicalHash);
+	}
+	selectedSystemId.value = resolved.selectedSystemId;
+	viewMode.value = resolved.viewMode;
+	selectedBodyKey.value = resolved.selectedBodyKey;
+};
+
+watch([viewMode, selectedSystemId, selectedBodyKey], ([mode, sysId, bodyKey]) => {
+	const targetHash = formatRouteHash({
+		viewMode: mode,
+		selectedSystemId: sysId,
+		selectedBodyKey: bodyKey,
+	});
+	if (!hashesMatch(window.location.hash, targetHash)) {
+		window.location.hash = targetHash;
+	}
+});
+
 // Run on init
 onMounted(() => {
 	const savedTheme = localStorage.getItem("theme");
 	theme.value = savedTheme ? savedTheme : "dark";
 	applyTheme();
 
+	// Normalize non-canonical or invalid initial hash without adding a history entry
+	const initialCanonicalHash = formatRouteHash({
+		viewMode: viewMode.value,
+		selectedSystemId: selectedSystemId.value,
+		selectedBodyKey: selectedBodyKey.value,
+	});
+	if (
+		window.location.hash &&
+		!hashesMatch(window.location.hash, initialCanonicalHash)
+	) {
+		window.history.replaceState(null, "", initialCanonicalHash);
+	}
+
 	// Hidden shortcut to toggle edit mode: Alt + Shift + E
 	window.addEventListener("keydown", handleKeyDown);
 	window.addEventListener("beforeunload", handleBeforeUnload);
+	window.addEventListener("hashchange", syncStateFromHash);
 });
 
 onUnmounted(() => {
 	window.removeEventListener("keydown", handleKeyDown);
 	window.removeEventListener("beforeunload", handleBeforeUnload);
+	window.removeEventListener("hashchange", syncStateFromHash);
 	if (draftSaveTimer !== null) clearTimeout(draftSaveTimer);
 	if (saveStatusTimer !== null) clearTimeout(saveStatusTimer);
 });

@@ -1035,6 +1035,13 @@ onMounted(() => {
 	syncRoute();
 	syncIndicators();
 
+	if (props.selectedSystemId) {
+		const entry = systemEntries.get(props.selectedSystemId);
+		if (entry) {
+			flyToPoint(entry.worldPos);
+		}
+	}
+
 	// Pointer & keyboard listeners
 	renderer.domElement.addEventListener("pointerdown", onPointerDown);
 	window.addEventListener("pointermove", onPointerMove);

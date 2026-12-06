@@ -155,6 +155,7 @@ watch(
 			expandedMoons.value[Number(moonMatch[1])] = true;
 		}
 	},
+	{ immediate: true },
 );
 
 const focusBodyInSystem = (bodyKey) => {
