@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.17.0 (2026-12-06)
+
+#### Features
+
+- router: add hash-based browser navigation for views (883f8ea)
+- data: update Vega system layout (ad6e451)
+- data: add Colossus gas giant and second asteroid belt (2514ca5)
+
 ## 1.16.0 (2026-12-04)
 
 #### Features
