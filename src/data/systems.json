@@ -563,31 +563,70 @@
 				"type": "Oceanic (Tropical)",
 				"gravity": "0.9",
 				"population": "600 million",
-				"description": "Estinte is a largely Oceanic planet. It's climate is hot, but kept livable by the cooling effect of the ocean."
+				"description": "Estinte is a largely Oceanic planet. It's climate is hot, but kept livable by the cooling effect of the ocean.",
+				"orbitRadius": 69,
+				"radius": 2.4,
+				"hasRings": false,
+				"ringColor": "#bae6fd"
 			},
 			{
 				"name": "Santa Madre",
 				"type": "Terrestrial (Thundra)",
 				"gravity": "1.2",
 				"population": "125 million",
-				"description": "Santa madre is a smaller and denser planet, further away and cooler than Estinte."
+				"description": "Santa madre is a smaller and denser planet, further away and cooler than Estinte.",
+				"orbitRadius": 81,
+				"radius": 1.8
+			},
+			{
+				"name": "Vega I",
+				"type": "Rock",
+				"description": "Uninhabited small planet. Has some mining stations on it.",
+				"orbitRadius": 43,
+				"radius": 1
+			},
+			{
+				"name": "Vega IV",
+				"type": "Uncharted Rocky Body",
+				"description": "Uncharted minor celestial body detected by long-range stellar telemetry.",
+				"orbitRadius": 112.6,
+				"radius": 1.6
 			}
 		],
 		"bases": [
 			{
 				"name": "Vega Solar Refraction Array",
-				"type": "Stellar Harvester"
+				"type": "Stellar Harvester",
+				"orbits": "star",
+				"orbitRadius": 19.8
 			},
 			{
 				"name": "Federation Naval HQ",
-				"type": "Shipyard"
+				"type": "Shipyard",
+				"orbits": "Santa Madre",
+				"orbitRadius": 4
 			},
 			{
 				"name": "Ethife Mobile Refinery 'Hephaestus'",
-				"type": "Heavy Processing Ship"
+				"type": "Heavy Processing Ship",
+				"orbits": "star",
+				"orbitRadius": 134
 			}
 		],
-		"description": "The Vega system is one of the rare systems with two earthlike planets. It's one of the founding systems of the federation."
+		"description": "The Vega system is one of the rare systems with two earthlike planets. It's one of the founding systems of the federation.",
+		"systemModel": {
+			"starRadius": 10.5,
+			"suppressProceduralBodies": true,
+			"belts": [
+				{
+					"name": "Outer Asteroid Belt",
+					"radius": 136.2,
+					"width": 12,
+					"count": 460,
+					"color": "#94a3b8"
+				}
+			]
+		}
 	},
 	{
 		"z": 53,
