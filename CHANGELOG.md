@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.18.0 (2026-12-13)
+
+#### Features
+
+- data: sync system lore, faction bases, and Ombra/Edge names with Horizon docs (c12226d)
+
+#### Bug Fixes
+
+- data: update Vanguard system positions and remove connections (ac5c601)
+
 ## 1.17.0 (2026-12-06)
 
 #### Features
