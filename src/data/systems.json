@@ -1224,8 +1224,8 @@
 		"name": "Vanguard Prime",
 		"type": "star",
 		"color": "#0000ff",
-		"x": -441,
-		"y": 123,
+		"x": -454,
+		"y": 89,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1243,8 +1243,8 @@
 		"name": "Vanguard Alpha",
 		"type": "star",
 		"color": "#c061cb",
-		"x": -393,
-		"y": 130,
+		"x": -440,
+		"y": 102,
 		"faction": "alliance",
 		"planets": [
 			{
@@ -1267,8 +1267,8 @@
 		"name": "Vanguard Beta",
 		"type": "star",
 		"color": "#dc3545",
-		"x": -389,
-		"y": 145,
+		"x": -424,
+		"y": 110,
 		"faction": "alliance",
 		"planets": [
 			{

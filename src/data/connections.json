@@ -205,11 +205,6 @@
 		"type": "class 1"
 	},
 	{
-		"from": "vanguard_beta",
-		"to": "valhalla_south",
-		"type": "class 2"
-	},
-	{
 		"from": "sinistra",
 		"to": "sinistra_minor",
 		"type": "class 3"
@@ -398,11 +393,6 @@
 		"from": "terebel_outpost",
 		"to": "sinistra",
 		"type": "class 3"
-	},
-	{
-		"from": "aegis",
-		"to": "vanguard_beta",
-		"type": "class 2"
 	},
 	{
 		"from": "bosona",
