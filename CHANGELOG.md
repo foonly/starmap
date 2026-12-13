@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.19.0 (2026-12-13)
+
+#### Features
+
+- stars: add spectral star classification, size scaling, and empty-system layouts (e2a0dd0)
+
 ## 1.18.0 (2026-12-13)
 
 #### Features
