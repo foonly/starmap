@@ -91,11 +91,6 @@
 	},
 	{
 		"from": "nashira",
-		"to": "terebel",
-		"type": "class 1"
-	},
-	{
-		"from": "nashira",
 		"to": "zaniah",
 		"type": "class 1"
 	},
@@ -602,6 +597,11 @@
 	{
 		"from": "vanguard_beta",
 		"to": "vanguard_prime",
+		"type": "class 1"
+	},
+	{
+		"from": "terebel",
+		"to": "zaniah",
 		"type": "class 1"
 	}
 ]

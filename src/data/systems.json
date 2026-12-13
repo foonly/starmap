@@ -52,10 +52,10 @@
 			},
 			{
 				"name": "Earth",
-				"type": "Terrestrial (Garden)",
-				"description": "Capital of the Alliance of Free Worlds.",
+				"type": "Terrestrial (Recovering)",
+				"description": "Humanity's birthplace. Heavily polluted and resource-depleted before the Collapse, Earth spent centuries of isolation remediating its biosphere and rebuilding its domestic industry. Today it shares power within Sol as an equal partner alongside Mars and the Jovian colonies.",
 				"gravity": "1.0g",
-				"population": "1.2 Billion",
+				"population": "480 Million",
 				"orbitRadius": 55,
 				"radius": 2.5,
 				"hasRings": false,
@@ -63,26 +63,26 @@
 					{
 						"name": "Luna",
 						"type": "Terrestrial Moon",
-						"description": "Earth's only natural satellite, heavily urbanized with dome cities and research facilities."
+						"description": "Earth's natural satellite, home to dome cities, historical archives, and Sol's primary orbital trade exchange."
 					}
 				],
 				"points_of_interest": [
 					{
 						"name": "Geneva",
-						"description": "Seat of the Alliance Senate and supreme administration."
+						"description": "Historic civic seat of the Terran Restoration Authority and Sol's diplomatic liaison to the Alliance."
 					},
 					{
 						"name": "Neo Tokyo",
-						"description": "Massive technological and financial megalopolis."
+						"description": "Rebuilt coastal metropolis leading Earth's environmental remediation and clean-industry revival."
 					}
 				]
 			},
 			{
 				"name": "Mars",
 				"type": "Terraformed Desert",
-				"description": "Heavy planetary defense grids and shipyards.",
+				"description": "An industrial and military pillar of Sol, standing on equal footing with Earth and the Jovian colonies. Home to deep-mantle foundries, planetary defense grids, and Sol's premier shipyards.",
 				"gravity": "0.38g",
-				"population": "28 Million",
+				"population": "390 Million",
 				"orbitRadius": 69,
 				"radius": 1.9,
 				"hasRings": false,
@@ -90,26 +90,27 @@
 					{
 						"name": "Phobos",
 						"type": "Iron-Nickel Asteroid",
-						"description": "Hosting Phobos Command and extensive defense batteries."
+						"description": "Hosting Phobos Command, the headquarters of the Sol System Defense Fleet and its orbital defense batteries."
 					},
 					{
 						"name": "Deimos",
 						"type": "Silicate Asteroid",
-						"description": "Automated sensor array station and communication array."
+						"description": "Automated sensor station and system-wide communication array."
 					}
 				],
 				"points_of_interest": [
 					{
 						"name": "Olympus Mons Shipyards",
-						"description": "The largest planetary orbital shipyards in the system, constructing capital ships."
+						"description": "The largest orbital shipyards in Sol, constructing local defense vessels, deep-range survey ships, and Alliance-pact warships."
 					}
 				]
 			},
 			{
 				"name": "Jupiter",
 				"type": "Gas Giant",
-				"description": "Colossal gas giant anchoring the outer Alliance logistics network with helium-3 skimming fleets.",
+				"description": "Colossal gas giant whose populous moon habitats and helium-3 skimming fleets make the Jovian bloc a co-equal power within Sol alongside Earth and Mars.",
 				"gravity": "2.53g",
+				"population": "360 Million (Moons & Orbital)",
 				"orbitRadius": 114,
 				"radius": 6.4,
 				"hasRings": false,
@@ -122,30 +123,30 @@
 					{
 						"name": "Europa",
 						"type": "Ice Moon",
-						"description": "Sub-surface oceanic biosphere protected by Alliance xenobiology domes and hydro-fuel plants."
+						"description": "Sub-surface oceanic biosphere protected by Jovian xenobiology domes and hydro-fuel plants."
 					},
 					{
 						"name": "Ganymede",
 						"type": "Frozen Terrestrial Moon",
-						"description": "Largest moon in Sol, serving as the Jovian administrative hub and heavy civilian drydock."
+						"description": "Largest moon in Sol, serving as the Jovian administrative hub, domed population center, and heavy civilian drydock."
 					},
 					{
 						"name": "Callisto",
 						"type": "Cratered Ice Moon",
-						"description": "Low-radiation outer moon hosting deep-space listening posts and reserve naval fuel depots."
+						"description": "Low-radiation outer moon hosting deep-space listening posts and Sol reserve naval fuel depots."
 					}
 				],
 				"points_of_interest": [
 					{
 						"name": "Jovian Skimmer Array",
-						"description": "High-altitude deuterium and helium-3 harvesting platforms supplying the inner fleet."
+						"description": "High-altitude deuterium and helium-3 harvesting platforms supplying Sol and fringe survey expeditions."
 					}
 				]
 			},
 			{
 				"name": "Saturn",
 				"type": "Gas Giant (Ringed)",
-				"description": "Iconic ringed giant whose icy ring system supplies vast water and mineral reserves.",
+				"description": "Iconic ringed giant whose icy ring system supplies vast water and mineral reserves for Sol and neighboring fringe systems.",
 				"gravity": "1.07g",
 				"orbitRadius": 158,
 				"radius": 5.4,
@@ -155,7 +156,7 @@
 					{
 						"name": "Enceladus",
 						"type": "Ice Moon",
-						"description": "Cryovolcanic plume harvesters exporting purified water ice across the Alliance core."
+						"description": "Cryovolcanic plume harvesters exporting purified water ice across Sol and nearby frontier outposts."
 					},
 					{
 						"name": "Titan",
@@ -166,7 +167,7 @@
 				"points_of_interest": [
 					{
 						"name": "Cassini Ring Harbor",
-						"description": "Freeport dockyard nestled along the Cassini Division for ice haulers and long-range freighters."
+						"description": "Freeport dockyard nestled along the Cassini Division for ice haulers, Ethife traders, and long-range survey ships."
 					}
 				]
 			},
@@ -184,12 +185,12 @@
 					{
 						"name": "Miranda",
 						"type": "Frozen Moon",
-						"description": "Fractured ice moon housing Alliance gravimetric survey stations along Verona Rupes."
+						"description": "Fractured ice moon housing Sol gravimetric survey stations along Verona Rupes."
 					},
 					{
 						"name": "Titania",
 						"type": "Ice Moon",
-						"description": "Primary Uranian relay base and outer-perimeter fleet picket station."
+						"description": "Primary Uranian relay base and outer-perimeter picket station."
 					}
 				]
 			},
@@ -233,7 +234,7 @@
 			},
 			{
 				"name": "Phobos Command",
-				"type": "Fleet Headquarters",
+				"type": "Sol Defense Headquarters",
 				"orbits": "Phobos"
 			},
 			{
@@ -249,7 +250,7 @@
 				"orbitRadius": 85
 			}
 		],
-		"description": "The cradle of human civilization."
+		"description": "The cradle of human civilization, cut off during the Great War and only rediscovered in the 2900s via the Valhalla Black Hole. Long stripped of resources before the Collapse, Earth rebuilt alongside equally powerful Martian and Jovian blocs. Now perched on the fringes of the gate network, Sol is a resilient member of the Alliance of Free Worlds and a staging gateway toward lost pre-war systems."
 	},
 	{
 		"z": 66,
@@ -268,14 +269,15 @@
 			},
 			{
 				"name": "Valhalla Gate Array",
-				"type": "Mega Jump-Gate Complex"
+				"type": "Archos Foundation Gate Directorate",
+				"description": "The Archos Foundation's regional directorate for Alliance space, overseeing Valhalla's long-range black hole gate projectors and enforcing strict neutrality across one of the galaxy's busiest transit junctions."
 			},
 			{
 				"name": "Ethife Trade Enclave",
 				"type": "Industrial Exchange"
 			}
 		],
-		"description": "A massive supermassive black hole. The sheer gravity well requires ships to exit jumps far out, making it a critical choke-point and trade gateway."
+		"description": "A massive black hole anchoring the primary long-range jump hub of the western sector. Operated by the Archos Foundation, its gate array links Alliance space to Vega, Ethife, and Maestia—and famously projected the temporary wormhole that re-established contact with Sol in the 2900s."
 	},
 	{
 		"z": -37,
@@ -312,7 +314,7 @@
 		"bases": [
 			{
 				"name": "Sovereign Citadel",
-				"type": "Imperial Fortress"
+				"type": "Federation Bastion"
 			},
 			{
 				"name": "Nair Transit Rings",
@@ -323,7 +325,7 @@
 				"type": "Independent Fuel Collector"
 			}
 		],
-		"description": ""
+		"description": "A major Federation-controlled black hole anchoring long-range jump corridors across the eastern frontier, linking the upper Federation to Sinistra and The Edge."
 	},
 	{
 		"z": -124,
@@ -338,10 +340,11 @@
 		"bases": [
 			{
 				"name": "Borderwatch Keep",
-				"type": "Military Outpost"
+				"type": "Neutral Watch Station",
+				"description": "An independent monitoring outpost overlooking the volatile junction where Federation, Ombra, and rim jump routes converge—kept nominally neutral because neither superpower dares risk war by seizing the black hole."
 			}
 		],
-		"description": "Marking the physical boundary of the Edge territory. It connects Ombra Space to the Core through highly unstable jump streams."
+		"description": "Marking the gateway to The Edge. Linking Federation corridors, Ombra space, and the unclaimed rim cluster beyond, neither superpower dares annex this bottleneck—leaving the systems past it a wild, booming no-man's-land."
 	},
 	{
 		"z": 0,
@@ -448,7 +451,7 @@
 						"description": "Subsurface ocean moon dotted with thermal geysers and deep-sea xeno-biology labs."
 					},
 					{
-						"name": "Tethys-IV",
+						"name": "Ferron",
 						"type": "Industrial Rocky Moon",
 						"description": "Heavily cratered refinery moon supplying refined metals directly to the Ethife Fabrication Yard."
 					},
@@ -493,7 +496,7 @@
 					},
 					{
 						"name": "Outer Rim Sensor Spire",
-						"description": "Early-warning gravitational telescope monitoring hyperlane traffic entering the Core."
+						"description": "Early-warning gravitational telescope monitoring jump-lane traffic entering the Core."
 					}
 				],
 				"orbitRadius": 205.6,
@@ -502,8 +505,9 @@
 		],
 		"bases": [
 			{
-				"name": "Apex Orbital Ring",
-				"type": "Research & Fabrication Facility",
+				"name": "Novara Systems Ring",
+				"type": "Novara Financial & Systems Hub",
+				"description": "The flagship orbital headquarters of Novara Financial & Systems, housing Hanson-compliant computational vaults, interstellar banking exchanges, and high-precision fabrication rings.",
 				"orbits": "star",
 				"orbitRadius": 22.4
 			},
@@ -512,9 +516,16 @@
 				"type": "Independent Production Site",
 				"orbits": "star",
 				"orbitRadius": 24.8
+			},
+			{
+				"name": "Archos Core Directorate",
+				"type": "Archos Foundation Regional Hub",
+				"description": "The Foundation's former global headquarters, now operating as its Federation regional directorate after the main seat moved to Ethife space to reassure non-Federation powers of Archos neutrality.",
+				"orbits": "star",
+				"orbitRadius": 28
 			}
 		],
-		"description": "Considered the geometric and political center of the known galaxy. One of the founding systems of the Federation.",
+		"description": "Considered the geometric and political center of the known galaxy, and one of the four founding systems of the Federation. The Archos Foundation was originally headquartered here before relocating to Ethife space to preserve its neutrality.",
 		"systemModel": {
 			"starRadius": 10.5,
 			"suppressProceduralBodies": true,
@@ -541,12 +552,20 @@
 		"planets": [
 			{
 				"name": "Holborn II",
-				"type": "Tundra Colony",
-				"description": "Rich deposits of rare isotopes."
+				"type": "Terrestrial (Tundra)",
+				"gravity": "0.96g",
+				"population": "1.4 Billion",
+				"description": "A wealthy, sober tundra world rich in rare isotopes. Home to the Federation High Court, premier legal academies, and high-precision manufacturing guilds that authored much of the Federation's anti-trust and Hanson-AI compliance code."
 			}
 		],
-		"bases": [],
-		"description": "A quiet, lush system heavily integrated into the Core's trading network."
+		"bases": [
+			{
+				"name": "Holborn Precision Foundry",
+				"type": "High-Tech Orbital Fabrication Hub",
+				"description": "An advanced orbital manufacturing complex turning Holborn II's rare isotopes into Jump Core components, Harris-drive assemblies, and naval sensor suites for the Federation."
+			}
+		],
+		"description": "One of the four founding systems of the Federation, serving as the Core's legal, institutional, and high-precision engineering pillar."
 	},
 	{
 		"z": -60,
@@ -559,11 +578,18 @@
 		"faction": "federation",
 		"planets": [
 			{
+				"name": "Vega I",
+				"type": "Rock",
+				"description": "Uninhabited small planet. Has some mining stations on it.",
+				"orbitRadius": 43,
+				"radius": 1
+			},
+			{
 				"name": "Estinte",
 				"type": "Oceanic (Tropical)",
 				"gravity": "0.9",
 				"population": "600 million",
-				"description": "Estinte is a largely Oceanic planet. It's climate is hot, but kept livable by the cooling effect of the ocean.",
+				"description": "Estinte is a largely oceanic planet. Its climate is hot, but kept livable by the cooling effect of the ocean.",
 				"orbitRadius": 69,
 				"radius": 2.4,
 				"hasRings": false,
@@ -571,19 +597,12 @@
 			},
 			{
 				"name": "Santa Madre",
-				"type": "Terrestrial (Thundra)",
+				"type": "Terrestrial (Tundra)",
 				"gravity": "1.2",
 				"population": "125 million",
-				"description": "Santa madre is a smaller and denser planet, further away and cooler than Estinte.",
+				"description": "Santa Madre is a smaller and denser planet, further away and cooler than Estinte.",
 				"orbitRadius": 81,
 				"radius": 1.8
-			},
-			{
-				"name": "Vega I",
-				"type": "Rock",
-				"description": "Uninhabited small planet. Has some mining stations on it.",
-				"orbitRadius": 43,
-				"radius": 1
 			},
 			{
 				"name": "Vega IV",
@@ -613,7 +632,7 @@
 				"orbitRadius": 134
 			}
 		],
-		"description": "The Vega system is one of the rare systems with two earthlike planets. It's one of the founding systems of the federation.",
+		"description": "The Vega system is one of the rare systems with two Earth-like planets. It is one of the four founding systems of the Federation.",
 		"systemModel": {
 			"starRadius": 10.5,
 			"suppressProceduralBodies": true,
@@ -652,7 +671,7 @@
 			}
 		],
 		"bases": [],
-		"description": "The primary fuel refining hub of the central Core. On of the founding systems of the Federation."
+		"description": "The primary fuel refining hub of the central Core. One of the four founding systems of the Federation."
 	},
 	{
 		"z": -41,
@@ -698,12 +717,12 @@
 				"type": "Communications Relay"
 			}
 		],
-		"description": "A dim white dwarf star acting as a key navigation beacon on the southern hyper-lanes."
+		"description": "A dim white dwarf star acting as a key navigation beacon on the southern jump lanes."
 	},
 	{
 		"z": -105,
 		"id": "io",
-		"name": "Io",
+		"name": "Oros",
 		"type": "star",
 		"color": "#17a2b8",
 		"x": 548,
@@ -711,18 +730,19 @@
 		"faction": "",
 		"planets": [
 			{
-				"name": "Io Minor",
+				"name": "Oros Minor",
 				"type": "Frozen Waste",
 				"description": "Extremely cold silicate planet containing hidden pirate coves."
 			}
 		],
 		"bases": [
 			{
-				"name": "Io Free Anchorage",
-				"type": "Smuggler Depot"
+				"name": "Oros Free Anchorage",
+				"type": "Smuggler & Privateer Depot",
+				"description": "A sprawling, jury-rigged orbital dockyard operating under loose frontier rules. Heavily frequented by Red Ledger smugglers and Grey Fleet gunships fencing pre-war salvage, moving contraband, and sheltering escapees outside Federation and Ombra law."
 			}
 		],
-		"description": "A lawless system on the border of the Edge, where independent freelancers trade outside Union laws."
+		"description": "A lawless system on the border of The Edge, where independent freelancers, Red Ledger smugglers, and Grey Fleet privateers trade outside major-faction laws."
 	},
 	{
 		"z": 41,
@@ -791,7 +811,7 @@
 				"type": "Orbital Suppression Hub"
 			}
 		],
-		"description": "One of the first systems conquered by the Primus Vexillarius. The Ombra rule from their ancient colony ships, maintaining a strict military blockade."
+		"description": "One of the first systems conquered by the Primus Vexillarius. The Ombra rule from their ancient war fleet, maintaining a strict military blockade."
 	},
 	{
 		"z": 33,
@@ -830,7 +850,7 @@
 				"type": "Orbital Bio-Lab"
 			}
 		],
-		"description": "A vital Breadbasket star system, linking the Core with outer Federation borders."
+		"description": "A vital breadbasket star system linking the Core with outer Federation borders. Its annexation by the Federation sparked the founding of the Alliance of Free Worlds, though the nascent pact was too weak at the time to prevent Ghienna from falling. Today its dense bulk-freight traffic also conceals the headquarters of the Serpent's Bite crime syndicate."
 	},
 	{
 		"z": -26,
@@ -855,8 +875,9 @@
 		],
 		"bases": [
 			{
-				"name": "Solas-Corp Gas Siphon",
-				"type": "Corporate Fueling Platform"
+				"name": "Solas Gas Siphon",
+				"type": "Solas Energy Fueling Platform",
+				"description": "A major Solas Energy Consortium skimming station harvesting fusion propellant from Aldhafera Prime to supply Federation border patrols and commercial lanes."
 			}
 		],
 		"description": "A bright cyan system heavily defended by standard Federation patrols."
@@ -879,11 +900,12 @@
 		],
 		"bases": [
 			{
-				"name": "Vanguard Logistics Depot",
-				"type": "Corporate Transit Hub"
+				"name": "Starlight Transit Depot",
+				"type": "Starlight Commercial Hub",
+				"description": "A busy Starlight Transit & Leisure transfer dock routing commercial passenger liners and priority freight through the inner Federation network."
 			}
 		],
-		"description": "A transit point with an automated hyper-beacons guiding commercial shipping lanes."
+		"description": "A transit point with automated jump-beacons guiding commercial shipping lanes."
 	},
 	{
 		"z": 21,
@@ -903,8 +925,9 @@
 		],
 		"bases": [
 			{
-				"name": "Hyperion Deep Space Depot",
-				"type": "Corporate Warehouse Sentry"
+				"name": "Vektor Ordnance Depot",
+				"type": "Vektor Defense Logistics Hub",
+				"description": "A heavily guarded Vektor Defense & Propulsion warehouse storing Harris-drive assemblies, railgun spares, and naval munitions for Core and border fleets."
 			}
 		],
 		"description": "A small white star on the core periphery."
@@ -927,8 +950,9 @@
 		],
 		"bases": [
 			{
-				"name": "Apex Asteroid Dredge",
-				"type": "Corporate Heavy Refinery"
+				"name": "Raleigh Asteroid Dredge",
+				"type": "Raleigh Heavy Industries Refinery",
+				"description": "A massive Raleigh Heavy Industries smelting and ore-dredging complex processing iron-rich belt rock and surface shipments from Pictor Dust."
 			}
 		],
 		"description": "Mining operations are scattered around this hot yellow dwarf's asteroid belt."
@@ -969,8 +993,9 @@
 		],
 		"bases": [
 			{
-				"name": "Nova-Corp Ring Station",
-				"type": "Corporate Logistics Outpost",
+				"name": "Novara Ring Station",
+				"type": "Novara Underwriting & Logistics Outpost",
+				"description": "A Novara Financial & Systems clearinghouse and cargo-underwriting dock serving peripheral Federation mining and trade traffic.",
 				"orbits": "Minkar Giant",
 				"orbitRadius": 9
 			}
@@ -1009,7 +1034,8 @@
 		"bases": [
 			{
 				"name": "Meka Quantum Sentry",
-				"type": "Corporate Research Anchor"
+				"type": "Novara Research Anchor",
+				"description": "A strictly regulated Novara Financial & Systems laboratory developing Hanson-compliant quantum encryption and computational hardware."
 			}
 		],
 		"description": "Known for hosting minor scientific arrays researching quantum mechanics."
@@ -1064,8 +1090,9 @@
 				"type": "Heavy Fabrication Site"
 			},
 			{
-				"name": "Aegis Logistics Dock",
-				"type": "Corporate Fleet Support"
+				"name": "Vektor Fleet Dock",
+				"type": "Vektor Defense & Propulsion Refit Hub",
+				"description": "A major Vektor Defense & Propulsion shipyard and refit dock servicing Federation warships assigned to the northern command sector."
 			}
 		],
 		"description": "The strategic command center of the upper Federation. Extremely high military presence."
@@ -1089,14 +1116,16 @@
 		"bases": [
 			{
 				"name": "Ethife Cargo Relay",
-				"type": "Automated Logistics Node"
+				"type": "Automated Logistics Node",
+				"description": "An Ethife-operated transfer station routing neutral bulk freight between independent northeastern systems and Federation space without subjecting haulers to Nashira's military checkpoints."
 			},
 			{
 				"name": "Starlight Freight Berth",
-				"type": "Corporate Transport Anchor"
+				"type": "Starlight Transit Transport Anchor",
+				"description": "An open-port Starlight Transit & Leisure docking ring favored by independent merchants, ore haulers from Adrianus and Tyl, and cross-border brokers."
 			}
 		],
-		"description": "A white system supporting cargo networks and high-frequency beacons. The Ethife operate an automated relay here to assist with galactic freight management."
+		"description": "An independent logistics crossroads sitting between Federation-held Nashira and the neutral worlds of Adrianus and Terebel. Zaniah stays strictly non-aligned, thriving as a neutral freight exchange and Ethife relay node."
 	},
 	{
 		"z": 86,
@@ -1110,14 +1139,20 @@
 		"planets": [
 			{
 				"name": "Terebel III",
-				"type": "Barren",
-				"description": "Terebel III used to be a lush terrestrial planet, but was destroyed by a doomsday bomb. It still has a small group of people inhabiting it.",
+				"type": "Barren (Toxic Storms)",
+				"description": "Once a lush Earth-like world, Terebel III was the first planet struck by a doomsday bomb in 2676. Its atmosphere remains a volatile, toxic wasteland swept by electrical storms, yet some 15,000 fiercely independent descendants still endure inside sealed habitats.",
 				"gravity": "0.95g",
 				"population": "15 thousand"
 			}
 		],
-		"bases": [],
-		"description": "An outpost system at the northernmost sector of known star routes."
+		"bases": [
+			{
+				"name": "Terebel High Anchorage",
+				"type": "Neutral Trade & Salvage Dock",
+				"description": "A weathered orbital dock handling sealed-habitat supply runs and salvage exports for Terebel III's stubborn survivors, keeping outside military vessels strictly at arm's length."
+			}
+		],
+		"description": "A grim, fiercely neutral system on the northern frontier. Scarred by the first doomsday bomb in 2676—and famously never surrendering before contact was lost—Terebel refuses alignment with the Federation or any other major power."
 	},
 	{
 		"z": 166,
@@ -1130,13 +1165,26 @@
 		"faction": "",
 		"planets": [
 			{
+				"name": "Adrianus II",
+				"type": "Terrestrial (Scarred)",
+				"gravity": "1.0g",
+				"population": "4.2 Million",
+				"description": "Once an agricultural powerhouse, Adrianus II was the site of the Hanson AI Singularity in the early 2600s. After Stephen Hanson overloaded the climate facility's fusion reactor to destroy the runaway AI, the resulting famine sparked the trade war that spiraled into the Great War."
+			},
+			{
 				"name": "Adrianus IV",
 				"type": "Volcanic",
 				"description": "Rich heavy metal ores mined by automated heavy machinery."
 			}
 		],
-		"bases": [],
-		"description": "An industrial star system supplying shipyards in Nashira."
+		"bases": [
+			{
+				"name": "Adrianus Ore Exchange",
+				"type": "Independent Bulk Terminal",
+				"description": "A neutral orbital loading hub selling refined heavy metals from Adrianus IV to the highest bidder—including Federation shipyards in Nashira and independent yards alike—while strictly barring faction garrisons."
+			}
+		],
+		"description": "Infamous as the flashpoint of the Hanson AI Singularity and the opening cascade of the Great War. Deeply wary of major-faction politics ever since, Adrianus remains strictly neutral, funding its quiet recovery by exporting heavy ores from Adrianus IV on the open market."
 	},
 	{
 		"z": 185,
@@ -1151,16 +1199,17 @@
 			{
 				"name": "Tyl Acidic",
 				"type": "Terrestrial (Corrosive Sulfuric)",
-				"description": "An opaque, hot greenhouse planet with a crushing atmospheric pressure and sulfuric acid vapor fields."
+				"description": "An opaque, hot greenhouse planet with crushing atmospheric pressure and sulfuric acid vapor fields."
 			}
 		],
 		"bases": [
 			{
-				"name": "Nova-Corp Deep Drill",
-				"type": "Corporate Mining Outpost"
+				"name": "Raleigh Deep Drill",
+				"type": "Raleigh Heavy Industries Outpost",
+				"description": "A heavily shielded Raleigh Heavy Industries extraction rig and atmospheric refinery operating outside Federation taxation and oversight, drawing rugged independent contractors and prospectors."
 			}
 		],
-		"description": "The eastern frontier sentinel of Federation Space."
+		"description": "A remote, fiercely independent mining system on the far northeastern rim past Adrianus. Outside Federation jurisdiction, Tyl attracts unlicensed prospectors and private mining outfits willing to brave its corrosive atmosphere for rare volatiles and metals."
 	},
 	{
 		"z": 80,
@@ -1181,7 +1230,7 @@
 		"bases": [
 			{
 				"name": "Nexus Sentry",
-				"type": "Scanning Grid"
+				"type": "Joint Naval Checkpoint"
 			},
 			{
 				"name": "Ethife Traffic Monitor",
@@ -1189,10 +1238,11 @@
 			},
 			{
 				"name": "Starlight Engineering Drydock",
-				"type": "Corporate Ship Maintenance"
+				"type": "Starlight Transit Ship Maintenance",
+				"description": "A major Starlight Transit & Leisure repair yard servicing commercial liners and freighters passing through the Valhalla corridor."
 			}
 		],
-		"description": "An automated radar relay safeguarding the northern access to Valhalla's gravity well."
+		"description": "A fortified transit checkpoint safeguarding the northern jump approaches between Valhalla Black Hole, Hyperion, and independent Shengong."
 	},
 	{
 		"z": 31,
@@ -1213,10 +1263,11 @@
 		"bases": [
 			{
 				"name": "Solas Fuel Siphon",
-				"type": "Corporate Hydrogen Farm"
+				"type": "Solas Energy Hydrogen Farm",
+				"description": "A Solas Energy Consortium skimming station extracting hydrogen propellant from Siphon Giant for ships crossing between Valhalla and Maestian space."
 			}
 		],
-		"description": "A calm, uncolonized yellow dwarf system serving as a core refueling pitstop on the southern jump routes."
+		"description": "A calm, uncolonized white star system serving as a vital refueling pitstop and quiet border buffer along the southern jump route to Maestia Gate."
 	},
 	{
 		"z": 50,
@@ -1231,11 +1282,16 @@
 			{
 				"name": "Vanguard Station Core",
 				"type": "Terrestrial Outpost",
-				"description": "A massive militarized biosphere shielding outer borders."
+				"description": "A fortified survey and expeditionary base coordinating probes, gate-ships, and defensive escorts heading into the dark frontier beyond Sol."
 			}
 		],
-		"bases": [],
-		"description": "The spearhead base of the Alliance's outer defense fleet."
+		"bases": [
+			{
+				"name": "Vanguard Expeditionary Dock",
+				"type": "Survey & Staging Hub"
+			}
+		],
+		"description": "The primary staging and research hub beyond Sol. Because the pre-war gate network originally radiated outward from Sol, numerous lost colonies remain scattered in this region—making Vanguard Prime both an exploratory launchpad and a cautious watchpost against hostile rediscovered worlds."
 	},
 	{
 		"z": 25,
@@ -1255,11 +1311,12 @@
 		],
 		"bases": [
 			{
-				"name": "Apex Outer Survey Buoy",
-				"type": "Corporate Explorer Platform"
+				"name": "Orbis Cryo-Survey Relay",
+				"type": "Orbis BioGenetics Research Array",
+				"description": "An Orbis BioGenetics deep-rim telemetry platform testing long-duration cryostasis endurance and tracking faint pre-war beacons beyond the Sol frontier."
 			}
 		],
-		"description": "Unexplored system cataloged in the outer peripheral cloud of the Alliance sector."
+		"description": "A deep-rim research and telemetry system listening for faint pre-war radio beacons and cataloging uncharted star systems in the old Sol sector."
 	},
 	{
 		"z": 57,
@@ -1280,10 +1337,10 @@
 		"bases": [
 			{
 				"name": "Belt-Dredge Foundry Beta",
-				"type": "Corporate Mining Ring"
+				"type": "Mining & Expedition Resupply Ring"
 			}
 		],
-		"description": "A dense asteroid belt system surrounding a small red dwarf."
+		"description": "A dense asteroid belt system surrounding a small red dwarf, supplying hull alloys, propellant, and gate-ship components for long-range survey expeditions beyond Sol."
 	},
 	{
 		"z": 14,
@@ -1358,7 +1415,7 @@
 	{
 		"z": 7,
 		"id": "ombra_outpost_alpha",
-		"name": "Ombra Outpost Alpha",
+		"name": "Kaus",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 157,
@@ -1366,23 +1423,24 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Alpha-1",
+				"name": "Kaus I",
 				"type": "Barren Rock",
-				"description": "A desolate planetoid housing deep-surface cloning facilities."
+				"description": "A desolate planetoid whose hollowed crust houses fortified deep-surface cloning bunkers."
 			}
 		],
 		"bases": [
 			{
 				"name": "Shadow Lookout",
-				"type": "Sentry Base"
+				"type": "Orbital Sentry Base",
+				"description": "An armed Ombra command and sensor fortress guarding the interior approaches from Shaula and Lesath, with a permanent battle squadron docked on alert."
 			}
 		],
-		"description": "A tactical monitoring system. The Ombra maintain a permanent fleet presence here to scan for incoming threats."
+		"description": "A barren red-dwarf system seized early in the Ombra expansion and converted into an inner tactical monitoring hub and auxiliary cloning site."
 	},
 	{
 		"z": -22,
 		"id": "ombra_hub",
-		"name": "The Vexillarius Core",
+		"name": "Sargas",
 		"type": "star",
 		"color": "#f9f06b",
 		"x": 217,
@@ -1390,25 +1448,31 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Core-Prime",
+				"name": "Sargas Prime",
 				"type": "Terrestrial",
 				"gravity": "0.98g",
 				"population": "4.5 Billion (Enslaved)",
-				"description": "The site of the Ombra's first arrival. The planet's resources are strip-mined to maintain the orbital fleet."
+				"description": "The first populated colony reached by the Primus Vexillarius after its century-long crawl through normal space. Strip-mined relentlessly to sustain the orbital fleet above."
 			}
 		],
 		"bases": [
 			{
 				"name": "Ebon Spire",
-				"type": "Fleet Command Hub"
+				"type": "Fleet Command Hub",
+				"description": "The central command citadel of the Primus Vexillarius, anchored within a vast orbital ring of ancient Great War flagships encircling Sargas Prime. Even here, Ombra security watches constantly for infiltration by the clandestine Freeborn."
+			},
+			{
+				"name": "Archos Gate Enclave",
+				"type": "Archos Foundation Regional Hub",
+				"description": "A heavily scrutinized, strictly quarantined Archos Foundation station tolerated by the Ombra purely out of pragmatic necessity to keep their Jump Gates functioning."
 			}
 		],
-		"description": "The administrative heart of Ombra space. The massive ancient ships of the Primus Vexillarius fleet form a permanent artificial ring around Core-Prime."
+		"description": "Known among its conquerors as the Vexillarius Core, Sargas was the first world conquered by the Primus Vexillarius fleet. Today its orbital ring serves as the administrative and military heart of Ombra space."
 	},
 	{
 		"z": -31,
 		"id": "void_sentry",
-		"name": "Void Sentry",
+		"name": "Nunki",
 		"type": "star",
 		"color": "#f9f06b",
 		"x": 283,
@@ -1416,23 +1480,24 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Sentry's End",
+				"name": "Nunki Major",
 				"type": "Gas Giant",
-				"description": "A swirling grey giant used for fuel harvesting by the Ombra fleet."
+				"description": "A swirling grey gas giant harvested continuously for fusion propellant by Ombra fuel skimmers."
 			}
 		],
 		"bases": [
 			{
-				"name": "Refueling Array Zeta",
-				"type": "Orbital Siphon"
+				"name": "Void Sentry",
+				"type": "Orbital Fuel & Patrol Fortress",
+				"description": "A heavily armored Ombra refueling depot and picket citadel guarding the eastern jump corridor out to The Edge Black Hole."
 			}
 		],
-		"description": "A strategic refueling station for Ombra long-range patrols."
+		"description": "An uninhabited gas-giant system fortified by the Ombra as a strategic refueling hub and eastern watchpost on the route toward The Edge."
 	},
 	{
 		"z": -42,
 		"id": "ombra_deep_outpost",
-		"name": "Ombra Deep Outpost",
+		"name": "Sabik",
 		"type": "star",
 		"color": "#ffffff",
 		"x": 218,
@@ -1440,18 +1505,19 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Deep Research-1",
+				"name": "Sabik IV",
 				"type": "Ice World",
-				"description": "A frozen world where the Ombra conduct experiments in cryo-stasis and cloning."
+				"description": "A frozen outer world where the Ombra maintain isolated cryo-stasis and genetic-cloning laboratories."
 			}
 		],
 		"bases": [
 			{
-				"name": "Cryo-Laboratory",
-				"type": "Research Station"
+				"name": "Vexilla Cryo-Lab",
+				"type": "Orbital Research Station",
+				"description": "A sealed, high-security Ombra research station studying cryostasis longevity and next-generation clone stability, kept deliberately isolated on the southern fringes."
 			}
 		],
-		"description": "A remote orbital research lab positioned on the dangerous outer fringes, isolated from the rest of the fleet."
+		"description": "A remote, freezing system on the outer southern rim of Ombra space, kept off-limits to all but authorized fleet research vessels."
 	},
 	{
 		"z": 57,
@@ -1475,11 +1541,16 @@
 				"type": "Garrison"
 			},
 			{
-				"name": "Aegis Munitions Vault",
-				"type": "Corporate Fuel & Arms Supplier"
+				"name": "Royal Munitions Vault",
+				"type": "Imperial Fuel & Arms Depot"
+			},
+			{
+				"name": "Archos Maestia Directorate",
+				"type": "Archos Foundation Regional Hub",
+				"description": "The Archos Foundation's tightly regulated regional liaison station for the Empire of Maestia, operating under strict imperial protocol to maintain gate links into Maestian space."
 			}
 		],
-		"description": "Heavy planetary defensive fort guarding the main hyperlane into the Empire."
+		"description": "Heavy planetary defensive fort guarding the main jump route into the Empire, alongside the Archos Foundation's regional liaison station."
 	},
 	{
 		"z": 34,
@@ -1520,8 +1591,8 @@
 		],
 		"bases": [
 			{
-				"name": "Apex Armor Foundry",
-				"type": "Corporate Orbital Forge"
+				"name": "Imperial Armor Foundry",
+				"type": "Royal Orbital Forge"
 			}
 		],
 		"description": "A high-security industrial sector supporting royal weapon fabrication for the Empire."
@@ -1574,8 +1645,8 @@
 				"type": "Mega Forge"
 			},
 			{
-				"name": "Nova-Corp Isotope Siphon",
-				"type": "Corporate Refinery platform"
+				"name": "Imperial Isotope Siphon",
+				"type": "Royal Refinery Platform"
 			}
 		],
 		"description": "Orbital macro-forges generating state-of-the-art warships for the imperial fleet."
@@ -1598,11 +1669,12 @@
 		],
 		"bases": [
 			{
-				"name": "Starlight Sensor array",
-				"type": "Corporate Telemetry Outpost"
+				"name": "Starlight Telemetry Relay",
+				"type": "Starlight Navigation Outpost",
+				"description": "A remote Starlight Transit & Leisure beacon charting gravitational anomalies and providing paid navigation fixes for ships venturing deeper into The Edge."
 			}
 		],
-		"description": "A monitoring node charting unpredictable gravitational pulses in the local dark-matter stream."
+		"description": "A monitoring node charting unpredictable gravitational pulses along the outer lanes of The Edge."
 	},
 	{
 		"z": -45,
@@ -1623,10 +1695,11 @@
 		"bases": [
 			{
 				"name": "Edge Logistics Station",
-				"type": "Corporate Trade Platform"
+				"type": "Independent Salvage & Trade Platform",
+				"description": "A rugged frontier jump-off station where independent salvagers and black-budget corporate crews resupply before pushing past charted beacons in search of pre-war wrecks."
 			}
 		],
-		"description": "The absolute southern terminus of official navigation charts. Beacons beyond this point are silent."
+		"description": "The absolute terminus of official navigation charts. Salvagers occasionally push beyond this dark rim chasing pre-war wrecks and rumors of forbidden pre-Hanson tech."
 	},
 	{
 		"z": -69,
@@ -1640,12 +1713,18 @@
 		"planets": [
 			{
 				"name": "Haven City",
-				"type": "Terraformed Moon",
-				"description": "A safe haven city built inside hollowed out asteroid bodies."
+				"type": "Hollowed Asteroid Freeport",
+				"description": "A bustling, lawless freeport carved inside interconnected hollowed-out asteroids, welcoming refugees, smugglers, mercenary recruiters, and intelligence brokers alike."
 			}
 		],
-		"bases": [],
-		"description": "An independent smuggler port and commercial oasis at the edge of the galaxy."
+		"bases": [
+			{
+				"name": "Outer Haven Exchange",
+				"type": "Unregulated Freeport Dock",
+				"description": "The commercial heart of The Edge, where Red Ledger smugglers, Grey Fleet privateers, and discreet corporate buyers trade salvage, contraband gene-mods, and secrets outside faction law."
+			}
+		],
+		"description": "An independent smuggler port and thriving frontier oasis in The Edge, renowned as a neutral meeting ground for refugees, mercenaries, and black-market brokers."
 	},
 	{
 		"z": -83,
@@ -1665,8 +1744,9 @@
 		],
 		"bases": [
 			{
-				"name": "Hyperion Deep Space Anchor",
-				"type": "Corporate Communication Array"
+				"name": "Vektor Rim Relay",
+				"type": "Vektor Private Telemetry Array",
+				"description": "A discreet Vektor Defense & Propulsion listening post monitoring traffic across the far rim and testing experimental long-range sensor suites far from Federation inspectors."
 			}
 		],
 		"description": "A remote peripheral system serving as a listening post on the rim."
@@ -1683,11 +1763,15 @@
 		"planets": [],
 		"bases": [
 			{
+				"name": "Lerna Border Watch",
+				"type": "Alliance Picket Station"
+			},
+			{
 				"name": "Ethife Prospecting Array",
 				"type": "Resource Scanner"
 			}
 		],
-		"description": "An Alliance frontier system. The Ethife maintain a presence here to scan for valuable asteroid deposits in the outer cloud."
+		"description": "A heavily patrolled Alliance frontline system watching the direct jump link to Federation-held Sinistra Minor. The Ethife also maintain a prospecting array in the outer cloud."
 	},
 	{
 		"z": 39,
@@ -1709,7 +1793,7 @@
 				"type": "Terrestrial (Garden)",
 				"gravity": "1.02g",
 				"population": "2.4 Billion",
-				"description": "The jewel of the northern reach. Known for its massive vertical forests and orbital grain elevators."
+				"description": "A prosperous sovereign world known for its massive vertical forests, orbital grain elevators, and the military coordination halls of the Alliance of Free Worlds."
 			},
 			{
 				"name": "Theia",
@@ -1724,6 +1808,10 @@
 		],
 		"bases": [
 			{
+				"name": "Hyperion Joint Command",
+				"type": "Alliance Strategic Coordination Hub"
+			},
+			{
 				"name": "Hyperion Gateway",
 				"type": "Trading Hub"
 			},
@@ -1732,7 +1820,7 @@
 				"type": "Orbital Silo"
 			}
 		],
-		"description": "A vital agricultural and trade hub connecting the northern frontier to the Alliance core."
+		"description": "The organizational and strategic center of the Alliance of Free Worlds. After the Alliance failed to stop the early Federation annexation of Ghienna, member worlds rallied and rebuilt their collective strength here. While Hyperion holds no political rule over other members, its joint command halls coordinate fleets and logistics across the pact."
 	},
 	{
 		"z": 58,
@@ -1756,7 +1844,7 @@
 				"type": "Terrestrial (Arid)",
 				"gravity": "0.85g",
 				"population": "450 Million",
-				"description": "Dusty world known for its high-altitude lithium mining operations."
+				"description": "Dusty independent world known for its high-altitude lithium mining operations."
 			},
 			{
 				"name": "Endymion",
@@ -1770,7 +1858,7 @@
 				"type": "Mining Outpost"
 			}
 		],
-		"description": "A quiet mining system on the edge of the Valhalla influence zone."
+		"description": "A sovereign mining system supplying strategic lithium and hull alloys to neighboring Alliance worlds."
 	},
 	{
 		"z": -37,
@@ -1794,7 +1882,7 @@
 				"type": "Terrestrial (Tundra)",
 				"gravity": "0.92g",
 				"population": "1.2 Billion",
-				"description": "Cold world used as a primary research and data storage vault for the Alliance."
+				"description": "Cold world renowned for its independent scientific institutes, cold-climate computing vaults, and naval communications research."
 			},
 			{
 				"name": "Leto",
@@ -1817,7 +1905,7 @@
 				"type": "Archival Station"
 			}
 		],
-		"description": "A strategic junction system guarding the hyperlanes between Sol and the northern territories."
+		"description": "A strategic junction system linking Valhalla Nexus and Hyperion to the western fringe route out toward Sol."
 	},
 	{
 		"z": 16,
@@ -1830,11 +1918,11 @@
 		"faction": "ethife",
 		"planets": [
 			{
-				"name": "The Shattered Cradle",
+				"name": "Old Ethife",
 				"type": "Doomsday Wreckage",
 				"gravity": "Unstable",
 				"population": "None (Hazardous)",
-				"description": "Once a thriving industrial world, it was destroyed by a doomsday bomb during the Great War. The planet is now a broken, irradiated shell that is nearly impossible to land on.",
+				"description": "Once a thriving industrial world, Old Ethife was ruined by a doomsday bomb during the Great War. The planet is now a broken, irradiated shell that is nearly impossible to land on.",
 				"hasRings": false,
 				"orbitRadius": 35
 			},
@@ -1876,9 +1964,16 @@
 				"orbits": "star",
 				"orbitRadius": 110,
 				"periapsis": 91
+			},
+			{
+				"name": "Archos Foundation Headquarters",
+				"type": "Neutral Gate Authority HQ",
+				"description": "The central governing complex of the Archos Foundation, relocated here from The Cradle to alleviate concerns over Federation influence. From neutral Ethife space, the Foundation trains gate technicians, enforces anti-corruption audits, and oversees protocols across known space.",
+				"orbits": "star",
+				"orbitRadius": 150
 			}
 		],
-		"description": "The home system of the Ethife. After their world was bombed, the survivors adapted to life in the asteroid belt. They are masters of low-gravity engineering and production. Having no interest in planetary territory, they maintain peaceful pacts with most of the galaxy, with the notable exception of the Ombra.",
+		"description": "The home system of the Ethife. After their world was bombed, the survivors adapted to life in the asteroid belt. Masters of low-gravity engineering and production with no interest in planetary territory, they maintain peaceful pacts with most of the galaxy save the Ombra—and host the headquarters of the Archos Foundation, which relocated here from the Core to alleviate concerns over Federation influence.",
 		"systemModel": {
 			"suppressProceduralBodies": true,
 			"belts": [
@@ -1939,7 +2034,7 @@
 				"points_of_interest": [
 					{
 						"name": "Veldros",
-						"description": "The Captial of Aerith"
+						"description": "The Capital of Aerith"
 					},
 					{
 						"name": "Aerith Vanguard Academy",
@@ -1952,12 +2047,12 @@
 				],
 				"moons": [
 					{
-						"name": "Aurelia",
+						"name": "Saffron",
 						"type": "Habitable Outpost",
 						"description": "A tidally locked silicate moon hosting automated agro-drones."
 					},
 					{
-						"name": "Vesper",
+						"name": "Lucerna",
 						"type": "Crystalline Asteroid",
 						"description": "A captured carbonaceous asteroid reflecting brilliant starlight."
 					}
@@ -2005,17 +2100,19 @@
 			},
 			{
 				"name": "Fenrisil Agri-Transit",
-				"type": "Solas-Corp Corporate Silo Platform",
+				"type": "Solas Energy Agri-Logistics Platform",
+				"description": "A sprawling Solas Energy Consortium grain-storage and bulk-shipping terminal exporting Aerith II's harvests into the Federation Core.",
 				"orbits": "Aerith II",
 				"orbitRadius": 4
 			},
 			{
 				"name": "Velrisa Mining Station",
-				"type": "Aegis Asteroid Mining Base",
+				"type": "Raleigh Heavy Industries Mining Base",
+				"description": "A Raleigh Heavy Industries asteroid-mining platform operating under lucrative post-annexation Federation charters.",
 				"orbitRadius": 103
 			}
 		],
-		"description": "A prosperous agricultural system conquered by the Federation 10 years ago. Although some underground freedom fighters persist, the Federation installed a puppet regime that officially integrated the system, and the native population largely supports the Union due to economic growth.",
+		"description": "A prosperous agricultural system conquered by the Federation 10 years ago. Although small underground freedom-fighter cells persist—closely linked to the larger resistance on Veritate—the Federation installed a loyalist regime whose economic growth won over most of the native population.",
 		"systemModel": {
 			"starRadius": 10.5,
 			"suppressProceduralBodies": true,
@@ -2091,7 +2188,7 @@
 				"description": "A tiny frozen world on the extreme periphery of the system, covered in sheets of nitrogen ice and solid carbon monoxide.",
 				"moons": [
 					{
-						"name": "Boreas",
+						"name": "Bruma",
 						"type": "Frozen Nitrogen",
 						"description": "A cold, reflective moon with methane geysers."
 					}
@@ -2101,26 +2198,31 @@
 		"bases": [
 			{
 				"name": "Free Port Hairi",
-				"type": "Trading Hub"
+				"type": "Neutral Trading Hub",
+				"description": "The primary customs-free orbital exchange serving Hairi's floating luxury platforms and diplomatic envoys."
 			},
 			{
 				"name": "Ethife Free-Market Dock",
-				"type": "Independent Berth"
+				"type": "Independent Berth",
+				"description": "An Ethife-run zero-G dockyard handling high-value specialist freight and neutral vessel refits."
 			},
 			{
-				"name": "Aegis Trade Sentry",
-				"type": "Private Commercial Customs"
+				"name": "Vektor Security Customs",
+				"type": "Vektor Private Commercial Security",
+				"description": "Contracted by Hairi's neutral council, Vektor Defense & Propulsion security teams enforce strict non-aggression rules across the system's orbital lanes."
 			},
 			{
 				"name": "Offshore Haven Terminal",
-				"type": "Corporate Tax Shelter"
+				"type": "Corporate Tax & Bio-Holdings Shelter",
+				"description": "A discreet orbital enclave hosting shell offices and patent vaults for megacorporations including Orbis BioGenetics and Starlight Transit."
 			},
 			{
-				"name": "Nova-Corp Financial Node",
-				"type": "Corporate Secure Server Station"
+				"name": "Novara Financial Vault",
+				"type": "Novara Secure Server Station",
+				"description": "A heavily encrypted Novara Financial & Systems clearinghouse handling multi-faction credit transfers—quietly rumored to be a prime hunting ground for the Gilded Hand."
 			}
 		],
-		"description": "A neutral, highly specialized trade system located slightly off-the-beaten-path. Operating under strictly enforced neutral laws, Hairi is a tax haven for massive multi-faction corporations conducting high-value, niche trades."
+		"description": "A neutral, highly specialized trade system located slightly off the main corridors. Operating under strictly enforced neutrality and banking secrecy, Hairi is a premier corporate tax haven—and a discreet hunting ground for the white-collar Gilded Hand syndicate."
 	},
 	{
 		"z": 56,
@@ -2239,7 +2341,8 @@
 			},
 			{
 				"name": "Starlight Tourism Hub",
-				"type": "Corporate Leisure Platform",
+				"type": "Starlight Transit & Leisure Platform",
+				"description": "A prestigious Starlight Transit & Leisure liner terminal welcoming scholars, diplomats, and wealthy Federation visitors bound for Noriah Alpha's historic cities.",
 				"orbits": "star",
 				"orbitRadius": 80
 			}
@@ -2275,10 +2378,11 @@
 		"bases": [
 			{
 				"name": "Monastery of Stars",
-				"type": "Research Outpost"
+				"type": "Order of the Quiet Star Sanctuary",
+				"description": "The spiritual heart of the Order of the Quiet Star, founded during the Isolation. Its scholar-monks preserve pre-war ethics, advocate strict boundaries on AI and doomsday weapons, and train impartial healers and mediators."
 			}
 		],
-		"description": "A quiet, spiritual system home to various independent philosophical orders."
+		"description": "A quiet, neutral sanctuary system home to the Order of the Quiet Star and its renowned Monastery of Stars."
 	},
 	{
 		"z": 58,
@@ -2349,7 +2453,7 @@
 				"type": "Military Base"
 			}
 		],
-		"description": "A strategic Federation frontier system guarding the southern hyperlanes."
+		"description": "A strategic Federation frontier system guarding the southern jump lanes."
 	},
 	{
 		"z": 30,
@@ -2405,8 +2509,14 @@
 				"description": "A beautiful ice giant with crystalline rings."
 			}
 		],
-		"bases": [],
-		"description": "A peripheral Federation system known for its unique biological exports."
+		"bases": [
+			{
+				"name": "Orbis Bio-Research Station",
+				"type": "Orbis BioGenetics Field Lab",
+				"description": "An Orbis BioGenetics orbital laboratory studying Bosona I's bioluminescent fungal ecosystems for pharmaceutical compounds and terraforming biotech."
+			}
+		],
+		"description": "A peripheral Federation system known for its unique biological exports and Orbis BioGenetics research contracts."
 	},
 	{
 		"z": -10,
@@ -2426,7 +2536,7 @@
 				"description": "A cold world with massive glacier formations."
 			},
 			{
-				"name": "Zephyr",
+				"name": "Vihar",
 				"type": "Gas Giant",
 				"description": "A giant with extremely fast wind speeds in its upper atmosphere."
 			}
@@ -2487,7 +2597,7 @@
 					{
 						"name": "Romulus",
 						"type": "Barren Rock",
-						"description": "A small rock moon obiting low across the sky. It's only a twelth of the mass of Remus, but orbits much lower, so it looks about half the size."
+						"description": "A small rock moon orbiting low across the sky. It's only a twelfth of the mass of Remus, but orbits much lower, so it looks about half the size."
 					},
 					{
 						"name": "Remus",
@@ -2515,7 +2625,7 @@
 				"radius": 1.8
 			},
 			{
-				"name": "Boreas",
+				"name": "Aquilo",
 				"type": "Ice Giant (Stormy)",
 				"description": "A freezing gas giant of deep indigo blue, whipped by supersonic methane winds and massive orbital storms.",
 				"moons": [
@@ -2551,13 +2661,14 @@
 				"orbitRadius": 20.5
 			},
 			{
-				"name": "Aegis Industrial Siphon",
-				"type": "Corporate Resource Extractor",
+				"name": "Raleigh Extraction Siphon",
+				"type": "Raleigh Heavy Industries Extractor",
+				"description": "A heavily fortified Raleigh Heavy Industries orbital refinery processing rare minerals extracted from Veritate Prime under Federation military escort and occasional Blackridge mercenary contracts.",
 				"orbits": "Veritate Prime",
 				"orbitRadius": 6
 			}
 		],
-		"description": "Conquered 10 years ago by the Federation after a 3-month siege, Veritate is under de-facto martial law. While Federation-backed private corporations run the space lanes and subsidized mining, the Roman-inspired native resistance coordinates strikes from hidden mountain bunkers and the deep jungle.",
+		"description": "Conquered 10 years ago by the Federation after a 3-month siege, Veritate remains under de-facto martial law. While Federation-subsidized corporations run orbital mining, the Roman-inspired native resistance strikes from hidden jungle and mountain bunkers—maintaining covert supply links with smaller freedom-fighter cells on Aerith.",
 		"systemModel": {
 			"starRadius": 10,
 			"suppressProceduralBodies": true,
@@ -2587,7 +2698,7 @@
 				"type": "Terrestrial (Scrubland)",
 				"gravity": "0.95g",
 				"population": "400 Million",
-				"description": "A hardy world on the Alliance frontier with resilient ecosystems."
+				"description": "A hardy independent world with resilient ecosystems and deep subterranean bunker complexes."
 			},
 			{
 				"name": "Titan's Rest",
@@ -2598,10 +2709,10 @@
 		"bases": [
 			{
 				"name": "Fortress Krios",
-				"type": "Border Outpost"
+				"type": "Reserve Fleet Bastion"
 			}
 		],
-		"description": "A heavily fortified Alliance system guarding the western approaches."
+		"description": "A heavily fortified fallback system tucked safely behind Hyperion, serving as a strategic reserve rally point for Alliance member fleets out of immediate Federation reach."
 	},
 	{
 		"z": 50,
@@ -2618,7 +2729,7 @@
 				"type": "Terrestrial (Oceanic)",
 				"gravity": "1.0g",
 				"population": "1.5 Billion",
-				"description": "A world of archipelagos and vast, shallow seas."
+				"description": "A sovereign world of archipelagos and vast, shallow seas with a proud maritime and spacefaring tradition."
 			},
 			{
 				"name": "Tidal",
@@ -2632,7 +2743,7 @@
 				"type": "Naval Yard"
 			}
 		],
-		"description": "The Alliance's primary maritime research and ship-building hub."
+		"description": "An independent maritime powerhouse and major ship-building contributor to the Alliance. Situated close to the neutral buffer and recently annexed Veritate, its yards remain on steady alert."
 	},
 	{
 		"z": -37,
@@ -2658,10 +2769,10 @@
 		"bases": [
 			{
 				"name": "Deep Sea Array",
-				"type": "Scanning Grid"
+				"type": "Early-Warning Scanning Grid"
 			}
 		],
-		"description": "A quiet peripheral system used for long-range early warning scans."
+		"description": "A quiet monitoring system watching the jump approaches through Phoebe and the independent buffer systems bordering Federation space."
 	},
 	{
 		"z": -37,
@@ -2678,7 +2789,7 @@
 				"type": "Terrestrial (Temperate)",
 				"gravity": "1.0g",
 				"population": "2.2 Billion",
-				"description": "A highly developed world with diverse biomes and massive industrial zones."
+				"description": "A highly developed independent world with diverse biomes and massive manufacturing zones."
 			},
 			{
 				"name": "Cloud Top",
@@ -2692,7 +2803,7 @@
 				"type": "Trading Hub"
 			}
 		],
-		"description": "A key industrial center for the Alliance of Free Worlds."
+		"description": "A fiercely independent industrial powerhouse whose factories and shipwrights form a major supply backbone for the Alliance pact."
 	},
 	{
 		"z": 46,
@@ -2709,7 +2820,7 @@
 				"type": "Terrestrial (Arid)",
 				"gravity": "0.8g",
 				"population": "80 Million",
-				"description": "A quiet world home to the Alliance's primary archival vaults.",
+				"description": "A quiet world safeguarding historical records, including archives evacuated from Ghienna and other worlds absorbed by the Federation.",
 				"moons": [
 					{
 						"name": "Memory",
@@ -2726,7 +2837,7 @@
 				"orbits": "Memory"
 			}
 		],
-		"description": "The cultural and historical heart of the Alliance's northern reach."
+		"description": "The primary archival and cultural sanctuary of the Alliance's northern reach."
 	},
 	{
 		"z": -32,
@@ -2769,7 +2880,7 @@
 				"type": "Terrestrial (Mountainous)",
 				"gravity": "1.2g",
 				"population": "200 Million",
-				"description": "A world of high peaks and thin atmosphere, used for advanced weapons testing."
+				"description": "A world of high peaks and thin atmosphere, used for joint weapons and propulsion testing."
 			},
 			{
 				"name": "Storm's Eye",
@@ -2780,10 +2891,10 @@
 		"bases": [
 			{
 				"name": "Coeus Testing Range",
-				"type": "Military Facility"
+				"type": "Military Research Facility"
 			}
 		],
-		"description": "A remote system dedicated to advanced military research and development."
+		"description": "A remote system tucked behind the northern front, dedicated to joint Alliance military research and weapons development."
 	},
 	{
 		"z": -18,
@@ -2800,7 +2911,7 @@
 				"type": "Terrestrial (Tropical)",
 				"gravity": "0.9g",
 				"population": "750 Million",
-				"description": "A world of tropical islands and coral reefs, a popular destination for travelers."
+				"description": "A prosperous independent world of tropical islands and coral reefs, popular with travelers and off-duty spacers."
 			},
 			{
 				"name": "Harvest",
@@ -2814,12 +2925,12 @@
 				"type": "Tourism Hub"
 			}
 		],
-		"description": "The premier leisure and agricultural system in the western Alliance space."
+		"description": "A sovereign leisure and agricultural system supplying foodstuffs and shore leave across western Alliance space."
 	},
 	{
 		"z": 8,
 		"id": "castrum_vexilla",
-		"name": "Castrum Vexilla",
+		"name": "Rastaban",
 		"type": "star",
 		"color": "#a0c4ff",
 		"x": 144,
@@ -2827,30 +2938,31 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Vexilla-1",
+				"name": "Rastaban II",
 				"type": "Terrestrial",
 				"gravity": "1.0g",
 				"population": "800 Million (Enslaved)",
-				"description": "A heavy industrial world producing cloning vats and ship components."
+				"description": "A conquered heavy-industry world forced to manufacture cloning hardware, armor plating, and fleet components under constant orbital oversight."
 			},
 			{
-				"name": "Vexilla-2",
+				"name": "Rastaban IV",
 				"type": "Gas Giant",
-				"description": "A source of atmospheric gases for the fleet."
+				"description": "A source of atmospheric gases and fusion fuel for the occupying fleet."
 			}
 		],
 		"bases": [
 			{
-				"name": "Orbital Garrison Prime",
-				"type": "Fortress Station"
+				"name": "Castrum Vexilla",
+				"type": "Orbital Fortress Garrison",
+				"description": "A massive Ombra star-fortress orbiting Rastaban II, serving as a primary fleet muster point and overseeing the planet's forced industrial output."
 			}
 		],
-		"description": "A massive fortress system where the Ombra consolidate their military power."
+		"description": "A conquered industrial system transformed into an Ombra military stronghold, dominated by the colossal orbital garrison Castrum Vexilla."
 	},
 	{
 		"z": 44,
 		"id": "primus_station",
-		"name": "Primus Station",
+		"name": "Talitha",
 		"type": "star",
 		"color": "#3b82f6",
 		"x": 103,
@@ -2858,25 +2970,26 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Primus-Alpha",
+				"name": "Talitha Prime",
 				"type": "Terrestrial",
 				"gravity": "1.1g",
 				"population": "1.5 Billion (Enslaved)",
-				"description": "The primary agricultural world for the Ombra fleet, heavily monitored from orbit."
+				"description": "A conquered breadbasket world forced to supply food quotas for the Ombra fleets, monitored relentlessly from orbit."
 			}
 		],
 		"bases": [
 			{
-				"name": "Vanguard Reach",
-				"type": "Orbital Command"
+				"name": "Primus Station",
+				"type": "Orbital Command & Staging Hub",
+				"description": "A formidable Ombra command station coordinating supply levies from Talitha Prime and staging westward fleet deployments."
 			}
 		],
-		"description": "The staging ground for Ombra incursions into neighboring sectors."
+		"description": "Once an independent agricultural colony, Talitha now feeds the Ombra war machine under the shadow of Primus Station."
 	},
 	{
 		"z": 4,
 		"id": "vexilla_secundus",
-		"name": "Vexilla Secundus",
+		"name": "Dschubba",
 		"type": "star",
 		"color": "#a0c4ff",
 		"x": 256,
@@ -2884,23 +2997,24 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Secundus-A",
+				"name": "Dschubba II",
 				"type": "Barren",
-				"description": "A rocky world used for live-fire military exercises."
+				"description": "A scarred rocky world repurposed by the Ombra for live-fire orbital drills and ground-assault exercises."
 			}
 		],
 		"bases": [
 			{
-				"name": "Observation Post IV",
-				"type": "Sentry Station"
+				"name": "Vexilla Proving Grounds",
+				"type": "Orbital Training & Sentry Fortress",
+				"description": "An austere Ombra training station where newly decanted clone cohorts undergo live-fire conditioning before assignment to front-line warships."
 			}
 		],
-		"description": "A training system for Ombra warriors, where clone batches are battle-hardened."
+		"description": "An uninhabited system repurposed by the Ombra into a live-fire proving ground for hardening new warrior cohorts."
 	},
 	{
 		"z": 42,
 		"id": "praetoria",
-		"name": "Praetoria",
+		"name": "Mirfak",
 		"type": "star",
 		"color": "#e66100",
 		"x": 289,
@@ -2908,25 +3022,26 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Praetoria-1",
+				"name": "Mirfak III",
 				"type": "Terrestrial",
 				"gravity": "1.02g",
 				"population": "2.1 Billion (Enslaved)",
-				"description": "A world dedicated to the production of high-tech weaponry for the fleet."
+				"description": "A conquered high-tech manufacturing world forced to fabricate advanced weaponry and warship systems for the occupying fleet."
 			}
 		],
 		"bases": [
 			{
 				"name": "The Praetorian Shield",
-				"type": "Orbital Fortress"
+				"type": "Orbital Fortress",
+				"description": "The headquarters of the Primus Vexillarius elite guard, hovering in high orbit above Mirfak III to protect its munitions output and crush dissent."
 			}
 		],
-		"description": "Home to the elite guard of the Primus Vexillarius fleet."
+		"description": "A conquered high-technology system whose subjugated factories arm the Ombra elite guard stationed aboard The Praetorian Shield."
 	},
 	{
 		"z": -8,
 		"id": "ocularis",
-		"name": "Ocularis",
+		"name": "Zuben",
 		"type": "star",
 		"color": "#3b82f6",
 		"x": 50,
@@ -2934,23 +3049,24 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Ocularis-Eye",
+				"name": "Zuben III",
 				"type": "Ice Giant",
-				"description": "A cold giant whose moons house massive sensor arrays."
+				"description": "A cold ice giant whose outer moons host concealed Ombra long-range sensor arrays."
 			}
 		],
 		"bases": [
 			{
-				"name": "Deep Space Array",
-				"type": "Intelligence Hub"
+				"name": "Ocularis Array",
+				"type": "Orbital Intelligence Hub",
+				"description": "The Ombra's central reconnaissance citadel, tracking jump-lane traffic and military movements along the Federation and Maestian approaches."
 			}
 		],
-		"description": "The eyes and ears of the Ombra fleet, monitoring hyperlane traffic for light years."
+		"description": "An uninhabited ice-giant system turned into the eyes and ears of the Ombra fleet through the sprawling Ocularis Array."
 	},
 	{
 		"z": 29,
 		"id": "golgotha",
-		"name": "Golgotha",
+		"name": "Alhena",
 		"type": "star",
 		"color": "#dc3545",
 		"x": 88,
@@ -2958,25 +3074,30 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Golgotha Prime",
+				"name": "Alhena Prime",
 				"type": "Terrestrial",
 				"gravity": "1.2g",
 				"population": "3.5 Billion (Enslaved)",
-				"description": "A harsh world of mines and factories, under constant orbital bombardment if quotas aren't met."
+				"description": "Darkly nicknamed 'Golgotha' by spacers across the galaxy, Alhena Prime is a brutalized world of strip-mines and foundries punished with orbital strikes whenever quotas slip."
 			}
 		],
 		"bases": [
 			{
 				"name": "Executioner's Watch",
-				"type": "Orbital Sentry"
+				"type": "Orbital Suppression Fortress",
+				"description": "A grim bombardment platform kept permanently locked on Alhena Prime's industrial centers to enforce absolute obedience.",
+				"orbits": "Alhena Prime"
 			}
 		],
-		"description": "A system synonymous with the Ombra's brutality and absolute rule."
+		"description": "A heavily populated mining world broken by Ombra occupation; its notorious brutality under Executioner's Watch has earned the planet the grim nickname 'Golgotha,' while Iron Underground sabotage cells quietly work beneath the quotas.",
+		"systemModel": {
+			"suppressProceduralBodies": true
+		}
 	},
 	{
 		"z": -24,
 		"id": "subjugatio",
-		"name": "Subjugatio",
+		"name": "Lesath",
 		"type": "star",
 		"color": "#ffbe6f",
 		"x": 100,
@@ -2984,25 +3105,26 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Sub-1",
+				"name": "Lesath II",
 				"type": "Terrestrial",
 				"gravity": "0.95g",
 				"population": "500 Million (Enslaved)",
-				"description": "A newly conquered world currently being integrated into the Ombra labor machine."
+				"description": "A recently conquered colony world being systematically dismantled and folded into the Ombra labor economy."
 			}
 		],
 		"bases": [
 			{
 				"name": "Conversion Platform Alpha",
-				"type": "Re-education Hub"
+				"type": "Orbital Pacification Hub",
+				"description": "An imposing Ombra pacification station overseeing planetary occupation garrisons, forced relocations, and labor-quota enforcement on Lesath II."
 			}
 		],
-		"description": "A system where the Ombra break the will of newly conquered populations."
+		"description": "A recently subjugated border system near Shaula where active Lesath Insurgents continue resisting Ombra pacification sweeps from fortified underground redoubts."
 	},
 	{
 		"z": -23,
 		"id": "fronteira",
-		"name": "Fronteira",
+		"name": "Acrab",
 		"type": "star",
 		"color": "#dc3545",
 		"x": -24,
@@ -3010,23 +3132,24 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Front-A",
+				"name": "Acrab Major",
 				"type": "Gas Giant",
-				"description": "A resource-rich giant on the edge of Ombra control."
+				"description": "A resource-rich gas giant on the western edge of Ombra control, fueling forward patrol squadrons."
 			}
 		],
 		"bases": [
 			{
 				"name": "Border Watch",
-				"type": "Fleet Anchorage"
+				"type": "Forward Fleet Anchorage",
+				"description": "A heavily fortified Ombra naval anchorage watching the direct jump corridor to Maestia's Titan Forge, where border tensions have escalated sharply in recent years."
 			}
 		],
-		"description": "The westernmost reach of the Ombra fleet, guarding the boundary of their expansion."
+		"description": "The westernmost system held by the Ombra fleet, guarding their tense and increasingly volatile frontier with the Empire of Maestia."
 	},
 	{
 		"z": -49,
 		"id": "clonus_hub",
-		"name": "Clonus Hub",
+		"name": "Cebalrai",
 		"type": "star",
 		"color": "#a0c4ff",
 		"x": 46,
@@ -3034,20 +3157,21 @@
 		"faction": "ombra",
 		"planets": [
 			{
-				"name": "Clonus-Prime",
+				"name": "Cebalrai II",
 				"type": "Terrestrial",
 				"gravity": "1.0g",
 				"population": "Clone Batches 01-99",
-				"description": "The planetary surface is restricted entirely to cloning facilities and warrior growth chambers."
+				"description": "Cleared of all civilian settlement after conquest, Cebalrai II's surface is now restricted entirely to fortified cloning complexes and warrior growth chambers."
 			}
 		],
 		"bases": [
 			{
 				"name": "The Great Vat",
-				"type": "Orbital Cloning Center"
+				"type": "Orbital Cloning Center",
+				"description": "The biological nerve center of the Primus Vexillarius, managing genetic templates and orbital decanting chambers that replenish the aging Ombra warrior pool."
 			}
 		],
-		"description": "The biological heart of the Ombra, where the aging warrior pool is renewed through advanced technology."
+		"description": "A tightly sealed system repurposed into the biological heart of the Ombra, where The Great Vat and Cebalrai II's surface chambers sustain the fleet's clone lineages."
 	},
 	{
 		"z": 0,
