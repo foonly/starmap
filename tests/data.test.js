@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import {
+	VALID_STAR_CLASSES,
+	getStarClassColor,
+} from "../src/constants/stars.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const loadJson = (name) =>
@@ -50,6 +54,28 @@ describe("dataset integrity", () => {
 			assert.ok(
 				VALID_SYSTEM_TYPES.has(s.type),
 				`System ${s.id} has invalid type: ${s.type}`,
+			);
+			assert.ok(
+				VALID_STAR_CLASSES.has(s.starClass),
+				`System ${s.id} has invalid starClass: ${s.starClass}`,
+			);
+			if (s.type === "black_hole") {
+				assert.equal(
+					s.starClass,
+					"BH",
+					`Black hole ${s.id} must have starClass 'BH'`,
+				);
+			} else {
+				assert.notEqual(
+					s.starClass,
+					"BH",
+					`Star ${s.id} must not have starClass 'BH'`,
+				);
+			}
+			assert.equal(
+				s.color,
+				getStarClassColor(s.starClass, s.type),
+				`System ${s.id} color (${s.color}) must match class ${s.starClass}`,
 			);
 			assert.ok(
 				typeof s.x === "number" && !Number.isNaN(s.x),

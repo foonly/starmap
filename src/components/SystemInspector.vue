@@ -14,6 +14,7 @@ import {
 	ChevronUp,
 } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
+import { getStarClassInfo } from "../constants/stars.js";
 import {
 	calculateDistanceLY,
 	validateLaneClass,
@@ -119,6 +120,15 @@ const isDestination = computed(
 const expandedMoons = ref({});
 const expandedPOIs = ref({});
 
+const starClassBadge = computed(() => {
+	if (!props.system) return "";
+	const info = getStarClassInfo(props.system.starClass, props.system.type);
+	if (info) return info.badge;
+	return props.system.type === "black_hole"
+		? "GRAVITATIONAL ANOMALY"
+		: "STELLAR BODY";
+});
+
 const baseOrbitLabels = computed(() => {
 	if (!props.system) return [];
 	return resolveBaseHosts(props.system).map(formatBaseOrbitLabel);
@@ -204,11 +214,7 @@ const togglePOIs = (planetIdx) => {
 						<span
 							class="text-[10px] tracking-widest font-mono text-slate-500 dark:text-slate-400 uppercase font-bold"
 						>
-							{{
-								system.type === "black_hole"
-									? "GRAVITATIONAL ANOMALY"
-									: "STELLAR BODY"
-							}}
+							{{ starClassBadge }}
 						</span>
 					</div>
 					<h2

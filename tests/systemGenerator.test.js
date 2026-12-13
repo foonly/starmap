@@ -162,6 +162,27 @@ describe("generateSystemModel", () => {
 		assert.equal(model.bases[0].parentBodyKey, "planet:0");
 	});
 
+	it("scales default star radius by spectral class from O giants down to D white dwarfs", () => {
+		const order = ["O", "B", "A", "F", "G", "K", "M", "L", "D"];
+		const radii = order.map(
+			(starClass) =>
+				generateSystemModel({
+					id: `size_test_${starClass}`,
+					name: `Test ${starClass}`,
+					type: "star",
+					starClass,
+					planets: [],
+					bases: [],
+				}).star.radius,
+		);
+		for (let i = 1; i < radii.length; i++) {
+			assert.ok(
+				radii[i - 1] > radii[i],
+				`Expected ${order[i - 1]} (${radii[i - 1]}) > ${order[i]} (${radii[i]})`,
+			);
+		}
+	});
+
 	it("places jump lanes in close-in orbits inside the innermost planet with unit direction vectors", () => {
 		const sol = systems.find((s) => s.id === "sol");
 		const model = generateSystemModel(sol, { systems, connections });

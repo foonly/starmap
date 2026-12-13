@@ -7,6 +7,7 @@ import SystemView from "./components/SystemView.vue";
 import ControlPanel from "./components/ControlPanel.vue";
 import SystemInspector from "./components/SystemInspector.vue";
 import { findShortestPath, filterSystems } from "./utils/pathfinding.js";
+import { DEFAULT_STAR_CLASS, getStarClassColor } from "./constants/stars.js";
 import {
 	parseRouteHash,
 	formatRouteHash,
@@ -253,7 +254,8 @@ const handleAddSystem = () => {
 		id: newId,
 		name: "New System",
 		type: "star",
-		color: "#ffffff",
+		starClass: DEFAULT_STAR_CLASS,
+		color: getStarClassColor(DEFAULT_STAR_CLASS, "star"),
 		x: 0,
 		y: 0,
 		z: 0,

@@ -4,6 +4,8 @@
  * while honoring optional override fields on the system, planets, moons, and bases.
  */
 
+import { getStarClassRadius } from "../constants/stars.js";
+
 export function hashString(str = "") {
 	let h = 2166136261 >>> 0;
 	for (let i = 0; i < str.length; i++) {
@@ -353,12 +355,13 @@ export function generateSystemModel(system, options = {}) {
 	const isBlackHole = system.type === "black_hole";
 	const overrides = system.systemModel || {};
 
+	const baseStarRadius = getStarClassRadius(system.starClass, system.type);
 	const starRadius =
 		typeof overrides.starRadius === "number"
 			? overrides.starRadius
 			: isBlackHole
-				? 11
-				: 10.5;
+				? baseStarRadius
+				: Math.round(baseStarRadius * randRange(rng, 0.95, 1.05) * 10) / 10;
 
 	const star = {
 		bodyKey: "star",

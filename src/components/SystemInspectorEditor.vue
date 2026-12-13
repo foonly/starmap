@@ -2,6 +2,11 @@
 import { computed } from "vue";
 import { X, AlertTriangle, Sparkles } from "lucide-vue-next";
 import { bakeSystemModel } from "../utils/systemGenerator.js";
+import {
+	DEFAULT_STAR_CLASS,
+	STAR_CLASS_OPTIONS,
+	getStarClassColor,
+} from "../constants/stars.js";
 
 const props = defineProps({
 	system: {
@@ -37,6 +42,29 @@ const handleInputChange = (field, value) => {
 	emit("update-system", {
 		...props.system,
 		[field]: value,
+	});
+};
+
+const handleTypeChange = (nextType) => {
+	const nextStarClass =
+		nextType === "black_hole"
+			? "BH"
+			: props.system.starClass && props.system.starClass !== "BH"
+				? props.system.starClass
+				: DEFAULT_STAR_CLASS;
+	emit("update-system", {
+		...props.system,
+		type: nextType,
+		starClass: nextStarClass,
+		color: getStarClassColor(nextStarClass, nextType),
+	});
+};
+
+const handleStarClassChange = (nextClass) => {
+	emit("update-system", {
+		...props.system,
+		starClass: nextClass,
+		color: getStarClassColor(nextClass, "star"),
 	});
 };
 
@@ -304,7 +332,7 @@ const availableSystemsToConnect = computed(() => {
 						>
 						<select
 							:value="system.type"
-							@change="handleInputChange('type', $event.target.value)"
+							@change="handleTypeChange($event.target.value)"
 							class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition-colors"
 						>
 							<option value="star">Star</option>
@@ -314,23 +342,35 @@ const availableSystemsToConnect = computed(() => {
 					<div>
 						<label
 							class="text-[10px] font-mono text-slate-500 uppercase block mb-1"
-							>Color</label
+							>Star Class</label
 						>
-						<div class="flex gap-2">
-							<input
-								type="color"
-								:value="system.color"
-								@input="handleInputChange('color', $event.target.value)"
-								aria-label="System color picker"
-								class="w-10 h-9 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded cursor-pointer"
-							/>
-							<input
-								type="text"
-								:value="system.color"
-								@input="handleInputChange('color', $event.target.value)"
-								aria-label="System color hex"
-								class="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-[10px] font-mono focus:border-blue-500 outline-none transition-colors uppercase"
-							/>
+						<div class="flex items-center gap-2">
+							<span
+								class="w-4 h-4 rounded-full shrink-0 border border-slate-300 dark:border-slate-600"
+								:style="{ backgroundColor: system.color }"
+								:title="system.color"
+							></span>
+							<select
+								v-if="system.type !== 'black_hole'"
+								:value="system.starClass || DEFAULT_STAR_CLASS"
+								@change="handleStarClassChange($event.target.value)"
+								aria-label="Star classification"
+								class="flex-1 min-w-0 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2 text-xs focus:border-blue-500 outline-none transition-colors"
+							>
+								<option
+									v-for="opt in STAR_CLASS_OPTIONS"
+									:key="opt.code"
+									:value="opt.code"
+								>
+									{{ opt.label }}
+								</option>
+							</select>
+							<div
+								v-else
+								class="flex-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-2 text-xs font-mono text-slate-500 dark:text-slate-400"
+							>
+								BH — Black Hole
+							</div>
 						</div>
 					</div>
 				</div>
