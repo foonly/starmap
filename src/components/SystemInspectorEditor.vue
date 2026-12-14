@@ -6,6 +6,7 @@ import {
 	DEFAULT_STAR_CLASS,
 	STAR_CLASS_OPTIONS,
 	getStarClassColor,
+	getStarClassRadius,
 } from "../constants/stars.js";
 
 const props = defineProps({
@@ -216,6 +217,10 @@ const updateSystemModel = (patch) => {
 		},
 	});
 };
+
+const defaultStarRadius = computed(() =>
+	getStarClassRadius(props.system.starClass, props.system.type),
+);
 
 const handleStarRadiusChange = (raw) => {
 	const next = { ...(props.system.systemModel || {}) };
@@ -495,7 +500,7 @@ const availableSystemsToConnect = computed(() => {
 						min="3"
 						:value="system.systemModel?.starRadius ?? ''"
 						@input="handleStarRadiusChange($event.target.value)"
-						placeholder="Auto (10.5)"
+						:placeholder="`Auto (${defaultStarRadius})`"
 						class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-1.5 text-[10px] focus:border-cyan-500 outline-none"
 					/>
 				</div>

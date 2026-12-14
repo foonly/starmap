@@ -8,6 +8,7 @@ import {
 } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { Minimize2, ZoomIn, ZoomOut, Compass } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
+import { getGalaxyStarScale } from "../constants/stars.js";
 import {
 	GALAXY_CENTER,
 	DEFAULT_CAMERA_POS,
@@ -120,7 +121,20 @@ let factionsGroup = null;
 let indicatorsGroup = null;
 
 // Tracked dynamic objects
-const systemEntries = new Map(); // id -> { group, hitMesh, coreMesh, haloSprite, dropLine, anchorDot, labelObj, labelEl, worldPos }
+const STAR_BASE_RADIUS = 2.8;
+const BH_BASE_RADIUS = 6.5;
+const STAR_BASE_HALO = 16;
+const BH_BASE_HALO = 28;
+
+const getHitScale = (isBH, sizeScale) =>
+	isBH ? Math.max(1.5, sizeScale * 1.5) : Math.max(1.0, sizeScale * 0.9);
+
+const getLabelYOffset = (isBH, sizeScale) =>
+	isBH
+		? Math.max(10, BH_BASE_RADIUS * sizeScale + 6.5)
+		: Math.max(6.2, STAR_BASE_RADIUS * sizeScale + 5.2);
+
+const systemEntries = new Map(); // id -> { group, hitMesh, coreMesh, haloSprite, accretionMesh, dropLine, anchorDot, labelObj, labelEl, worldPos, sizeScale }
 const factionEntries = new Map(); // id -> { labelObj, labelEl, worldPos }
 const laneEntries = []; // { line, conn, inRoute }
 const routePulses = []; // { sprite, start, end, phase, speed }
@@ -292,12 +306,13 @@ const createSystemEntry = (star) => {
 	group.position.copy(worldPos);
 
 	const isBH = star.type === "black_hole";
+	const sizeScale = getGalaxyStarScale(star);
 
 	// Invisible hit sphere for comfortable raycast picking
 	const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 	const hitMesh = new THREE.Mesh(hitGeo, hitMat);
 	hitMesh.userData.systemId = star.id;
-	hitMesh.scale.setScalar(isBH ? 1.5 : 1.0);
+	hitMesh.scale.setScalar(getHitScale(isBH, sizeScale));
 	group.add(hitMesh);
 
 	// Central celestial body
@@ -308,6 +323,7 @@ const createSystemEntry = (star) => {
 		opacity: 1,
 	});
 	const coreMesh = new THREE.Mesh(isBH ? blackHoleGeo : starGeo, coreMat);
+	coreMesh.scale.setScalar(sizeScale);
 	let spinSpeed = 0;
 	if (!isBH) {
 		let hash = 0;
@@ -334,7 +350,7 @@ const createSystemEntry = (star) => {
 		depthWrite: false,
 	});
 	const haloSprite = new THREE.Sprite(haloMat);
-	const haloSize = isBH ? 28 : 16;
+	const haloSize = (isBH ? BH_BASE_HALO : STAR_BASE_HALO) * sizeScale;
 	haloSprite.scale.set(haloSize, haloSize, 1);
 	group.add(haloSprite);
 
@@ -350,6 +366,7 @@ const createSystemEntry = (star) => {
 		accretionMesh = new THREE.Mesh(accretionGeo, accMat);
 		accretionMesh.rotation.x = Math.PI * 0.42;
 		accretionMesh.rotation.y = 0.25;
+		accretionMesh.scale.setScalar(sizeScale);
 		group.add(accretionMesh);
 	}
 
@@ -386,7 +403,7 @@ const createSystemEntry = (star) => {
 		: "starmap-label starmap-label-star";
 	labelEl.textContent = star.name;
 	const labelObj = new CSS2DObject(labelEl);
-	labelObj.position.set(0, isBH ? 13 : 8, 0);
+	labelObj.position.set(0, getLabelYOffset(isBH, sizeScale), 0);
 	group.add(labelObj);
 
 	systemsGroup.add(group);
@@ -394,6 +411,7 @@ const createSystemEntry = (star) => {
 		id: star.id,
 		type: star.type,
 		color: star.color,
+		sizeScale,
 		spinSpeed,
 		group,
 		hitMesh,
@@ -446,6 +464,18 @@ const syncSystems = () => {
 				entry.anchorDot.material.color.copy(col);
 			}
 
+			// Update visual size if spectral class or custom starRadius changed
+			const nextSizeScale = getGalaxyStarScale(star);
+			if (entry.sizeScale !== nextSizeScale) {
+				const isBH = star.type === "black_hole";
+				entry.sizeScale = nextSizeScale;
+				entry.hitMesh.scale.setScalar(getHitScale(isBH, nextSizeScale));
+				entry.labelObj.position.y = getLabelYOffset(isBH, nextSizeScale);
+				if (entry.accretionMesh) {
+					entry.accretionMesh.scale.setScalar(nextSizeScale);
+				}
+			}
+
 			if (entry.labelEl.textContent !== star.name) {
 				entry.labelEl.textContent = star.name;
 			}
@@ -475,11 +505,15 @@ const updateSystemVisualStates = () => {
 		const isBeingDragged = draggedSystemId === id;
 		const isBH = entry.type === "black_hole";
 
-		const baseScale = isSelected ? 1.35 : isHovered ? 1.2 : 1.0;
-		entry.coreMesh.scale.setScalar(baseScale);
+		const sizeScale = entry.sizeScale ?? 1.0;
+		const interactionScale = isSelected ? 1.35 : isHovered ? 1.2 : 1.0;
+		entry.coreMesh.scale.setScalar(sizeScale * interactionScale);
 		entry.coreMesh.material.opacity = isMatched ? 1.0 : 0.16;
 
-		const haloSize = (isBH ? 28 : 16) * (isSelected || isHovered ? 1.3 : 1.0);
+		const haloSize =
+			(isBH ? BH_BASE_HALO : STAR_BASE_HALO) *
+			sizeScale *
+			(isSelected || isHovered ? 1.3 : 1.0);
 		entry.haloSprite.scale.set(haloSize, haloSize, 1);
 		entry.haloSprite.material.opacity = isMatched
 			? isBH
@@ -983,8 +1017,8 @@ onMounted(() => {
 	// Create shared geometries & textures
 	glowTexture = createGlowTexture();
 	starTexture = createStarTexture();
-	starGeo = new THREE.SphereGeometry(2.8, 24, 24);
-	blackHoleGeo = new THREE.SphereGeometry(6.5, 20, 20);
+	starGeo = new THREE.SphereGeometry(STAR_BASE_RADIUS, 24, 24);
+	blackHoleGeo = new THREE.SphereGeometry(BH_BASE_RADIUS, 20, 20);
 	hitGeo = new THREE.SphereGeometry(12, 10, 10);
 	anchorGeo = new THREE.RingGeometry(1.6, 2.5, 20);
 	anchorGeo.rotateX(-Math.PI / 2);

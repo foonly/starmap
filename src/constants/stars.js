@@ -121,3 +121,37 @@ export function getStarClassRadius(starClass, type = "star") {
 	const info = getStarClassInfo(starClass, type);
 	return info ? info.radius : STAR_CLASSES[DEFAULT_STAR_CLASS].radius;
 }
+
+export const GALAXY_STAR_SCALE_EXPONENT = 0.75;
+export const GALAXY_STAR_MIN_SCALE = 0.42;
+export const GALAXY_STAR_MAX_SCALE = 2.0;
+
+/**
+ * Returns a relative visual scale multiplier for rendering a system's star or
+ * black hole on the 3D galaxy map (1.0 for a Class G yellow dwarf or default
+ * black hole). Honors an explicit `systemModel.starRadius` override when set,
+ * otherwise uses the spectral class default radius.
+ */
+export function getGalaxyStarScale(system) {
+	if (!system) return 1;
+	const isBH = system.type === "black_hole";
+	const referenceRadius = isBH
+		? STAR_CLASSES.BH.radius
+		: STAR_CLASSES[DEFAULT_STAR_CLASS].radius;
+	const overrideRadius = system.systemModel?.starRadius;
+	const effectiveRadius =
+		typeof overrideRadius === "number" &&
+		Number.isFinite(overrideRadius) &&
+		overrideRadius > 0
+			? overrideRadius
+			: getStarClassRadius(system.starClass, system.type);
+
+	const rawScale = Math.pow(
+		effectiveRadius / referenceRadius,
+		GALAXY_STAR_SCALE_EXPONENT,
+	);
+	return Math.min(
+		GALAXY_STAR_MAX_SCALE,
+		Math.max(GALAXY_STAR_MIN_SCALE, rawScale),
+	);
+}
