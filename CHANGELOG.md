@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.20.0 (2026-12-14)
+
+#### Features
+
+- starmap: implement dynamic star scaling based on spectral class and radius (b4c7603)
+
 ## 1.19.0 (2026-12-13)
 
 #### Features
