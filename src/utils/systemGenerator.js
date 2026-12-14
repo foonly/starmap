@@ -4,7 +4,7 @@
  * while honoring optional override fields on the system, planets, moons, and bases.
  */
 
-import { getStarClassRadius } from "../constants/stars.js";
+import { getStarClassRadius, getStarColor } from "../constants/stars.js";
 
 export function hashString(str = "") {
 	let h = 2166136261 >>> 0;
@@ -367,7 +367,7 @@ export function generateSystemModel(system, options = {}) {
 		bodyKey: "star",
 		name: system.name || "Unknown Star",
 		type: isBlackHole ? "black_hole" : "star",
-		color: isBlackHole ? "#020617" : system.color || "#ffffff",
+		color: isBlackHole ? "#020617" : getStarColor(system),
 		radius: starRadius,
 		isBlackHole,
 	};

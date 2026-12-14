@@ -7,6 +7,7 @@ import {
 	STAR_CLASSES,
 	GALAXY_STAR_MIN_SCALE,
 	GALAXY_STAR_MAX_SCALE,
+	getStarColor,
 	getGalaxyStarScale,
 } from "../src/constants/stars.js";
 
@@ -14,6 +15,25 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const systems = JSON.parse(
 	readFileSync(join(__dirname, "../src/data/systems.json"), "utf8"),
 );
+
+describe("getStarColor", () => {
+	it("derives star and black hole colors from spectral classification", () => {
+		assert.equal(
+			getStarColor({ type: "star", starClass: "O" }),
+			STAR_CLASSES.O.color,
+		);
+		assert.equal(
+			getStarColor({ type: "star", starClass: "M" }),
+			STAR_CLASSES.M.color,
+		);
+		assert.equal(
+			getStarColor({ type: "black_hole", starClass: "BH" }),
+			STAR_CLASSES.BH.color,
+		);
+		assert.equal(getStarColor({ type: "star" }), STAR_CLASSES.G.color);
+		assert.equal(getStarColor(null), STAR_CLASSES.G.color);
+	});
+});
 
 describe("getGalaxyStarScale", () => {
 	it("returns 1 for default Class G stars and default black holes", () => {

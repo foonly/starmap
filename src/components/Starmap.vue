@@ -8,7 +8,7 @@ import {
 } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import { Minimize2, ZoomIn, ZoomOut, Compass } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
-import { getGalaxyStarScale } from "../constants/stars.js";
+import { getGalaxyStarScale, getStarColor } from "../constants/stars.js";
 import {
 	GALAXY_CENTER,
 	DEFAULT_CAMERA_POS,
@@ -204,7 +204,7 @@ const onWindowBlur = () => {
 
 const isDarkTheme = () => props.theme !== "light";
 
-const getSceneBgColor = () => (isDarkTheme() ? 0x030712 : 0x334155);
+const getSceneBgColor = () => (isDarkTheme() ? 0x030712 : 0x0b1120);
 
 const updatePointerNDC = (e) => {
 	if (!containerRef.value) return false;
@@ -306,6 +306,7 @@ const createSystemEntry = (star) => {
 	group.position.copy(worldPos);
 
 	const isBH = star.type === "black_hole";
+	const starColor = getStarColor(star);
 	const sizeScale = getGalaxyStarScale(star);
 
 	// Invisible hit sphere for comfortable raycast picking
@@ -317,7 +318,7 @@ const createSystemEntry = (star) => {
 
 	// Central celestial body
 	const coreMat = new THREE.MeshBasicMaterial({
-		color: isBH ? 0x020617 : new THREE.Color(star.color || "#ffffff"),
+		color: isBH ? 0x020617 : new THREE.Color(starColor),
 		map: isBH ? null : starTexture,
 		transparent: true,
 		opacity: 1,
@@ -343,7 +344,7 @@ const createSystemEntry = (star) => {
 	// Additive radial glow sprite
 	const haloMat = new THREE.SpriteMaterial({
 		map: glowTexture,
-		color: isBH ? 0xffffff : new THREE.Color(star.color || "#ffffff"),
+		color: isBH ? 0xffffff : new THREE.Color(starColor),
 		transparent: true,
 		opacity: isBH ? 0.85 : 0.75,
 		blending: THREE.AdditiveBlending,
@@ -376,7 +377,7 @@ const createSystemEntry = (star) => {
 		new THREE.Vector3(0, -worldPos.y, 0),
 	]);
 	const dropMat = new THREE.LineBasicMaterial({
-		color: isDarkTheme() ? 0x475569 : 0x94a3b8,
+		color: isDarkTheme() ? 0x475569 : 0x64748b,
 		transparent: true,
 		opacity: 0.4,
 		depthWrite: false,
@@ -386,7 +387,7 @@ const createSystemEntry = (star) => {
 
 	// Small anchor ring lying flat on the galactic reference plane
 	const anchorMat = new THREE.MeshBasicMaterial({
-		color: isBH ? 0xffffff : new THREE.Color(star.color || "#ffffff"),
+		color: isBH ? 0xffffff : new THREE.Color(starColor),
 		transparent: true,
 		opacity: 0.28,
 		side: THREE.DoubleSide,
@@ -410,7 +411,7 @@ const createSystemEntry = (star) => {
 	return {
 		id: star.id,
 		type: star.type,
-		color: star.color,
+		color: starColor,
 		sizeScale,
 		spinSpeed,
 		group,
@@ -455,10 +456,11 @@ const syncSystems = () => {
 			posAttr.needsUpdate = true;
 			entry.anchorDot.position.set(0, -worldPos.y, 0);
 
-			// Update color if changed
-			if (entry.color !== star.color && star.type !== "black_hole") {
-				entry.color = star.color;
-				const col = new THREE.Color(star.color || "#ffffff");
+			// Update color if spectral class changed
+			const nextColor = getStarColor(star);
+			if (entry.color !== nextColor && star.type !== "black_hole") {
+				entry.color = nextColor;
+				const col = new THREE.Color(nextColor);
 				entry.coreMesh.material.color.copy(col);
 				entry.haloSprite.material.color.copy(col);
 				entry.anchorDot.material.color.copy(col);
@@ -531,7 +533,7 @@ const updateSystemVisualStates = () => {
 			entry.dropLine.material.opacity = 0.95;
 		} else {
 			entry.dropLine.material.color.setHex(
-				isSelected || isHovered ? 0x38bdf8 : dark ? 0x475569 : 0x94a3b8,
+				isSelected || isHovered ? 0x38bdf8 : dark ? 0x475569 : 0x64748b,
 			);
 			entry.dropLine.material.opacity = isMatched
 				? isSelected || isHovered
@@ -622,7 +624,7 @@ const syncLanes = () => {
 		const mat = new THREE.LineBasicMaterial({
 			color: new THREE.Color(colorHex),
 			transparent: true,
-			opacity: inRoute ? 1.0 : dark ? 0.72 : 0.82,
+			opacity: inRoute ? 1.0 : dark ? 0.72 : 0.76,
 			depthWrite: false,
 		});
 
@@ -644,11 +646,11 @@ const updateLaneHoverStates = () => {
 			continue;
 		}
 		if (!hoverId) {
-			entry.line.material.opacity = dark ? 0.72 : 0.82;
+			entry.line.material.opacity = dark ? 0.72 : 0.76;
 		} else if (entry.conn.from === hoverId || entry.conn.to === hoverId) {
 			entry.line.material.opacity = 1.0;
 		} else {
-			entry.line.material.opacity = dark ? 0.1 : 0.16;
+			entry.line.material.opacity = dark ? 0.1 : 0.12;
 		}
 	}
 };
@@ -1210,7 +1212,7 @@ watch(
 <template>
 	<div
 		ref="containerRef"
-		class="w-full h-full z-0 isolate select-none outline-none relative bg-slate-700 dark:bg-space-950 transition-colors duration-200 overflow-hidden"
+		class="w-full h-full z-0 isolate select-none outline-none relative bg-slate-950 dark:bg-space-950 transition-colors duration-200 overflow-hidden"
 	>
 		<!-- Edit Mode 3D Hint -->
 		<div
@@ -1302,7 +1304,7 @@ watch(
 	white-space: nowrap;
 	pointer-events: none;
 	user-select: none;
-	color: rgba(148, 163, 184, 0.35);
+	color: rgba(148, 163, 184, 0.26);
 }
 
 .dark .starmap-faction-label {

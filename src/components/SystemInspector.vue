@@ -14,7 +14,7 @@ import {
 	ChevronUp,
 } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
-import { getStarClassInfo } from "../constants/stars.js";
+import { getStarClassInfo, getStarColor } from "../constants/stars.js";
 import {
 	calculateDistanceLY,
 	validateLaneClass,
@@ -120,6 +120,8 @@ const isDestination = computed(
 const expandedMoons = ref({});
 const expandedPOIs = ref({});
 
+const starColor = computed(() => getStarColor(props.system));
+
 const starClassBadge = computed(() => {
 	if (!props.system) return "";
 	const info = getStarClassInfo(props.system.starClass, props.system.type);
@@ -209,7 +211,7 @@ const togglePOIs = (planetIdx) => {
 					<div class="flex items-center gap-2 mb-1">
 						<span
 							class="w-3 h-3 rounded-full inline-block animate-pulse shrink-0 ring-1 ring-slate-900/15 dark:ring-0"
-							:style="{ backgroundColor: system.color }"
+							:style="{ backgroundColor: starColor }"
 						></span>
 						<span
 							class="text-[10px] tracking-widest font-mono text-slate-500 dark:text-slate-400 uppercase font-bold"
@@ -260,14 +262,10 @@ const togglePOIs = (planetIdx) => {
 					<!-- Faction Badge -->
 					<div
 						v-if="faction"
-						class="p-3 rounded-lg border flex items-center gap-3 bg-slate-50/60 dark:bg-slate-950/20 border-slate-200 dark:border-[color:var(--sys-color-faint)]"
-						:style="{
-							'--sys-color': system.color,
-							'--sys-color-faint': `color-mix(in srgb, ${system.color} 20%, transparent)`,
-						}"
+						class="p-3 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center gap-3 bg-slate-50/60 dark:bg-slate-950/20"
 					>
 						<Shield
-							class="w-5 h-5 shrink-0 text-slate-500 dark:text-[color:var(--sys-color)]"
+							class="w-5 h-5 shrink-0 text-slate-600 dark:text-slate-300"
 						/>
 						<div>
 							<div
@@ -276,7 +274,7 @@ const togglePOIs = (planetIdx) => {
 								CONTROLLING REGIME
 							</div>
 							<div
-								class="text-sm font-bold tracking-wide text-slate-800 dark:text-[color:var(--sys-color)]"
+								class="text-sm font-bold tracking-wide text-slate-800 dark:text-slate-100"
 							>
 								{{ faction.name }}
 							</div>
@@ -702,7 +700,7 @@ const togglePOIs = (planetIdx) => {
 								<div class="flex items-center gap-2.5">
 									<span
 										class="w-2 h-2 rounded-full inline-block shrink-0 ring-1 ring-slate-900/15 dark:ring-0"
-										:style="{ backgroundColor: lane.system.color }"
+										:style="{ backgroundColor: getStarColor(lane.system) }"
 									></span>
 									<span
 										class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white transition-colors"

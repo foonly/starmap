@@ -3,10 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import {
-	VALID_STAR_CLASSES,
-	getStarClassColor,
-} from "../src/constants/stars.js";
+import { VALID_STAR_CLASSES } from "../src/constants/stars.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const loadJson = (name) =>
@@ -74,8 +71,8 @@ describe("dataset integrity", () => {
 			}
 			assert.equal(
 				s.color,
-				getStarClassColor(s.starClass, s.type),
-				`System ${s.id} color (${s.color}) must match class ${s.starClass}`,
+				undefined,
+				`System ${s.id} should derive color from starClass instead of storing redundant hex color`,
 			);
 			assert.ok(
 				typeof s.x === "number" && !Number.isNaN(s.x),

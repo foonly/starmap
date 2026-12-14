@@ -5,8 +5,8 @@ import { bakeSystemModel } from "../utils/systemGenerator.js";
 import {
 	DEFAULT_STAR_CLASS,
 	STAR_CLASS_OPTIONS,
-	getStarClassColor,
 	getStarClassRadius,
+	getStarColor,
 } from "../constants/stars.js";
 
 const props = defineProps({
@@ -46,6 +46,8 @@ const handleInputChange = (field, value) => {
 	});
 };
 
+const starColor = computed(() => getStarColor(props.system));
+
 const handleTypeChange = (nextType) => {
 	const nextStarClass =
 		nextType === "black_hole"
@@ -57,7 +59,6 @@ const handleTypeChange = (nextType) => {
 		...props.system,
 		type: nextType,
 		starClass: nextStarClass,
-		color: getStarClassColor(nextStarClass, nextType),
 	});
 };
 
@@ -65,7 +66,6 @@ const handleStarClassChange = (nextClass) => {
 	emit("update-system", {
 		...props.system,
 		starClass: nextClass,
-		color: getStarClassColor(nextClass, "star"),
 	});
 };
 
@@ -352,8 +352,8 @@ const availableSystemsToConnect = computed(() => {
 						<div class="flex items-center gap-2">
 							<span
 								class="w-4 h-4 rounded-full shrink-0 border border-slate-300 dark:border-slate-600"
-								:style="{ backgroundColor: system.color }"
-								:title="system.color"
+								:style="{ backgroundColor: starColor }"
+								:title="starColor"
 							></span>
 							<select
 								v-if="system.type !== 'black_hole'"
@@ -639,7 +639,7 @@ const availableSystemsToConnect = computed(() => {
 						<div class="flex items-center gap-2 min-w-0">
 							<span
 								class="w-1.5 h-1.5 rounded-full shrink-0 ring-1 ring-slate-900/15 dark:ring-0"
-								:style="{ backgroundColor: lane.system.color }"
+								:style="{ backgroundColor: getStarColor(lane.system) }"
 							></span>
 							<span class="text-xs font-mono truncate">{{
 								lane.system.name

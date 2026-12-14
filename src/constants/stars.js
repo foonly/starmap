@@ -117,6 +117,11 @@ export function getStarClassColor(starClass, type = "star") {
 	return info ? info.color : STAR_CLASSES[DEFAULT_STAR_CLASS].color;
 }
 
+export function getStarColor(system) {
+	if (!system) return STAR_CLASSES[DEFAULT_STAR_CLASS].color;
+	return getStarClassColor(system.starClass, system.type);
+}
+
 export function getStarClassRadius(starClass, type = "star") {
 	const info = getStarClassInfo(starClass, type);
 	return info ? info.radius : STAR_CLASSES[DEFAULT_STAR_CLASS].radius;

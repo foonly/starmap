@@ -133,7 +133,7 @@ let pointerDownPos = { x: 0, y: 0 };
 let didDrag = false;
 
 const isDarkTheme = () => props.theme !== "light";
-const getBgColor = () => (isDarkTheme() ? 0x020617 : 0x1e293b);
+const getBgColor = () => (isDarkTheme() ? 0x020617 : 0x0b1120);
 
 /**
  * Creates a circular or elliptical orbit line in the XZ plane with focus at (0, 0).
@@ -1229,7 +1229,7 @@ watch(
 <template>
 	<div
 		ref="containerRef"
-		class="w-full h-full z-0 isolate select-none outline-none relative bg-slate-800 dark:bg-space-950 transition-colors duration-200 overflow-hidden"
+		class="w-full h-full z-0 isolate select-none outline-none relative bg-slate-950 dark:bg-space-950 transition-colors duration-200 overflow-hidden"
 	>
 		<!-- Orrery Controls Toolbar -->
 		<div

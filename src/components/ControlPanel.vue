@@ -13,6 +13,7 @@ import {
 	AlertTriangle,
 } from "lucide-vue-next";
 import { getLaneColor } from "../constants/lanes.js";
+import { getStarColor } from "../constants/stars.js";
 import {
 	calculateDistanceLY,
 	validateLaneClass,
@@ -632,7 +633,7 @@ const fixAllLaneWarnings = () => {
 							>
 								<span
 									class="w-1.5 h-1.5 rounded-full inline-block shrink-0"
-									:style="{ backgroundColor: step.color }"
+									:style="{ backgroundColor: getStarColor(step) }"
 								></span>
 								<span class="truncate">{{ step.name }}</span>
 							</button>

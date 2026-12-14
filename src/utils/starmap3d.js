@@ -228,9 +228,9 @@ export function createGalacticGrid(isDark) {
 		new THREE.Float32BufferAttribute(minorPositions, 3),
 	);
 	const minorMat = new THREE.LineBasicMaterial({
-		color: isDark ? 0x1e293b : 0x94a3b8,
+		color: isDark ? 0x1e293b : 0x334155,
 		transparent: true,
-		opacity: isDark ? 0.35 : 0.25,
+		opacity: isDark ? 0.35 : 0.32,
 		depthWrite: false,
 	});
 	group.add(new THREE.LineSegments(minorGeo, minorMat));
@@ -241,9 +241,9 @@ export function createGalacticGrid(isDark) {
 		new THREE.Float32BufferAttribute(majorPositions, 3),
 	);
 	const majorMat = new THREE.LineBasicMaterial({
-		color: isDark ? 0x334155 : 0x64748b,
+		color: isDark ? 0x334155 : 0x475569,
 		transparent: true,
-		opacity: isDark ? 0.55 : 0.4,
+		opacity: isDark ? 0.55 : 0.5,
 		depthWrite: false,
 	});
 	group.add(new THREE.LineSegments(majorGeo, majorMat));
@@ -252,9 +252,9 @@ export function createGalacticGrid(isDark) {
 	const planeGeo = new THREE.PlaneGeometry(width, depth);
 	planeGeo.rotateX(-Math.PI / 2);
 	const planeMat = new THREE.MeshBasicMaterial({
-		color: isDark ? 0x0f172a : 0xcbd5e1,
+		color: isDark ? 0x0f172a : 0x1e293b,
 		transparent: true,
-		opacity: isDark ? 0.22 : 0.14,
+		opacity: 0.22,
 		side: THREE.DoubleSide,
 		depthWrite: false,
 	});
