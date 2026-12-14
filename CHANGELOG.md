@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.0 (2026-12-14)
+
+#### Features
+
+- data: hand-craft Oceanus system with planets, moons, belts, and stations (e318e6d)
+
+#### Refactor
+
+- stars: remove redundant color field and centralize color logic (a6f8e58)
+
 ## 1.20.0 (2026-12-14)
 
 #### Features
