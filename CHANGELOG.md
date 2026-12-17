@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.0 (2026-12-17)
+
+#### Features
+
+- data: add Custos moon, 114-Vesta-B asteroid, and Ethife Belt-Relay #04 to Veritate (e2ba04c)
+
 ## 1.21.0 (2026-12-14)
 
 #### Features
