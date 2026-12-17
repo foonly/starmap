@@ -2770,6 +2770,11 @@
             "name": "Chione",
             "type": "Glacial Rock",
             "description": "A cold glacial moon completely coated in compressed ammonia snow."
+          },
+          {
+            "name": "Custos",
+            "type": "Shepherd Moon",
+            "description": "A small, dark silicate shepherd moon carving a clean gap through Aquilo's outer rings. First charted during early pre-war Veritate deep-system survey expeditions."
           }
         ],
         "orbitRadius": 148.5,
@@ -2777,6 +2782,14 @@
         "hasRings": true,
         "ringColor": "#93c5fd",
         "tilt": 0.56
+      },
+      {
+        "name": "114-Vesta-B",
+        "type": "Metallic Asteroid",
+        "description": "A large, dense iron-nickel planetoid drifting inside the Outer Asteroid Belt. Its high-reflectivity metallic ridges have long been used by belt pilots as a passive radio-bounce landmark.",
+        "orbitRadius": 192,
+        "radius": 0.7,
+        "hasRings": false
       }
     ],
     "bases": [
@@ -2798,6 +2811,13 @@
         "description": "A heavily fortified Raleigh Heavy Industries orbital refinery processing rare minerals extracted from Veritate Prime under Federation military escort and occasional Blackridge mercenary contracts.",
         "orbits": "Veritate Prime",
         "orbitRadius": 6
+      },
+      {
+        "name": "Ethife Belt-Relay #04",
+        "type": "Dormant Telemetry Relay",
+        "description": "An automated passive navigation and telemetry relay perched along the inner rim of the Outer Asteroid Belt, left dormant after the Ethife withdrew their outer-belt presence during the 3041 Federation siege.",
+        "orbits": "star",
+        "orbitRadius": 184
       }
     ],
     "description": "Conquered 10 years ago by the Federation after a 3-month siege, Veritate remains under de-facto martial law. While Federation-subsidized corporations run orbital mining, the Roman-inspired native resistance strikes from hidden jungle and mountain bunkers—maintaining covert supply links with smaller freedom-fighter cells on Aerith.",
