@@ -15,6 +15,7 @@ import {
 	dataToWorld,
 	worldToData,
 	createGlowTexture,
+	createHaloMesh,
 	createStarTexture,
 	createGalacticGrid,
 	createIndicatorRing,
@@ -110,6 +111,7 @@ let hitGeo = null;
 let anchorGeo = null;
 let accretionGeo = null;
 let pulseGeo = null;
+let haloGeo = null;
 const sharedResources = new Set();
 
 // Scene layer groups
@@ -341,18 +343,15 @@ const createSystemEntry = (star) => {
 	}
 	group.add(coreMesh);
 
-	// Additive radial glow sprite
-	const haloMat = new THREE.SpriteMaterial({
+	// Additive radial glow halo (spherical billboard so it never clips the star limb off-center)
+	const haloSize = (isBH ? BH_BASE_HALO : STAR_BASE_HALO) * sizeScale;
+	const haloSprite = createHaloMesh({
 		map: glowTexture,
 		color: isBH ? 0xffffff : new THREE.Color(starColor),
-		transparent: true,
 		opacity: isBH ? 0.85 : 0.75,
-		blending: THREE.AdditiveBlending,
-		depthWrite: false,
+		size: haloSize,
+		geometry: haloGeo,
 	});
-	const haloSprite = new THREE.Sprite(haloMat);
-	const haloSize = (isBH ? BH_BASE_HALO : STAR_BASE_HALO) * sizeScale;
-	haloSprite.scale.set(haloSize, haloSize, 1);
 	group.add(haloSprite);
 
 	// Black hole accretion ring
@@ -1026,6 +1025,7 @@ onMounted(() => {
 	anchorGeo.rotateX(-Math.PI / 2);
 	accretionGeo = new THREE.RingGeometry(8, 11.5, 32);
 	pulseGeo = new THREE.SphereGeometry(3, 8, 8);
+	haloGeo = new THREE.PlaneGeometry(1, 1);
 	[
 		glowTexture,
 		starTexture,
@@ -1035,6 +1035,7 @@ onMounted(() => {
 		anchorGeo,
 		accretionGeo,
 		pulseGeo,
+		haloGeo,
 	].forEach((r) => sharedResources.add(r));
 
 	// Scene layers

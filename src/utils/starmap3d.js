@@ -51,6 +51,66 @@ export function createGlowTexture() {
 	return texture;
 }
 
+// Scratch objects reused by spherical halo billboards (zero per-frame allocations)
+const _haloPos = new THREE.Vector3();
+const _haloScale = new THREE.Vector3();
+const _haloCamPos = new THREE.Vector3();
+const _haloCamUp = new THREE.Vector3();
+const _haloX = new THREE.Vector3();
+const _haloY = new THREE.Vector3();
+const _haloZ = new THREE.Vector3();
+const _haloRot = new THREE.Matrix4();
+const _haloQuat = new THREE.Quaternion();
+
+/**
+ * Creates a spherical-billboard halo mesh oriented perpendicular to the vector
+ * from the object to the camera (rather than parallel to the camera's view plane).
+ * Unlike THREE.Sprite, this ensures the halo plane stays strictly behind a
+ * co-centered sphere's visible silhouette even near the edges of the viewport.
+ */
+export function createHaloMesh({
+	map,
+	color,
+	opacity = 0.8,
+	size = 1,
+	geometry = null,
+}) {
+	const geo = geometry ?? new THREE.PlaneGeometry(1, 1);
+	const mat = new THREE.MeshBasicMaterial({
+		map,
+		color,
+		transparent: true,
+		opacity,
+		blending: THREE.AdditiveBlending,
+		depthWrite: false,
+	});
+	const mesh = new THREE.Mesh(geo, mat);
+	mesh.scale.set(size, size, 1);
+	mesh.onBeforeRender = function (_renderer, _scene, camera) {
+		_haloPos.setFromMatrixPosition(this.matrixWorld);
+		_haloScale.setFromMatrixScale(this.matrixWorld);
+		_haloCamPos.setFromMatrixPosition(camera.matrixWorld);
+
+		_haloZ.subVectors(_haloCamPos, _haloPos);
+		if (_haloZ.lengthSq() < 1e-12) return;
+		_haloZ.normalize();
+
+		_haloCamUp.setFromMatrixColumn(camera.matrixWorld, 1).normalize();
+		_haloX.crossVectors(_haloCamUp, _haloZ);
+		if (_haloX.lengthSq() < 1e-8) {
+			_haloX.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+		} else {
+			_haloX.normalize();
+		}
+		_haloY.crossVectors(_haloZ, _haloX);
+
+		_haloRot.makeBasis(_haloX, _haloY, _haloZ);
+		_haloQuat.setFromRotationMatrix(_haloRot);
+		this.matrixWorld.compose(_haloPos, _haloQuat, _haloScale);
+	};
+	return mesh;
+}
+
 export function hash3(ix, iy, iz) {
 	let n =
 		Math.imul(ix, 374761393) +

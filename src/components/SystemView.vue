@@ -21,6 +21,7 @@ import {
 import { getLaneColor } from "../constants/lanes.js";
 import {
 	createGlowTexture,
+	createHaloMesh,
 	createStarTexture,
 	disposeObject3D,
 } from "../utils/starmap3d.js";
@@ -28,6 +29,10 @@ import {
 	generateSystemModel,
 	solveKeplerPosition,
 } from "../utils/systemGenerator.js";
+import {
+	buildSystemNavigation,
+	getNextNavigationBodyKey,
+} from "../utils/systemNavigation.js";
 import {
 	createPlanetTexture,
 	createRingTexture,
@@ -95,9 +100,14 @@ let controls = null;
 let resizeObserver = null;
 let animationFrameId = null;
 
-// Shared textures
+// Render-only scale multipliers (keep underlying model/data untouched)
+const BODY_RADIUS_SCALE = 0.5;
+const JUMP_SURFACE_DISTANCE_SCALE = 0.5;
+
+// Shared textures & geometries
 let glowTexture = null;
 let starTexture = null;
+let haloGeo = null;
 const sharedResources = new Set();
 
 // Dynamic system scene root
@@ -391,7 +401,7 @@ function buildSystemScene(preserveCamera = false) {
 
 	// 1. Central Star / Black Hole
 	const starGroup = new THREE.Group();
-	const starRadius = currentModel.star.radius;
+	const starRadius = currentModel.star.radius * BODY_RADIUS_SCALE;
 	const starGeo = new THREE.SphereGeometry(starRadius, 36, 36);
 	const starMat = new THREE.MeshBasicMaterial({
 		color: currentModel.star.isBlackHole
@@ -402,20 +412,17 @@ function buildSystemScene(preserveCamera = false) {
 	centralStarMesh = new THREE.Mesh(starGeo, starMat);
 	starGroup.add(centralStarMesh);
 
-	// Central corona / halo
-	const coronaMat = new THREE.SpriteMaterial({
+	// Central corona / halo (spherical billboard so it never clips the star limb off-center)
+	const coronaSize = starRadius * (currentModel.star.isBlackHole ? 4.2 : 4.5);
+	const corona = createHaloMesh({
 		map: glowTexture,
 		color: currentModel.star.isBlackHole
 			? 0xe2e8f0
 			: new THREE.Color(currentModel.star.color),
-		transparent: true,
 		opacity: currentModel.star.isBlackHole ? 0.72 : 0.82,
-		blending: THREE.AdditiveBlending,
-		depthWrite: false,
+		size: coronaSize,
+		geometry: haloGeo,
 	});
-	const corona = new THREE.Sprite(coronaMat);
-	const coronaSize = starRadius * (currentModel.star.isBlackHole ? 4.2 : 4.5);
-	corona.scale.set(coronaSize, coronaSize, 1);
 	starGroup.add(corona);
 
 	if (currentModel.star.isBlackHole) {
@@ -431,7 +438,7 @@ function buildSystemScene(preserveCamera = false) {
 
 	// Hit sphere for central star
 	const starHit = new THREE.Mesh(
-		new THREE.SphereGeometry(starRadius * 1.25, 12, 12),
+		new THREE.SphereGeometry(Math.max(starRadius * 1.35, 2.5), 12, 12),
 		new THREE.MeshBasicMaterial({ visible: false }),
 	);
 	starHit.userData.bodyKey = "star";
@@ -442,7 +449,7 @@ function buildSystemScene(preserveCamera = false) {
 		currentModel.star.isBlackHole
 			? "sys-label sys-label-bh"
 			: "sys-label sys-label-star",
-		starRadius + 4.5,
+		starRadius + 3.2,
 	);
 	starGroup.add(starLabel.obj);
 
@@ -477,15 +484,17 @@ function buildSystemScene(preserveCamera = false) {
 		jumpLaneGroups.push(jumpPlane);
 
 		// Close-in dashed jump orbit ring around the star's gravity well
+		const jumpOrbitRadius =
+			starRadius + (jData.orbitRadius - starRadius) * JUMP_SURFACE_DISTANCE_SCALE;
 		const ringPts = [];
 		const ringSegs = 72;
 		for (let i = 0; i <= ringSegs; i++) {
 			const theta = (i / ringSegs) * Math.PI * 2;
 			ringPts.push(
 				new THREE.Vector3(
-					Math.cos(theta) * jData.orbitRadius,
+					Math.cos(theta) * jumpOrbitRadius,
 					0,
-					Math.sin(theta) * jData.orbitRadius,
+					Math.sin(theta) * jumpOrbitRadius,
 				),
 			);
 		}
@@ -506,15 +515,20 @@ function buildSystemScene(preserveCamera = false) {
 		// Orbiting Jump Aperture / Portal Node
 		const jumpCarrier = new THREE.Group();
 		jumpCarrier.position.set(
-			Math.cos(jData.initialAngle) * jData.orbitRadius,
+			Math.cos(jData.initialAngle) * jumpOrbitRadius,
 			0,
-			Math.sin(jData.initialAngle) * jData.orbitRadius,
+			Math.sin(jData.initialAngle) * jumpOrbitRadius,
 		);
 		jumpPlane.add(jumpCarrier);
 
 		// Portal torus aimed along local +Y (straight toward destination system)
 		const gateRing = new THREE.Mesh(
-			new THREE.TorusGeometry(1.15, 0.16, 10, 28),
+			new THREE.TorusGeometry(
+				1.15 * BODY_RADIUS_SCALE,
+				0.16 * BODY_RADIUS_SCALE,
+				10,
+				28,
+			),
 			new THREE.MeshBasicMaterial({ color: laneColor }),
 		);
 		gateRing.rotation.x = Math.PI / 2;
@@ -531,7 +545,8 @@ function buildSystemScene(preserveCamera = false) {
 				depthWrite: false,
 			}),
 		);
-		gateGlow.scale.set(4.2, 4.2, 1);
+		const gateGlowSize = 4.2 * BODY_RADIUS_SCALE;
+		gateGlow.scale.set(gateGlowSize, gateGlowSize, 1);
 		jumpCarrier.add(gateGlow);
 
 		// Outward line-of-sight exit vector pointing toward destination (local +Y)
@@ -553,7 +568,7 @@ function buildSystemScene(preserveCamera = false) {
 		jumpCarrier.add(exitRay);
 
 		const jHit = new THREE.Mesh(
-			new THREE.SphereGeometry(2.6, 8, 8),
+			new THREE.SphereGeometry(2.0, 8, 8),
 			new THREE.MeshBasicMaterial({ visible: false }),
 		);
 		jHit.userData.bodyKey = jData.bodyKey;
@@ -573,7 +588,7 @@ function buildSystemScene(preserveCamera = false) {
 			key: jData.bodyKey,
 			anchor: jumpCarrier,
 			hitMesh: jHit,
-			focusRadius: 3.2,
+			focusRadius: 2.0,
 			labelObj: jLabel.obj,
 			labelEl: jLabel.el,
 			isProcedural: false,
@@ -583,6 +598,7 @@ function buildSystemScene(preserveCamera = false) {
 		orbitingJumpLanes.push({
 			carrier: jumpCarrier,
 			data: jData,
+			orbitRadius: jumpOrbitRadius,
 			angle: jData.initialAngle,
 		});
 	}
@@ -620,33 +636,31 @@ function buildSystemScene(preserveCamera = false) {
 			emissive: pData.biome === "molten" ? new THREE.Color(0x4a1506) : new THREE.Color(0x000000),
 			emissiveIntensity: pData.biome === "molten" ? 0.6 : 0,
 		});
+		const planetRadius = pData.radius * BODY_RADIUS_SCALE;
 		const planetMesh = new THREE.Mesh(
-			new THREE.SphereGeometry(pData.radius, 28, 28),
+			new THREE.SphereGeometry(planetRadius, 28, 28),
 			planetMat,
 		);
 		tiltGroup.add(planetMesh);
 
 		// Subtle atmosphere glow for inhabited / atmospheric worlds
 		if (pData.atmosphereColor) {
-			const atmoMat = new THREE.SpriteMaterial({
+			const atmoScale = planetRadius * 2.85;
+			const atmo = createHaloMesh({
 				map: glowTexture,
 				color: new THREE.Color(pData.atmosphereColor),
-				transparent: true,
 				opacity: 0.28,
-				blending: THREE.AdditiveBlending,
-				depthWrite: false,
+				size: atmoScale,
+				geometry: haloGeo,
 			});
-			const atmo = new THREE.Sprite(atmoMat);
-			const atmoScale = pData.radius * 2.85;
-			atmo.scale.set(atmoScale, atmoScale, 1);
 			planetCarrier.add(atmo);
 		}
 
 		// Planetary rings (lie in tiltGroup's equatorial XZ plane)
 		if (pData.hasRings) {
 			const ringMesh = createPlanetaryRingMesh(
-				pData.ringInnerRadius,
-				pData.ringOuterRadius,
+				pData.ringInnerRadius * BODY_RADIUS_SCALE,
+				pData.ringOuterRadius * BODY_RADIUS_SCALE,
 				pData.ringColor,
 			);
 			tiltGroup.add(ringMesh);
@@ -654,7 +668,7 @@ function buildSystemScene(preserveCamera = false) {
 
 		// Comfortable hit sphere
 		const hitMesh = new THREE.Mesh(
-			new THREE.SphereGeometry(Math.max(pData.radius * 1.45, 3.2), 10, 10),
+			new THREE.SphereGeometry(Math.max(planetRadius * 1.6, 2.4), 10, 10),
 			new THREE.MeshBasicMaterial({ visible: false }),
 		);
 		hitMesh.userData.bodyKey = pData.bodyKey;
@@ -665,7 +679,7 @@ function buildSystemScene(preserveCamera = false) {
 			pData.isProcedural
 				? "sys-label sys-label-procedural"
 				: "sys-label sys-label-planet",
-			pData.radius + 2.4,
+			planetRadius + 1.8,
 		);
 		planetCarrier.add(pLabel.obj);
 
@@ -673,7 +687,10 @@ function buildSystemScene(preserveCamera = false) {
 			key: pData.bodyKey,
 			anchor: planetCarrier,
 			hitMesh,
-			focusRadius: Math.max(pData.radius, pData.ringOuterRadius * 0.65),
+			focusRadius: Math.max(
+				planetRadius,
+				pData.ringOuterRadius * BODY_RADIUS_SCALE * 0.65,
+			),
 			labelObj: pLabel.obj,
 			labelEl: pLabel.el,
 			isProcedural: pData.isProcedural,
@@ -711,14 +728,15 @@ function buildSystemScene(preserveCamera = false) {
 				roughness: 0.92,
 				metalness: 0.04,
 			});
+			const moonRadius = mData.radius * BODY_RADIUS_SCALE;
 			const moonMesh = new THREE.Mesh(
-				new THREE.SphereGeometry(mData.radius, 18, 18),
+				new THREE.SphereGeometry(moonRadius, 18, 18),
 				moonMat,
 			);
 			moonCarrier.add(moonMesh);
 
 			const mHit = new THREE.Mesh(
-				new THREE.SphereGeometry(Math.max(mData.radius * 2.2, 1.8), 8, 8),
+				new THREE.SphereGeometry(Math.max(moonRadius * 2.4, 1.5), 8, 8),
 				new THREE.MeshBasicMaterial({ visible: false }),
 			);
 			mHit.userData.bodyKey = mData.bodyKey;
@@ -727,7 +745,7 @@ function buildSystemScene(preserveCamera = false) {
 			const mLabel = createLabel(
 				mData.name,
 				"sys-label sys-label-moon",
-				mData.radius + 1.3,
+				moonRadius + 1.0,
 			);
 			moonCarrier.add(mLabel.obj);
 
@@ -735,7 +753,7 @@ function buildSystemScene(preserveCamera = false) {
 				key: mData.bodyKey,
 				anchor: moonCarrier,
 				hitMesh: mHit,
-				focusRadius: Math.max(mData.radius * 2.2, 2.2),
+				focusRadius: Math.max(moonRadius * 2.4, 1.4),
 				labelObj: mLabel.obj,
 				labelEl: mLabel.el,
 				isProcedural: false,
@@ -784,13 +802,17 @@ function buildSystemScene(preserveCamera = false) {
 		basePlane.add(baseCarrier);
 
 		const stationMesh = new THREE.Mesh(
-			new THREE.OctahedronGeometry(0.75, 0),
+			new THREE.OctahedronGeometry(0.75 * BODY_RADIUS_SCALE, 0),
 			new THREE.MeshBasicMaterial({ color: 0x34d399 }),
 		);
 		baseCarrier.add(stationMesh);
 
 		const beaconRing = new THREE.Mesh(
-			new THREE.RingGeometry(1.05, 1.3, 18),
+			new THREE.RingGeometry(
+				1.05 * BODY_RADIUS_SCALE,
+				1.3 * BODY_RADIUS_SCALE,
+				18,
+			),
 			new THREE.MeshBasicMaterial({
 				color: 0x10b981,
 				side: THREE.DoubleSide,
@@ -802,7 +824,7 @@ function buildSystemScene(preserveCamera = false) {
 		baseCarrier.add(beaconRing);
 
 		const bHit = new THREE.Mesh(
-			new THREE.SphereGeometry(2.4, 8, 8),
+			new THREE.SphereGeometry(1.8, 8, 8),
 			new THREE.MeshBasicMaterial({ visible: false }),
 		);
 		bHit.userData.bodyKey = bData.bodyKey;
@@ -811,7 +833,7 @@ function buildSystemScene(preserveCamera = false) {
 		const bLabel = createLabel(
 			bData.name,
 			"sys-label sys-label-base",
-			1.8,
+			1.2,
 		);
 		baseCarrier.add(bLabel.obj);
 
@@ -819,7 +841,7 @@ function buildSystemScene(preserveCamera = false) {
 			key: bData.bodyKey,
 			anchor: baseCarrier,
 			hitMesh: bHit,
-			focusRadius: 2.6,
+			focusRadius: 1.5,
 			labelObj: bLabel.obj,
 			labelEl: bLabel.el,
 			isProcedural: false,
@@ -898,7 +920,7 @@ function zoomBy(factor) {
 		camera.position,
 		controls.target,
 	);
-	const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 10, 1200);
+	const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 4, 1200);
 	offset.setLength(nextLen);
 	camera.position.copy(controls.target).add(offset);
 	controls.update();
@@ -926,7 +948,7 @@ function focusBody(bodyKey) {
 		.subVectors(camera.position, controls.target)
 		.normalize();
 	if (dir.lengthSq() < 1e-4) dir.set(0.3, 0.45, 0.84).normalize();
-	const desiredDist = Math.max(14, entry.focusRadius * 5.2);
+	const desiredDist = Math.max(7, entry.focusRadius * 5.2);
 
 	flyTarget = {
 		targetPos: _tmpWorldPos.clone(),
@@ -987,6 +1009,41 @@ const onPointerUp = (e) => {
 	}
 };
 
+// Keyboard navigation (ArrowLeft / ArrowRight: inward/outward from star; ArrowUp / ArrowDown: satellites)
+const ARROW_DIRECTIONS = {
+	ArrowLeft: "left",
+	ArrowRight: "right",
+	ArrowUp: "up",
+	ArrowDown: "down",
+};
+
+const onKeyDown = (e) => {
+	const dir = ARROW_DIRECTIONS[e.key];
+	if (!dir || e.altKey || e.ctrlKey || e.metaKey) return;
+
+	const target = e.target;
+	const tag = target?.tagName;
+	if (
+		tag === "INPUT" ||
+		tag === "TEXTAREA" ||
+		tag === "SELECT" ||
+		target?.isContentEditable
+	) {
+		return;
+	}
+
+	if (!currentModel) return;
+	e.preventDefault();
+
+	const nav = buildSystemNavigation(currentModel, {
+		includeJumpLanes: showJumpLanes.value,
+	});
+	const nextKey = getNextNavigationBodyKey(nav, props.selectedBodyKey, dir);
+	if (nextKey && nextKey !== props.selectedBodyKey) {
+		emit("select-body", nextKey);
+	}
+};
+
 // Animation Loop
 let lastTime = 0;
 const animate = (now) => {
@@ -1005,9 +1062,9 @@ const animate = (now) => {
 	for (const j of orbitingJumpLanes) {
 		j.angle += simDt * j.data.orbitSpeed;
 		j.carrier.position.set(
-			Math.cos(j.angle) * j.data.orbitRadius,
+			Math.cos(j.angle) * j.orbitRadius,
 			0,
-			Math.sin(j.angle) * j.data.orbitRadius,
+			Math.sin(j.angle) * j.orbitRadius,
 		);
 	}
 
@@ -1065,7 +1122,7 @@ const animate = (now) => {
 				selectionRingMesh.position.copy(_tmpWorldPos);
 				const pulse = 1 + 0.08 * Math.sin(now * 0.005);
 				selectionRingMesh.scale.setScalar(
-					Math.max(2.2, entry.focusRadius * 1.45) * pulse,
+					Math.max(1.2, entry.focusRadius * 1.45) * pulse,
 				);
 				selectionRingMesh.rotation.y += dt * 0.5;
 			}
@@ -1105,7 +1162,7 @@ onMounted(() => {
 	scene = new THREE.Scene();
 	scene.background = new THREE.Color(getBgColor());
 
-	camera = new THREE.PerspectiveCamera(45, width / height, 0.5, 4500);
+	camera = new THREE.PerspectiveCamera(45, width / height, 0.2, 4500);
 
 	renderer = new THREE.WebGLRenderer({
 		antialias: true,
@@ -1128,7 +1185,7 @@ onMounted(() => {
 	controls = new OrbitControls(camera, renderer.domElement);
 	controls.enableDamping = true;
 	controls.dampingFactor = 0.08;
-	controls.minDistance = 8;
+	controls.minDistance = 4;
 	controls.maxDistance = 1200;
 	controls.addEventListener("start", () => {
 		flyTarget = null;
@@ -1136,8 +1193,10 @@ onMounted(() => {
 
 	glowTexture = createGlowTexture();
 	starTexture = createStarTexture();
+	haloGeo = new THREE.PlaneGeometry(1, 1);
 	sharedResources.add(glowTexture);
 	sharedResources.add(starTexture);
+	sharedResources.add(haloGeo);
 
 	starfieldPoints = createStarfield();
 	scene.add(starfieldPoints);
@@ -1151,6 +1210,7 @@ onMounted(() => {
 	renderer.domElement.addEventListener("pointerdown", onPointerDown);
 	window.addEventListener("pointermove", onPointerMove);
 	window.addEventListener("pointerup", onPointerUp);
+	window.addEventListener("keydown", onKeyDown);
 
 	resizeObserver = new ResizeObserver((entries) => {
 		const { width: w, height: h } = entries[0].contentRect;
@@ -1170,6 +1230,7 @@ onUnmounted(() => {
 	if (resizeObserver) resizeObserver.disconnect();
 	window.removeEventListener("pointermove", onPointerMove);
 	window.removeEventListener("pointerup", onPointerUp);
+	window.removeEventListener("keydown", onKeyDown);
 	if (renderer?.domElement) {
 		renderer.domElement.removeEventListener("pointerdown", onPointerDown);
 	}
