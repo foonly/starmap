@@ -566,6 +566,11 @@
 	},
 	{
 		"from": "fronteira",
+		"to": "limes",
+		"type": "class 2"
+	},
+	{
+		"from": "limes",
 		"to": "titan_forge",
 		"type": "class 2"
 	},

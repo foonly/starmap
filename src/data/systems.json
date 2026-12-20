@@ -133,7 +133,7 @@
 					{
 						"name": "Callisto",
 						"type": "Cratered Ice Moon",
-						"description": "Low-radiation outer moon hosting deep-space listening posts and Sol reserve naval fuel depots."
+						"description": "Low-radiation outer moon hosting deep-space listening posts scanning for years-old radio emissions from lost pre-war colonies alongside Sol reserve naval fuel depots."
 					}
 				],
 				"points_of_interest": [
@@ -206,7 +206,7 @@
 					{
 						"name": "Triton",
 						"type": "Cryo-Frozen Moon",
-						"description": "Retrograde nitrogen-ice moon equipped with long-range jump-signature telemetry arrays."
+						"description": "Retrograde nitrogen-ice moon equipped with outer-perimeter telemetry arrays monitoring in-system jump-gate emergences and watching Sol's Kuiper rim for sub-light arrivals."
 					}
 				]
 			},
@@ -496,7 +496,7 @@
 					},
 					{
 						"name": "Outer Rim Sensor Spire",
-						"description": "Early-warning gravitational telescope monitoring jump-lane traffic entering the Core."
+						"description": "Early-warning passive sensor and gravitational telescope monitoring in-system jump-gate emergences and outer-ecliptic dark approaches across The Cradle."
 					}
 				],
 				"orbitRadius": 205.6,
@@ -1415,7 +1415,7 @@
 			{
 				"name": "Sinistra Marker",
 				"type": "Dwarf Planet",
-				"description": "A dim, cratered dwarf planet hosting automated Federation border transponders and long-range listening arrays.",
+				"description": "A dim, cratered dwarf planet hosting automated Federation border transponders and in-system sensor arrays monitoring the jump gate opposite Alliance Lerna.",
 				"orbitRadius": 96,
 				"radius": 0.85
 			}
@@ -1446,7 +1446,7 @@
 		"faction": "federation",
 		"planets": [],
 		"bases": [],
-		"description": "Lesser planetless red dwarf system whose sparse debris belt anchors regional Federation communication relay dishes.",
+		"description": "Lesser planetless red dwarf system whose sparse debris belt anchors regional Federation gate-link signal buffers and routing relays.",
 		"systemModel": {
 			"suppressProceduralBodies": true,
 			"belts": [
@@ -1755,7 +1755,7 @@
 				"type": "Royal Refinery Platform"
 			}
 		],
-		"description": "Orbital macro-forges generating state-of-the-art warships for the imperial fleet."
+		"description": "Maestia's supreme military-industrial bastion, where orbital macro-forges build Imperial warships and guard the jump corridor through the neutral Limes buffer toward Ombra-held Acrab."
 	},
 	{
 		"z": -44,
@@ -1852,10 +1852,10 @@
 			{
 				"name": "Vektor Rim Relay",
 				"type": "Vektor Private Telemetry Array",
-				"description": "A discreet Vektor Defense & Propulsion listening post monitoring traffic across the far rim and testing experimental long-range sensor suites far from Federation inspectors."
+				"description": "A discreet Vektor Defense & Propulsion listening post capturing years-old frontier and pre-war radio emissions from unlinked rim stars, logging local gate transits, and testing experimental in-system Doppler and thermal sensor suites far from Federation inspectors."
 			}
 		],
-		"description": "A remote peripheral system serving as a listening post on the rim."
+		"description": "A remote peripheral system serving as a deep-rim radio listening post and private sensor testbed."
 	},
 	{
 		"z": 58,
@@ -2024,7 +2024,7 @@
 			{
 				"name": "Ortygia",
 				"type": "Dwarf Planet",
-				"description": "Small, distant rock serving as a long-range scanning array."
+				"description": "Small, distant rock hosting a system-wide passive Doppler and thermal scanning array."
 			}
 		],
 		"bases": [
@@ -2214,7 +2214,7 @@
 					{
 						"name": "Cloud Reach",
 						"type": "Ice Moon",
-						"description": "A frozen moon serving as a long-range communications relay and monitoring platform."
+						"description": "A frozen moon serving as an in-system gate-communications relay and orbital traffic monitoring platform."
 					}
 				],
 				"orbitRadius": 201,
@@ -2456,18 +2456,21 @@
 			{
 				"name": "Ethife Deep-Core Drill",
 				"type": "Sub-Surface Mining Array",
+				"description": "Zero-G Ethife guild extraction complex anchored in Noriah's scorching inner system, refining dense metals from sun-baked debris to supply Noriah's sovereign shipyards and orbital habitats.",
 				"orbits": "star",
 				"orbitRadius": 19.8
 			},
 			{
 				"name": "Noriah Naval Academy",
 				"type": "Independent Officer Training",
+				"description": "Prestigious independent war college and orbital command simulator orbiting Noriah Alpha. Trains elite officers for Noriah's sovereign fleet as well as generations of Alliance admirals from Oceanus, Hyperion, and Iapetus.",
 				"orbits": "Noriah Alpha",
 				"orbitRadius": 5
 			},
 			{
 				"name": "The Great Pre-War Archive",
 				"type": "Interstellar Cultural Sanctuary",
+				"description": "Hardened orbital vault and scholarly complex safeguarding pre-Great War art, languages, and historical records under strict Four-Star Charter neutrality.",
 				"orbits": "star",
 				"orbitRadius": 93
 			},
@@ -2479,7 +2482,7 @@
 				"orbitRadius": 80
 			}
 		],
-		"description": "A fiercely independent sovereign system with massive cultural prestige. Famous as a tourist destination, especially among Federation citizens, Noriah has preserved pre-Great War art, history, and languages. It boasts a strong independent fleet and a renowned naval academy that trains elite Alliance officers.",
+		"description": "A fiercely independent sovereign system with massive cultural prestige and the diplomatic cornerstone of the Four-Star Charter alongside Kalausi, Phoebe, and Shengong. Positioned directly between Federation-held Aerith and the neutral buffer shielding Oceanus and Alliance space, Noriah preserves pre-Great War art, history, and languages while backing its neutrality with a capable sovereign fleet and the renowned Noriah Naval Academy.",
 		"systemModel": {
 			"starRadius": 12.5,
 			"suppressProceduralBodies": true,
@@ -2495,26 +2498,138 @@
 		"x": -93,
 		"y": -145,
 		"faction": "",
+		"systemModel": {
+			"starRadius": 11.8,
+			"suppressProceduralBodies": true,
+			"belts": [
+				{
+					"name": "The Ash Drift",
+					"radius": 98,
+					"width": 14,
+					"count": 420,
+					"color": "#64748b"
+				}
+			]
+		},
 		"planets": [
 			{
 				"name": "Shen I",
 				"type": "Terrestrial (Rock)",
-				"description": "A barren world with high-gravity peaks."
+				"gravity": "1.38g",
+				"population": "4,500",
+				"description": "A dense, barren inner world of jagged high-gravity basalt peaks and deep shadowed canyons. Small monastic hermitages and seismic-quiet archival vaults are carved into its polar cliffs, shielding pre-war ethical records and Hanson-compliance texts from solar storms.",
+				"points_of_interest": [
+					{
+						"name": "The Iron Hermitage",
+						"description": "High-gravity cliffside retreat where senior Quiet Star scholars transcribe and audit pre-war philosophical and AI-ethics archives in austere isolation."
+					}
+				],
+				"orbitRadius": 40,
+				"radius": 2.1,
+				"hasRings": false
+			},
+			{
+				"name": "Qing",
+				"type": "Terrestrial (Tundra)",
+				"gravity": "0.94g",
+				"population": "42 Million",
+				"description": "A cool, windswept world of highland steppes, glacial lakes, and terraced stone valleys. Governed by a modest lay council working in harmony with the Order of the Quiet Star, Qing supplies staple grains, medicinal botanicals, and tranquil convalescent sanctuaries for spacers and war-wounded from across the borderlands.",
+				"moons": [
+					{
+						"name": "Lantern",
+						"type": "Rocky Moon",
+						"description": "A pale, heavily cratered moon orbiting Qing, hosting a dedicated medical communications relay and zero-G hospice docks."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "Valley of Still Waters",
+						"description": "Neutral convalescent and trauma-care sanctuary nestled between glacial lakes, where Order healers treat wounded civilians, Oceanus spacers, and veterans from both sides of the Veritate conflict with faction uniforms strictly forbidden."
+					},
+					{
+						"name": "Stonebridge Commons",
+						"description": "Low-rise highland capital and modest atmospheric starport serving Qing's lay stewards, pilgrims, and visiting Four-Star Charter mediators."
+					}
+				],
+				"orbitRadius": 72,
+				"radius": 2.2,
+				"hasRings": false
 			},
 			{
 				"name": "Gong Beta",
 				"type": "Gas Giant",
-				"description": "A purple-hued gas giant with a volatile ring system."
+				"gravity": "2.15g (Cloud Deck)",
+				"description": "A striking violet-and-indigo gas giant encircled by a volatile, electrically active ring system of fractured ice and silicate shards. Its unpredictable ring-storms deter unauthorized staging while its calmer outer bands feed cooperative propellant skimmers.",
+				"moons": [
+					{
+						"name": "Censer",
+						"type": "Volcanic Moon",
+						"description": "A tidally flexed sulfur-and-basalt inner moon venting pale mineral plumes into Gong Beta's outer rings."
+					},
+					{
+						"name": "Vespers",
+						"type": "Ice Moon",
+						"description": "A serene, frost-sheathed outer moon orbiting clear of the volatile ring plane, home to an Order astronomical observatory and quiet fuel cisterns."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "The Violet Squall",
+						"description": "Permanent electromagnetic storm band churning along Gong Beta's inner ring edge, carefully charted by Archos and Order navigators to keep passing convoys safe."
+					}
+				],
+				"orbitRadius": 142,
+				"radius": 5.5,
+				"hasRings": true,
+				"ringColor": "#c084fc"
+			},
+			{
+				"name": "Stillness",
+				"type": "Frozen Dwarf World",
+				"gravity": "0.11g",
+				"description": "A dim, frost-bound outer dwarf planet beyond Gong Beta. Uninhabited save for an unmanned deep-space listening shrine calibrated to study ancient pre-war radio echoes.",
+				"orbitRadius": 196,
+				"periapsis": 184,
+				"radius": 1.3,
+				"hasRings": false
 			}
 		],
 		"bases": [
 			{
+				"name": "Valhalla Transit Berth",
+				"type": "Neutral Corridor Checkpoint",
+				"description": "Austere inner-system transit and customs station overseeing the busy Class 2 jump lane to Alliance Valhalla Nexus alongside the Noriah and Phoebe gates. Enforces strict weapons-cold, drive-discipline protocols for all passing freighters and diplomatic couriers.",
+				"orbits": "star",
+				"orbitRadius": 25
+			},
+			{
 				"name": "Monastery of Stars",
 				"type": "Order of the Quiet Star Sanctuary",
-				"description": "The spiritual heart of the Order of the Quiet Star, founded during the Isolation. Its scholar-monks preserve pre-war ethics, advocate strict boundaries on AI and doomsday weapons, and train impartial healers and mediators."
+				"description": "The spiritual heart of the Order of the Quiet Star, founded during the Isolation. Orbiting Qing in quiet splendor, its scholar-monks preserve pre-war ethics, advocate strict boundaries on AI and doomsday weapons, train impartial healers and mediators, and host quiet neutrality summits for the Four-Star Charter.",
+				"orbits": "Qing",
+				"orbitRadius": 5
+			},
+			{
+				"name": "Hospice of the Pale Lantern",
+				"type": "Neutral Medical & Relief Station",
+				"description": "Zero-G surgical and cryo-recovery complex orbiting Qing's moon Lantern, operated by the Order of the Quiet Star. Treats injured spacers from the Valhalla trade corridor, Ethife haulers, Oceanus patrol crews, and refugees smuggled out of contested border worlds without asking political questions.",
+				"orbits": "Lantern"
+			},
+			{
+				"name": "Vespers Fuel Cistern",
+				"type": "Propellant & Waystation",
+				"description": "Modest, cooperatively run hydrogen and deuterium depot orbiting Gong Beta's calm outer moon Vespers, refueling long-haul Voss-drive and Harris-drive vessels preparing for the Class 2 jump to Valhalla Nexus.",
+				"orbits": "Vespers"
+			},
+			{
+				"name": "Ethife Listening Post ‘Sutra’",
+				"type": "Archos-Liaison & Relay Enclave",
+				"description": "Small, quiet Ethife technical enclave and Archos Foundation liaison relay anchored inside The Ash Drift asteroid belt, maintaining gate-telemetry backups and providing zero-G engineering support to the Monastery without disturbing Shengong's ascetic calm.",
+				"orbits": "star",
+				"orbitRadius": 98
 			}
 		],
-		"description": "A quiet, neutral sanctuary system home to the Order of the Quiet Star and its renowned Monastery of Stars."
+		"description": "A quiet, fiercely neutral sanctuary system home to the Order of the Quiet Star and the moral anchor of the Four-Star Charter. Holding the vital Class 2 jump corridor to Alliance Valhalla Nexus alongside Class 1 links to Noriah and Phoebe, Shengong commands deep respect from Oceanus and Federation crews alike—even as growing border traffic tests the monks' commitment to restraint and non-escalation."
 	},
 	{
 		"z": 58,
@@ -2525,36 +2640,164 @@
 		"x": -97,
 		"y": -210,
 		"faction": "",
+		"systemModel": {
+			"starRadius": 9,
+			"suppressProceduralBodies": true,
+			"belts": [
+				{
+					"name": "The Foundry Belt",
+					"radius": 102,
+					"width": 12,
+					"count": 460,
+					"color": "#94a3b8"
+				}
+			]
+		},
 		"planets": [
 			{
 				"name": "Kal I",
 				"type": "Terrestrial (Frozen)",
-				"description": "A world covered in perpetual snow and ice."
+				"gravity": "0.72g",
+				"population": "65,000",
+				"description": "A tidally locked inner world circling Kalausi's orange dwarf star. While its sunward face is scoured bare bedrock, its permanent nightside hemisphere is locked in perpetual snow, glaciers, and nitrogen frost—ideal for deep-cold cryogenic test vaults and optical-sensor calibration labs.",
+				"points_of_interest": [
+					{
+						"name": "Terminator Cryo-Labs",
+						"description": "Shielded research and calibration vaults built along the twilight ridge, using the frigid nightside heat sink to test thermal baffles and deep-space optical arrays sold to regional shipyards."
+					}
+				],
+				"orbitRadius": 34,
+				"radius": 1.7,
+				"hasRings": false
 			},
 			{
 				"name": "Kalausi Prime",
 				"type": "Terrestrial (Temperate)",
 				"gravity": "1.05g",
 				"population": "1.8 Billion",
-				"description": "The heart of the system, featuring vast oceans and bustling coastal cities."
+				"description": "The wealthy heart of the system, featuring vast oceans, tidal archipelagos, and bustling coastal high-tech cities. Sharing deep maritime roots with neighboring Oceanus Prime, Kalausi's merchant guilds and precision-engineering syndicates fiercely guard their neutrality to trade openly with both Alliance and Federation-linked markets.",
+				"moons": [
+					{
+						"name": "Makai",
+						"type": "Rocky Moon",
+						"description": "A dense inner moon driving Kalausi Prime's strong coastal tides and hosting sovereign orbital traffic-control relays."
+					},
+					{
+						"name": "Kestrel",
+						"type": "Captured Asteroid",
+						"description": "A compact metallic moonlet converted into a privately chartered merchant outfitting slip and cargo-bonding annex."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "Port Maris",
+						"description": "Sprawling coastal free-port and maritime-tech capital—long regarded as a commercial sister-city to Oceanus's Port Halcyon—where oceanic cargo skimmers meet atmospheric Harris-drive lifters."
+					},
+					{
+						"name": "The Meridian Exchange",
+						"description": "Neutral commodities and ship-components bourse operating under Four-Star Charter law, where Oceanus Marina procurement factors and discreet Federation-aligned brokers from Noriah and Hairi trade side by side."
+					},
+					{
+						"name": "Vela Precision Works",
+						"description": "Coastal clean-room arcologies manufacturing naval-grade optics, Hanson-compliant navigation cores, and thermal-baffle electronics."
+					}
+				],
+				"orbitRadius": 68,
+				"radius": 2.5,
+				"hasRings": false
 			},
 			{
 				"name": "Usi",
 				"type": "Gas Giant",
-				"description": "A small gas giant with a moon rich in exotic gases."
+				"gravity": "1.92g (Cloud Deck)",
+				"description": "A compact amber-and-ochre ringed gas giant anchoring Kalausi's specialty chemical and propellant economy, famed for its exotic-gas moon.",
+				"moons": [
+					{
+						"name": "Sirocco",
+						"type": "Toxic Moon",
+						"description": "A dense, haze-shrouded moon rich in exotic noble gases and cryogenic coolant feedstocks prized by Ethife fabricators and Oceanus Marina's stealth-baffle engineers."
+					},
+					{
+						"name": "Brack",
+						"type": "Frozen Moon",
+						"description": "A bright water-ice moon mined for reaction mass and clean ballast water to service passing freighters."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "Sirocco Extraction Spires",
+						"description": "Automated atmospheric condenser towers harvesting rare noble gases and coolant compounds from Sirocco's turbulent upper haze."
+					}
+				],
+				"orbitRadius": 136,
+				"radius": 4.9,
+				"hasRings": true,
+				"ringColor": "#d4a373"
+			},
+			{
+				"name": "Nereid",
+				"type": "Ice Giant",
+				"gravity": "1.04g",
+				"description": "A deep-indigo outer ice giant swept by swift equatorial winds, regularly patrolled by Kalausi Coast Guard cutters to keep unauthorized faction vessels out of the outer system.",
+				"moons": [
+					{
+						"name": "Drift",
+						"type": "Cryo-Frozen Moon",
+						"description": "A dim, frost-coated outer moon hosting a low-power navigation transponder—and widely rumored to serve as a discreet dead-drop for Oceanus-linked couriers smuggling supplies toward Veritate."
+					}
+				],
+				"orbitRadius": 180,
+				"radius": 3.7,
+				"hasRings": false
+			},
+			{
+				"name": "Kaldor",
+				"type": "Frozen Dwarf World",
+				"gravity": "0.08g",
+				"description": "A solitary icy dwarf planet tracing an eccentric orbit along Kalausi's outer rim, carrying an automated Four-Star Charter navigation beacon.",
+				"orbitRadius": 218,
+				"periapsis": 200,
+				"radius": 1.2,
+				"hasRings": false
 			}
 		],
 		"bases": [
 			{
 				"name": "Kalausi Gateway",
-				"type": "Orbital Station"
+				"type": "Customs & Freight Hub",
+				"description": "Massive inner-system customs, bonded-warehouse, and freight-transfer station positioned at the junction of the Oceanus, Noriah, and Phoebe jump approaches. Processes immense volumes of precision components and maritime trade while carefully balancing Charter neutrality against Oceanus's quiet border needs.",
+				"orbits": "star",
+				"orbitRadius": 21
+			},
+			{
+				"name": "Maris Orbital Yards",
+				"type": "Commercial Shipyard & Outfitting",
+				"description": "Sovereign civilian drydocks orbiting Kalausi Prime, specializing in fast merchant runners, Harris-drive packet ships, and precision sub-assemblies contracted by Oceanus Marina and Starlight Transit.",
+				"orbits": "Kalausi Prime",
+				"orbitRadius": 5
 			},
 			{
 				"name": "Ethife Assembly Array",
-				"type": "Automated Factory"
+				"type": "Automated Factory",
+				"description": "Sprawling zero-G Ethife guild fabrication complex anchored inside The Foundry Belt, turning belt ores and Sirocco exotic gases into precision electronics, sensor arrays, and modular hull fittings for both Oceanus and neutral markets.",
+				"orbits": "star",
+				"orbitRadius": 102
+			},
+			{
+				"name": "Sirocco Gas Refinery",
+				"type": "Exotic Gas & Cryo Depot",
+				"description": "Orbital cracking and bottling complex circling Usi's moon Sirocco, refining rare cryogenic coolants and specialized propellant additives vital to thermal-baffle cooling and fusion-drive maintenance.",
+				"orbits": "Sirocco"
+			},
+			{
+				"name": "Charter Watchpoint",
+				"type": "Sovereign Patrol & Traffic Control",
+				"description": "Kalausi Coast Guard sensor post and customs cutter berth orbiting Nereid, monitoring dark outer-system trajectories to enforce neutrality without provoking either Oceanus or the Federation.",
+				"orbits": "Nereid",
+				"orbitRadius": 6.5
 			}
 		],
-		"description": "A wealthy independent system thriving on maritime trade and high-tech industries."
+		"description": "A wealthy independent maritime-tech powerhouse and the commercial hinge of the Four-Star Charter. Holding the sole direct Class 1 jump gate to Alliance Oceanus alongside links to Noriah and Phoebe, Kalausi supplies precision optics, exotic-gas cryogenics, and Ethife-fabricated components across the quadrant while fiercely resisting Alliance annexation to keep its neutral trade lanes open."
 	},
 	{
 		"z": -2,
@@ -3036,7 +3279,7 @@
 			{
 				"name": "Tidewater Transit Hub",
 				"type": "Customs & Freight Transfer Port",
-				"description": "Primary inner-system marshaling and customs station stationed just outside the Iapetus jump-gate approach. Handles heavy alloy haulers arriving from Iapetus, logs commercial traffic, and coordinates escorts for vessels heading toward the neutral buffer.",
+				"description": "Primary inner-system marshaling and customs station stationed near the Iapetus and Kalausi jump-gate approaches. Handles heavy alloy haulers from Iapetus alongside precision optics, exotic-gas cryogenics, and maritime freight arriving from independent Kalausi, while coordinating escorts bound for the neutral buffer.",
 				"orbits": "star",
 				"orbitRadius": 23
 			},
@@ -3074,7 +3317,7 @@
 				"orbits": "Rime"
 			}
 		],
-		"description": "An independent maritime powerhouse and major ship-building contributor to the Alliance of Free Worlds. Anchored by the oceanic archipelagos of Oceanus Prime and the renowned orbital slipways of Oceanus Marina, the system stays on steady alert close to the neutral buffer and Federation-occupied Veritate."
+		"description": "An independent maritime powerhouse and major ship-building contributor to the Alliance of Free Worlds. Anchored by the oceanic archipelagos of Oceanus Prime and the renowned orbital slipways of Oceanus Marina, Oceanus links directly to independent Kalausi—anchoring deep commercial, cultural, and naval-academy ties with the neutral Four-Star Charter buffer while staying on steady alert near Federation-occupied Veritate."
 	},
 	{
 		"z": -37,
@@ -3103,7 +3346,7 @@
 				"type": "Early-Warning Scanning Grid"
 			}
 		],
-		"description": "A quiet monitoring system watching the jump approaches through Phoebe and the independent buffer systems bordering Federation space."
+		"description": "A quiet Alliance picket system whose Deep Sea Array monitors in-system emergences from the Phoebe jump gate—logging traffic arriving out of the neutral buffer—while sweeping Tethys's outer ecliptic."
 	},
 	{
 		"z": -37,
@@ -3179,22 +3422,158 @@
 		"x": -130,
 		"y": -193,
 		"faction": "",
+		"systemModel": {
+			"starRadius": 10.5,
+			"suppressProceduralBodies": true,
+			"belts": [
+				{
+					"name": "The Amber Veil",
+					"radius": 108,
+					"width": 10,
+					"count": 340,
+					"color": "#d6b38c"
+				}
+			]
+		},
 		"planets": [
+			{
+				"name": "Pyra",
+				"type": "Scorched Rock",
+				"gravity": "0.42g",
+				"description": "A sun-baked inner silicate world bathed in golden light, uninhabited save for automated solar-collector arrays beaming power to inner-system traffic relays.",
+				"orbitRadius": 38,
+				"radius": 1.6,
+				"hasRings": false
+			},
 			{
 				"name": "Phoebe Prime",
 				"type": "Terrestrial (Garden)",
 				"gravity": "1.0g",
 				"population": "1.1 Billion",
-				"description": "A beautiful world with mild climates and extensive botanical gardens."
+				"description": "A serene garden world of mild climates, terraced botanical conservatories, and coastal estates. Renowned across both Alliance and Federation space as a retreat for artists, retirees, and wealthy patrons, it quietly doubles as neutral diplomatic ground where Oceanus admirals, Kalausi trade factors, and discreet Federation envoys hold off-the-record talks.",
+				"moons": [
+					{
+						"name": "Lumina",
+						"type": "Rocky Moon",
+						"description": "A pale, high-albedo moon casting silvery light over Phoebe Prime's night gardens, hosting low-impact astronomical observatories and diplomatic relay towers."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "The Grand Conservatory of Flora",
+						"description": "Sprawling planetary botanical archive preserving pre-war and colonial ecosystems from dozens of worlds, including rare flora evacuated from Ghienna and Veritate."
+					},
+					{
+						"name": "Villa Concordia",
+						"description": "Clifftop diplomatic estate overlooking Phoebe Prime's southern bays where the Four-Star Charter was drafted and where quiet backchannel talks between Oceanus and Federation intermediaries still convene."
+					},
+					{
+						"name": "Port Veridian",
+						"description": "Clean, noise-restricted atmospheric starport handling Starlight passenger liners, chartered corvette yachts, and diplomatic shuttles."
+					}
+				],
+				"orbitRadius": 74,
+				"radius": 2.6,
+				"hasRings": false
 			},
 			{
 				"name": "Anulus Mundi",
-				"type": "Gas Giant",
-				"description": "A giant with the most spectacular ring system in the quadrant."
+				"type": "Ringed Gas Giant",
+				"gravity": "2.28g (Cloud Deck)",
+				"description": "A breathtaking pale-gold and ivory gas giant encircled by the most spectacular ice-and-quartz ring system in the quadrant. Its luminous rings sustain both premier orbital hospitality and clean water-ice harvesting.",
+				"moons": [
+					{
+						"name": "Gossamer",
+						"type": "Ice Moon",
+						"description": "A delicate shepherd moon carving a luminous division through the inner rings, dotted with luxury zero-G observation pavilions."
+					},
+					{
+						"name": "Chalice",
+						"type": "Cryo-Frozen Moon",
+						"description": "An outer icy moon whose clean glacial melt supplies potable water and hydrogen propellant to Phoebe's orbital habitats and visiting liners."
+					},
+					{
+						"name": "Alabaster",
+						"type": "Rocky Moon",
+						"description": "A pale silicate moon outside the main ring plane hosting a modest sovereign customs and search-and-rescue detachment."
+					}
+				],
+				"points_of_interest": [
+					{
+						"name": "The Sovereign Gap",
+						"description": "The widest sculpted division in Anulus Mundi's rings, through which Starlight luxury liners cruise on panoramic sightseeing approaches."
+					}
+				],
+				"orbitRadius": 146,
+				"radius": 5.8,
+				"hasRings": true,
+				"ringColor": "#fde68a"
+			},
+			{
+				"name": "Calypso",
+				"type": "Ice Giant",
+				"gravity": "1.12g",
+				"description": "A quiet aquamarine outer ice giant marking the dim rim of Phoebe space; its calm outer orbits occasionally conceal unmarked diplomatic couriers avoiding Phoebe Welcome Gate's customs transponders and inner traffic control.",
+				"moons": [
+					{
+						"name": "Mist",
+						"type": "Frozen Moon",
+						"description": "A small icy moon bearing an automated Archos-certified navigation buoy."
+					}
+				],
+				"orbitRadius": 194,
+				"radius": 3.8,
+				"hasRings": true,
+				"ringColor": "#93c5fd"
+			},
+			{
+				"name": "Hesper",
+				"type": "Frozen Dwarf World",
+				"gravity": "0.09g",
+				"description": "A distant, frost-crusted dwarf world on the far edge of the system, serving as a calm long-range astrometry marker.",
+				"orbitRadius": 232,
+				"periapsis": 216,
+				"radius": 1.1,
+				"hasRings": false
 			}
 		],
-		"bases": [],
-		"description": "A peaceful residential and recreational system."
+		"bases": [
+			{
+				"name": "Phoebe Welcome Gate",
+				"type": "Passenger & Customs Terminal",
+				"description": "Sleek inner-system immigration, customs, and liner-transfer station serving the Kalausi, Shengong, and Tethys jump lanes. Enforces strict weapons-sealing protocols on all visiting yachts, escort corvettes, and diplomatic craft.",
+				"orbits": "star",
+				"orbitRadius": 23
+			},
+			{
+				"name": "Tethys Approach Beacon",
+				"type": "Neutral Traffic & Rescue Post",
+				"description": "Sovereign traffic-coordination and search-and-rescue station facing the Tethys jump corridor, maintaining transparent transponder logs to reassure Alliance watchers at Tethys's Deep Sea Array while safeguarding Phoebe's neutrality.",
+				"orbits": "star",
+				"orbitRadius": 26.5
+			},
+			{
+				"name": "Veridian Orbital Gardens",
+				"type": "Diplomatic & Residential Habitat",
+				"description": "Rotating botanical ring-habitat above Phoebe Prime combining luxury residential tiers with soundproofed, Hanson-certified neutral conference suites favored by Oceanus officers, Kalausi magnates, and Federation trade representatives.",
+				"orbits": "Phoebe Prime",
+				"orbitRadius": 5.2
+			},
+			{
+				"name": "Starlight Ring Pavilion",
+				"type": "Starlight Transit & Leisure Resort",
+				"description": "Flagship Starlight Transit & Leisure panoramic resort perched just above the outer edge of Anulus Mundi's rings—a coveted shore-leave destination for Oceanus naval officers, Kalausi merchants, and Federation vacationers alike.",
+				"orbits": "Anulus Mundi",
+				"orbitRadius": 15.5
+			},
+			{
+				"name": "Chalice Iceworks",
+				"type": "Water & Propellant Depot",
+				"description": "Clean, low-signature ice-mining and fusion-fuel refining depot orbiting Chalice, supplying visiting passenger liners, civilian haulers, and Phoebe's small sovereign patrol fleet.",
+				"orbits": "Chalice"
+			}
+		],
+		"description": "A serene residential, botanical, and recreational sanctuary—and the velvet-gloved diplomatic salon of the Four-Star Charter. Linking Kalausi, Shengong, and Alliance Tethys, Phoebe welcomes shore-leave officers from Oceanus alongside wealthy Federation guests beneath the luminous rings of Anulus Mundi, quietly hosting off-the-record backchannel talks even though every hull crossing the gate into Tethys is logged by Deep Sea Array."
 	},
 	{
 		"z": -10,
@@ -3382,17 +3761,17 @@
 			{
 				"name": "Zuben III",
 				"type": "Ice Giant",
-				"description": "A cold ice giant whose outer moons host concealed Ombra long-range sensor arrays."
+				"description": "A cold ice giant whose outer moons host concealed Ombra passive sensor arrays scanning the dark between stars for normal-space sleeper fleets and sub-light probes."
 			}
 		],
 		"bases": [
 			{
 				"name": "Ocularis Array",
 				"type": "Orbital Intelligence Hub",
-				"description": "The Ombra's central reconnaissance citadel, tracking jump-lane traffic and military movements along the Federation and Maestian approaches."
+				"description": "The Ombra's central intelligence and cryptanalysis citadel, collating gate-traffic logs, courier dispatches, and recon reports relayed through the jump network from border systems facing the Federation and Maestia."
 			}
 		],
-		"description": "An uninhabited ice-giant system turned into the eyes and ears of the Ombra fleet through the sprawling Ocularis Array."
+		"description": "An uninhabited ice-giant system turned into the central intelligence clearinghouse of the Ombra fleet through the sprawling Ocularis Array, while its outer-moon passive arrays watch for rare normal-space incursions."
 	},
 	{
 		"z": 29,
@@ -3472,10 +3851,36 @@
 			{
 				"name": "Border Watch",
 				"type": "Forward Fleet Anchorage",
-				"description": "A heavily fortified Ombra naval anchorage watching the direct jump corridor to Maestia's Titan Forge, where border tensions have escalated sharply in recent years."
+				"description": "A heavily fortified Ombra naval anchorage dominated by expansionist House Corvus, guarding the jump corridor through the neutral Limes buffer toward Maestia's Titan Forge."
 			}
 		],
-		"description": "The westernmost system held by the Ombra fleet, guarding their tense and increasingly volatile frontier with the Empire of Maestia."
+		"description": "The westernmost system held by the Ombra fleet, guarding their tense and increasingly volatile frontier across the neutral Limes buffer from the Empire of Maestia."
+	},
+	{
+		"z": -46,
+		"id": "limes",
+		"name": "Limes",
+		"type": "star",
+		"starClass": "L",
+		"x": -82,
+		"y": 358,
+		"faction": "",
+		"systemModel": {
+			"starRadius": 5.6,
+			"suppressProceduralBodies": true,
+			"belts": []
+		},
+		"planets": [],
+		"bases": [
+			{
+				"name": "Limes Station",
+				"type": "Tripartite Neutral Border Station",
+				"description": "A single, symmetrical orbital complex anchored at a mutually agreed orbit outside the Titan Forge and Acrab jump gates—built as one unified structure so neither power holds a superior orbital position and quarantined cargo can transfer without inter-station shuttling.\n\nThe station is divided into three strictly partitioned sectors: Maestia's ornate Pale Crown Wing, the Ombra's stark Vexillum Wing (staffed by House Cassian trade factors and House Drakon observers), and the Archos-operated Arbitrage Concourse in the center, which houses bonded transfer locks, quarantine inspection bays, and weapons-free diplomatic chambers.",
+				"orbits": "star",
+				"orbitRadius": 15
+			}
+		],
+		"description": "A dim, barren brown dwarf devoid of planets or minable resources—deliberately chosen by both Maestia and Primus Vexillarius as an out-of-the-way neutral buffer. Rather than risk a direct jump link into Titan Forge or blind themselves by shutting the border gate, both powers jointly paid the Archos Foundation to realign their gates here and anchor Limes Station: a single tripartite complex divided between Maestian and Ombra wings across an Archos-run neutral center."
 	},
 	{
 		"z": -49,
