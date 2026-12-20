@@ -16,6 +16,29 @@ export function calculateDistanceLY(a, b) {
 }
 
 /**
+ * Computes summary statistics for a solved route (ordered list of system objects):
+ * jump count, total hyperlane travel distance, direct straight-line distance between
+ * origin and destination, and black-hole hazard count.
+ */
+export function calculateRouteStats(routeSteps) {
+	if (!routeSteps || routeSteps.length < 2) return null;
+	let distanceLy = 0;
+	for (let i = 0; i < routeSteps.length - 1; i++) {
+		distanceLy += calculateDistanceLY(routeSteps[i], routeSteps[i + 1]);
+	}
+	const directDistanceLy = calculateDistanceLY(
+		routeSteps[0],
+		routeSteps[routeSteps.length - 1],
+	);
+	return {
+		jumps: routeSteps.length - 1,
+		distanceLy,
+		directDistanceLy,
+		hazards: routeSteps.filter((s) => s.type === "black_hole").length,
+	};
+}
+
+/**
  * Validates a hyperlane's class against distance and black-hole rules:
  * - Black hole <-> Black hole: class 4
  * - Star <-> Black hole: class 3

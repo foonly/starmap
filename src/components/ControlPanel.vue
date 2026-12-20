@@ -16,6 +16,7 @@ import { getLaneColor } from "../constants/lanes.js";
 import { getStarColor } from "../constants/stars.js";
 import {
 	calculateDistanceLY,
+	calculateRouteStats,
 	validateLaneClass,
 } from "../utils/pathfinding.js";
 
@@ -117,22 +118,14 @@ const routeSteps = computed(() => {
 	return props.shortestPath.map((id) => byId.get(id)).filter(Boolean);
 });
 
-// Calculate statistics for the solved path
-const routeStats = computed(() => {
-	if (routeSteps.value.length < 2) return null;
-	let distanceLy = 0;
-	for (let i = 0; i < routeSteps.value.length - 1; i++) {
-		distanceLy += calculateDistanceLY(
-			routeSteps.value[i],
-			routeSteps.value[i + 1],
-		);
-	}
-	return {
-		jumps: routeSteps.value.length - 1,
-		distanceLy,
-		hazards: routeSteps.value.filter((s) => s.type === "black_hole").length,
-	};
+// Straight-line distance between selected origin and destination (even if no path exists)
+const directDistanceLy = computed(() => {
+	if (!originSystem.value || !destinationSystem.value) return null;
+	return calculateDistanceLY(originSystem.value, destinationSystem.value);
 });
+
+// Calculate statistics for the solved path
+const routeStats = computed(() => calculateRouteStats(routeSteps.value));
 
 // Audit all connections against distance & black-hole class rules (Edit Mode)
 const laneWarnings = computed(() => {
@@ -578,7 +571,7 @@ const fixAllLaneWarnings = () => {
 					class="space-y-3 border-t border-slate-200 dark:border-slate-800/80 pt-3"
 				>
 					<!-- Path Stats -->
-					<div v-if="routeStats" class="grid grid-cols-3 gap-1.5 text-center">
+					<div v-if="routeStats" class="grid grid-cols-2 gap-1.5 text-center">
 						<div
 							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
 						>
@@ -593,7 +586,20 @@ const fixAllLaneWarnings = () => {
 						<div
 							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
 						>
-							<div class="text-[8px] font-mono text-slate-400">DISTANCE</div>
+							<div class="text-[8px] font-mono text-slate-400">HAZARDS</div>
+							<div
+								class="text-sm font-display font-bold text-amber-500 dark:text-amber-400"
+							>
+								{{ routeStats.hazards }}
+							</div>
+						</div>
+						<div
+							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
+							title="Total travel distance along hyperlanes"
+						>
+							<div class="text-[8px] font-mono text-slate-400">
+								TRAVEL DISTANCE
+							</div>
 							<div
 								class="text-sm font-display font-bold text-cyan-600 dark:text-cyan-400"
 							>
@@ -602,12 +608,15 @@ const fixAllLaneWarnings = () => {
 						</div>
 						<div
 							class="bg-slate-100 dark:bg-slate-950/40 p-2 rounded border border-slate-200 dark:border-slate-800/50"
+							title="Direct straight-line distance between origin and destination"
 						>
-							<div class="text-[8px] font-mono text-slate-400">HAZARDS</div>
+							<div class="text-[8px] font-mono text-slate-400">
+								DIRECT DISTANCE
+							</div>
 							<div
-								class="text-sm font-display font-bold text-amber-500 dark:text-amber-400"
+								class="text-sm font-display font-bold text-emerald-600 dark:text-emerald-400"
 							>
-								{{ routeStats.hazards }}
+								{{ routeStats.directDistanceLy.toFixed(1) }} ly
 							</div>
 						</div>
 					</div>
@@ -659,6 +668,12 @@ const fixAllLaneWarnings = () => {
 				>
 					<p class="text-xs text-red-600 dark:text-red-400 font-medium">
 						NO JUMP PATH FOUND
+					</p>
+					<p
+						v-if="directDistanceLy !== null"
+						class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1"
+					>
+						Direct distance: {{ directDistanceLy.toFixed(1) }} ly
 					</p>
 					<p class="text-[10px] text-slate-400 mt-1">
 						The hyperlanes between these coordinates are severed. Try another

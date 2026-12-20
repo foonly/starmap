@@ -4,6 +4,7 @@ import {
 	findShortestPath,
 	filterSystems,
 	calculateDistanceLY,
+	calculateRouteStats,
 	validateLaneClass,
 	LIGHT_YEARS_PER_UNIT,
 } from "../src/utils/pathfinding.js";
@@ -198,6 +199,40 @@ describe("calculateDistanceLY", () => {
 			{ x: 30, y: 40, z: 0 },
 		);
 		assert.equal(ly, 50 * LIGHT_YEARS_PER_UNIT);
+	});
+});
+
+describe("calculateRouteStats", () => {
+	it("returns null for empty or single-system routes", () => {
+		assert.equal(calculateRouteStats(null), null);
+		assert.equal(calculateRouteStats([]), null);
+		assert.equal(calculateRouteStats([{ id: "a", x: 0, y: 0, z: 0 }]), null);
+	});
+
+	it("computes jumps, travel distance, direct distance, and black-hole hazards", () => {
+		const steps = [
+			{ id: "a", type: "star", x: 0, y: 0, z: 0 },
+			{ id: "b", type: "black_hole", x: 30, y: 40, z: 0 }, // 5 ly from a
+			{ id: "c", type: "star", x: 60, y: 0, z: 0 }, // 5 ly from b, 6 ly direct from a
+		];
+		const stats = calculateRouteStats(steps);
+		assert.equal(stats.jumps, 2);
+		assert.equal(stats.distanceLy, 100 * LIGHT_YEARS_PER_UNIT);
+		assert.equal(stats.directDistanceLy, 60 * LIGHT_YEARS_PER_UNIT);
+		assert.equal(stats.hazards, 1);
+	});
+
+	it("incorporates 3D Z coordinates into direct and travel distances", () => {
+		const steps = [
+			{ id: "a", type: "star", x: 0, y: 0, z: 0 },
+			{ id: "b", type: "star", x: 0, y: 0, z: 30 },
+			{ id: "c", type: "star", x: 40, y: 0, z: 30 },
+		];
+		const stats = calculateRouteStats(steps);
+		assert.equal(stats.jumps, 2);
+		assert.equal(stats.distanceLy, 70 * LIGHT_YEARS_PER_UNIT);
+		assert.equal(stats.directDistanceLy, 50 * LIGHT_YEARS_PER_UNIT);
+		assert.equal(stats.hazards, 0);
 	});
 });
 
