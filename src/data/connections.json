@@ -603,5 +603,15 @@
 		"from": "terebel",
 		"to": "zaniah",
 		"type": "class 1"
+	},
+	{
+		"from": "oceanus",
+		"to": "selene",
+		"type": "class 1"
+	},
+	{
+		"from": "oceanus",
+		"to": "kalausi",
+		"type": "class 1"
 	}
 ]
