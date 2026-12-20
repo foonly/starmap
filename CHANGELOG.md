@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.23.0 (2026-12-18)
+
+#### Features
+
+- orrery: fix off-center star halo seam, halve render scale, and add arrow navigation (963d490)
+
 ## 1.22.0 (2026-12-17)
 
 #### Features
