@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.24.0 (2026-12-20)
+
+#### Features
+
+- data: add connection and expand system lore (2e9f3e8)
+- data: update system positions and add Oceanus connections (7ead31e)
+- routing: display direct distance between origin and destination (fc43bab)
+
 ## 1.23.0 (2026-12-18)
 
 #### Features
