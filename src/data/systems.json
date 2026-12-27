@@ -3286,7 +3286,7 @@
 			{
 				"name": "Oceanus Marina",
 				"type": "Naval Yard",
-				"description": "Sprawling ring of zero-G drydocks, sensor calibration cages, and precision slipways orbiting Oceanus Prime. Primary builder of Joint Command’s sleek Manta-class fast frigates and escort flotillas, operating on heightened production schedules since the Federation annexation of Veritate.",
+				"description": "Sprawling ring of zero-G drydocks, sensor calibration cages, and precision slipways orbiting Oceanus Prime, with autonomous Ethife Drydock ‘Nautilus’ moored directly to its forward spine under enclave treaty. Primary builder of sleek Manta-class fast frigates for both Joint Command and neutral Four-Star Charter buyers.",
 				"orbits": "Oceanus Prime",
 				"orbitRadius": 5.2
 			},
@@ -3304,9 +3304,9 @@
 				"orbits": "Tidal"
 			},
 			{
-				"name": "Ethife Drydock ‘Nautilus’",
-				"type": "Allied Repair Enclave",
-				"description": "Long-term Ethife guild repair tender and spin-habitat anchored outside Leviathan’s rings under sovereign charter. Provides custom hull fabrication, drone-bay servicing, and cross-faction spare parts essential to keeping mixed Alliance battle groups operational.",
+				"name": "Ethife Ringworks ‘Benthos’",
+				"type": "Allied Industrial Enclave",
+				"description": "Zero-G Ethife guild ring-mining, salvage, and cryo-fabrication complex anchored outside Leviathan’s rings under sovereign charter. Supplies custom hull alloys, drone-bay servicing, and cross-faction spare parts for passing Alliance battle groups and outer-system haulers.",
 				"orbits": "Leviathan",
 				"orbitRadius": 15.5
 			},
