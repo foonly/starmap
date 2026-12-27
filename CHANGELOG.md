@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25.0 (2026-12-27)
+
+#### Features
+
+- data: Updated Oceanus to fit worldbuilding docs. (f59f5be)
+
 ## 1.24.0 (2026-12-20)
 
 #### Features
